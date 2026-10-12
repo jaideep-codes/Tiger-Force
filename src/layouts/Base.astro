@@ -354,7 +354,7 @@ const business = {
 
         if (document.querySelector('.clients-page')) {
           gsap.from('.clients-count', { y: 22, autoAlpha: 0, duration: 0.55, ease: 'power3.out' });
-          gsap.from('.clients-page .sector-chips li', {
+          gsap.from('.clients-page .sector-chips > *', {
             y: 18,
             autoAlpha: 0,
             duration: 0.45,
@@ -390,18 +390,23 @@ const business = {
           }
 
           gsap.utils.toArray<HTMLElement>('.clients-page .name-columns').forEach((list) => {
-            const names = gsap.utils.toArray<HTMLElement>(list.children);
-            gsap.set(names, { autoAlpha: 0, x: -28 });
-            ScrollTrigger.batch(names, {
-              start: 'top 92%',
+            const names = gsap.utils
+              .toArray<HTMLElement>(list.children)
+              .map((el) => ({ el, box: el.getBoundingClientRect() }))
+              .sort((a, b) => Math.round(a.box.top - b.box.top) || a.box.left - b.box.left)
+              .map(({ el }) => el);
+            gsap.set(names, { autoAlpha: 0, y: 12 });
+            ScrollTrigger.create({
+              trigger: list,
+              start: 'top 88%',
               once: true,
-              onEnter: (batch) =>
-                gsap.to(batch, {
+              onEnter: () =>
+                gsap.to(names, {
                   autoAlpha: 1,
-                  x: 0,
-                  duration: 0.55,
-                  stagger: 0.035,
-                  ease: 'power3.out',
+                  y: 0,
+                  duration: 0.5,
+                  stagger: { amount: Math.min(1.2, names.length * 0.03) },
+                  ease: 'power2.out',
                   clearProps: 'transform',
                 }),
             });
@@ -417,7 +422,7 @@ const business = {
           });
         }
 
-        const docs = gsap.utils.toArray<HTMLElement>('.doc');
+        const docs = gsap.utils.toArray<HTMLElement>('.doc-card');
         if (docs.length) {
           gsap.from(docs, {
             y: 56,

@@ -9,15 +9,14 @@ const { posts } = await getCms();
 const credentials = [
   { mark: 'DGR', text: 'Registered, Ministry of Defence', href: '/documents' },
   { mark: 'PSARA', text: 'Licensed across multiple states', href: '/documents' },
-  { mark: 'ISO', text: '9001:2015 · 14001:2015 · SA 8000:2014', href: '/documents' },
   { mark: 'CAPSI', text: 'Active member', href: '/documents' },
   { mark: '20+ yrs', text: 'In security services' },
 ];
 
 const panels = [
+  { href: '/security', label: 'Security', note: 'Gates, events, night posts', src: '/media/hero/security.jpg', alt: 'A Tiger Force guard in uniform on the radio.', position: '42% 28%' },
   { href: '/housekeeping', label: 'Housekeeping', note: 'Hotels, hospitals, offices', src: '/media/hero/housekeeping.jpg', alt: 'A Tiger Force housekeeper making up a hotel room.', position: '22% 22%' },
   { href: '/manpower', label: 'Manpower', note: 'Desks, hospitality, back office', src: '/media/hero/manpower.jpg', alt: 'An office executive in a business suit.', position: '50% 20%' },
-  { href: '/security', label: 'Security', note: 'Gates, events, night posts', src: '/media/hero/security.jpg', alt: 'A Tiger Force guard in uniform on the radio.', position: '42% 28%' },
 ];
 
 const wings = [
@@ -84,7 +83,7 @@ const gallery = [
 
 <Base
   title="Tiger Force Group"
-  description="Tiger Force Group provides security, housekeeping and manpower services. Registered with DGR, Ministry of Defence. PSARA licensed and ISO certified. Led by Col K. K. Nanda (Retd)."
+  description="Tiger Force Group provides security, housekeeping and manpower services. Registered with DGR, Ministry of Defence. PSARA licensed. Led by Col K. K. Nanda (Retd)."
 >
   <section class="hero" data-intro aria-labelledby="hero-title">
     <div class="hero-sweep" aria-hidden="true"><span></span></div>

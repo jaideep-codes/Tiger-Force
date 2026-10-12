@@ -1,26 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import Lightbox from '../components/Lightbox.astro';
 
 const docs = [
-  { src: '/media/docs/document-1.jpg', alt: 'Tiger Force document 1.' },
-  { src: '/media/docs/document-2.jpg', alt: 'Tiger Force document 2.' },
-  { src: '/media/docs/document-3.jpg', alt: 'Tiger Force document 3.' },
+  {
+    title: 'Company brochure',
+    text: 'Vision, values, ethos and the three services: security, housekeeping and manpower.',
+    meta: '12 pages · PDF · 5.8 MB',
+    href: '/media/docs/tiger-force-brochure.pdf',
+    cover: '/media/docs/brochure-cover.jpg',
+    alt: 'Cover of the Tiger Force Group brochure.',
+  },
+  {
+    title: 'Group profile',
+    text: 'Company profile, clients served, deployment procedure, training and leadership.',
+    meta: '18 pages · PDF · 360 KB',
+    href: '/media/docs/tiger-force-group-profile.pdf',
+    cover: '/media/docs/group-profile-cover.jpg',
+    alt: 'First page of the Tiger Force Security Services profile.',
+  },
 ];
 ---
 
-<Base title="Documents" description="Registrations and documents published by Tiger Force Group.">
-  <PageBanner title="Documents" lede="Registrations and certificates. Select a document to view it full size." current="Documents" />
+<Base title="Documents" description="Download the Tiger Force Group company brochure and group profile.">
+  <PageBanner title="Documents" lede="The company brochure and group profile, to read online or download." current="Documents" />
   <div class="page-wide">
     <div class="doc-grid">
-      {docs.map((doc, index) => (
-        <button type="button" class="doc" data-full={doc.src} data-alt={doc.alt} style={`--d:${index}`}>
-          <img src={doc.src} alt={doc.alt} loading="lazy" />
-          <span>View full size</span>
-        </button>
+      {docs.map((doc) => (
+        <article class="doc-card">
+          <a class="doc-cover" href={doc.href} target="_blank" rel="noopener">
+            <img src={doc.cover} alt={doc.alt} loading="lazy" />
+          </a>
+          <div class="doc-body">
+            <h2>{doc.title}</h2>
+            <p>{doc.text}</p>
+            <p class="doc-meta">{doc.meta}</p>
+            <div class="doc-actions">
+              <a class="btn btn-yellow" href={doc.href} target="_blank" rel="noopener">Read online</a>
+              <a class="link-arrow" href={doc.href} download>Download</a>
+            </div>
+          </div>
+        </article>
       ))}
     </div>
   </div>
-  <Lightbox />
 </Base>

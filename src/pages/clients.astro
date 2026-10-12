@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { clientsNamed, sectors, surveyAssignments } from '../data/site';
+import { clientLogos, clientsNamed, sectors, surveyAssignments } from '../data/site';
 
-const logos = Array.from({ length: 39 }, (_, index) => `/media/clients/client-${String(index + 1).padStart(2, '0')}.jpg`);
-const run = logos.slice(0, 18);
+const run = clientLogos.slice(0, 18);
+const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
 
 <Base
@@ -20,16 +20,20 @@ const run = logos.slice(0, 18);
     <p class="clients-count"><span data-count={clientsNamed.length}>{clientsNamed.length}</span>+ organisations served</p>
     <div class="logo-run" aria-hidden="true">
       <div class="logo-run-track">
-        {[...run, ...run].map((src) => <img src={src} alt="" />)}
+        {[...run, ...run].map((logo) => <img src={logo.src} alt="" />)}
       </div>
     </div>
-    <ul class="sector-chips is-left">
-      {sectors.map((sector) => <li>{sector}</li>)}
-    </ul>
-    <div class="logo-grid">
-      {logos.map((src, index) => (
-        <div class="logo-cell" style={`--d:${index % 6}`}>
-          <img src={src} alt={`Client logo ${index + 1}`} loading="lazy" />
+    <div class="sector-chips is-left is-filter" role="group" aria-label="Filter clients by sector" data-client-filter>
+      <button type="button" aria-pressed="true" data-sector="all">All</button>
+      {sectors.map((sector) => (
+        <button type="button" aria-pressed="false" data-sector={slug(sector)}>{sector}</button>
+      ))}
+    </div>
+    <p class="sr-only" aria-live="polite" data-client-status></p>
+    <div class="logo-grid" data-client-grid>
+      {clientLogos.map((logo, index) => (
+        <div class="logo-cell" style={`--d:${index % 6}`} data-sectors={logo.sectors.map(slug).join(' ')}>
+          <img src={logo.src} alt={logo.name} title={logo.name} loading="lazy" />
         </div>
       ))}
     </div>
@@ -44,3 +48,38 @@ const run = logos.slice(0, 18);
     </ul>
   </div>
 </Base>
+
+<script>
+  const w = window as Window & { __clientFilterBound?: boolean };
+  if (!w.__clientFilterBound) {
+    w.__clientFilterBound = true;
+    document.addEventListener('click', (event) => {
+      const chip = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-client-filter] button');
+      if (!chip) return;
+      const group = chip.closest('[data-client-filter]');
+      const grid = document.querySelector<HTMLElement>('[data-client-grid]');
+      if (!group || !grid) return;
+
+      const sector = chip.dataset.sector || 'all';
+      group.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', String(button === chip)));
+
+      let shown = 0;
+      grid.querySelectorAll<HTMLElement>('.logo-cell').forEach((cell) => {
+        const match = sector === 'all' || (cell.dataset.sectors || '').split(' ').includes(sector);
+        cell.hidden = !match;
+        cell.classList.remove('is-in');
+        if (match) {
+          cell.style.removeProperty('opacity');
+          cell.style.removeProperty('visibility');
+          cell.style.setProperty('--i', String(shown));
+          void cell.offsetWidth;
+          cell.classList.add('is-in');
+          shown += 1;
+        }
+      });
+
+      const status = document.querySelector('[data-client-status]');
+      if (status) status.textContent = `${shown} clients shown`;
+    });
+  }
+</script>

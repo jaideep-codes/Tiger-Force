@@ -23,7 +23,57 @@ export const sectors = [
   'Logistics and warehouses',
   'Manufacturing',
   'Residential complexes',
+] as const;
+
+type Sector = (typeof sectors)[number];
+
+const clientLogoSectors: [string, Sector[]][] = [
+  ['Doordarshan', ['Government institutes']],
+  ['Apollo Hospitals', ['Hospitals']],
+  ['Honda', ['Manufacturing', 'Logistics and warehouses']],
+  ['LG Electronics', ['Manufacturing', 'Logistics and warehouses']],
+  ['All India Radio', ['Government institutes']],
+  ['Ceekay Daikin', ['Manufacturing']],
+  ['MTNL', ['Government institutes']],
+  ['JCK New Delhi', ['Corporates']],
+  ['Indian Oil', ['Government institutes']],
+  ['ILJIN Electronics', ['Manufacturing']],
+  ['Paras Hospitals', ['Hospitals']],
+  ['Datagen Power Systems', ['Manufacturing']],
+  ['Secure Meters', ['Manufacturing']],
+  ['Shoppers Stop', ['Retail']],
+  ['Videocon', ['Manufacturing']],
+  ['Gold Star Filters', ['Manufacturing']],
+  ['Dixon Technologies', ['Manufacturing']],
+  ['Fortis', ['Hospitals']],
+  ['House of Pearl', ['Manufacturing']],
+  ['Moser Baer', ['Manufacturing']],
+  ['Shoppers Stop', ['Retail']],
+  ['Delex Cargo', ['Logistics and warehouses']],
+  ['Van Heusen', ['Retail']],
+  ['Unitech', ['Residential complexes']],
+  ['Kapcones', ['Manufacturing']],
+  ['Quantum Solutions', ['Corporates']],
+  ['Agility Logistics', ['Logistics and warehouses']],
+  ['Institute of Chartered Accountants of India', ['Government institutes']],
+  ['IREO', ['Residential complexes']],
+  ['HT Media', ['Corporates']],
+  ['Jamia Millia Islamia', ['Government institutes']],
+  ['Sheraton Hotels', ['Hotels']],
+  ['National Institute of Open Schooling', ['Government institutes']],
+  ['Army College of Medical Sciences', ['Government institutes', 'Hospitals']],
+  ['ITC Hotels', ['Hotels']],
+  ['Daikin', ['Manufacturing']],
+  ['Government of Karnataka', ['Government institutes']],
+  ['Aditi Mahavidyalaya', ['Government institutes']],
+  ['NSIC', ['Government institutes']],
 ];
+
+export const clientLogos = clientLogoSectors.map(([name, sectors], index) => ({
+  name,
+  sectors,
+  src: `/media/clients/client-${String(index + 1).padStart(2, '0')}.jpg`,
+}));
 
 export const clientsNamed = [
   'Doordarshan, Mandi House, New Delhi',
@@ -202,7 +252,7 @@ export const articles: Article[] = [
             kind: 'prose',
             paragraphs: [
               'Tiger Force Group supplies highly motivated, alert, and responsible people, trained for the post they will actually hold. The company is licensed and registered, and is registered with the Directorate General Resettlement, Ministry of Defence, New Delhi.',
-              'The work runs across government and semi-government offices, corporates, and multinational organisations. PSARA licences cover various states. ISO certifications sit alongside them.',
+              'The work runs across government and semi-government offices, corporates, and multinational organisations. PSARA licences cover various states.',
               'Clients include Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling, and Aditi Mahavidyalaya. Private clients include LG Electronics India, Videocon, Honda, Shoppers Stop, Paras Hospital, Sheraton New Delhi Hotel, Stellar Gymkhana, Linfox Logistics, and Daikin Air-Conditioning.',
               'The same standard covers industrial houses, five-star hotels, hospitals, corporate offices, educational institutes, and residential complexes.',
             ],
