@@ -6,16 +6,29 @@
     "phones": [
       "9266972224",
       "01146091507",
-      "9811165954"
+      "9811165954",
+      "01146241507"
     ],
     "offices": [
       {
-        "label": "Delhi office",
+        "label": "Registered and Delhi office",
         "line": "K-316, Lado Sarai, New Delhi 110 030"
       },
       {
         "label": "Head office",
         "line": "C-1/2796, Sushant Lok-I, Gurgaon, Haryana"
+      },
+      {
+        "label": "Gurgaon office",
+        "line": "GF, Deepak Complex, opposite PNB Bank, Sukhrali, Gurgaon"
+      },
+      {
+        "label": "Noida office",
+        "line": "Lane 2, near Chhalera, Sector 44, Noida"
+      },
+      {
+        "label": "Rajasthan office",
+        "line": "104, Savera Estate, Sunrise Colony, Molaria, Neemrana, Alwar"
       }
     ]
   },

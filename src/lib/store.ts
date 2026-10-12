@@ -144,7 +144,7 @@ export function parseSite(input: unknown): Cms['site'] | string {
       return { label: String(row?.label || '').trim(), line: String(row?.line || '').trim() };
     })
     .filter((office) => office.label || office.line);
-  if (cleanOffices.length < 1 || cleanOffices.length > 4) return 'Keep between 1 and 4 offices.';
+  if (cleanOffices.length < 1 || cleanOffices.length > 6) return 'Keep between 1 and 6 offices.';
   if (cleanOffices.some((office) => !office.label || !office.line || office.label.length > 40 || office.line.length > 120)) {
     return 'Each office needs a short label and an address.';
   }

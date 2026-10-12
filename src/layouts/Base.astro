@@ -369,6 +369,49 @@ const business = {
             clearProps: 'transform',
             scrollTrigger: once('.clients-page .logo-grid', 'top 90%'),
           });
+
+          const count = document.querySelector<HTMLElement>('.clients-page [data-count]');
+          const total = Number(count?.dataset.count);
+          if (count && Number.isFinite(total)) {
+            const proxy = { n: 0 };
+            count.textContent = '0';
+            gsap.to(proxy, {
+              n: total,
+              duration: 1.4,
+              delay: 0.3,
+              ease: 'power2.out',
+              onUpdate: () => {
+                count.textContent = String(Math.round(proxy.n));
+              },
+            });
+          }
+
+          gsap.utils.toArray<HTMLElement>('.clients-page .name-columns').forEach((list) => {
+            const names = gsap.utils.toArray<HTMLElement>(list.children);
+            gsap.set(names, { autoAlpha: 0, x: -28 });
+            ScrollTrigger.batch(names, {
+              start: 'top 92%',
+              once: true,
+              onEnter: (batch) =>
+                gsap.to(batch, {
+                  autoAlpha: 1,
+                  x: 0,
+                  duration: 0.55,
+                  stagger: 0.035,
+                  ease: 'power3.out',
+                  clearProps: 'transform',
+                }),
+            });
+          });
+
+          gsap.from('.clients-more', {
+            scale: 0.6,
+            autoAlpha: 0,
+            duration: 0.6,
+            ease: 'back.out(2)',
+            transformOrigin: 'left center',
+            scrollTrigger: once('.clients-more', 'top 92%'),
+          });
         }
 
         const docs = gsap.utils.toArray<HTMLElement>('.doc');

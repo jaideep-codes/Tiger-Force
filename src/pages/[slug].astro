@@ -36,6 +36,13 @@ const tone = isService ? article.slug : 'group';
             if (block.kind === 'prose') {
               return block.paragraphs.map((paragraph) => <p data-reveal>{paragraph}</p>);
             }
+            if (block.kind === 'figure') {
+              return (
+                <figure class:list={['section-figure', block.wide && 'is-wide']} data-reveal>
+                  <img src={block.src} alt={block.alt} loading="lazy" />
+                </figure>
+              );
+            }
             if (block.kind === 'list') {
               return (
                 <ul class="checks">

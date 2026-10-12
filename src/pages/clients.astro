@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { clientsNamed, sectors } from '../data/site';
+import { clientsNamed, sectors, surveyAssignments } from '../data/site';
 
 const logos = Array.from({ length: 39 }, (_, index) => `/media/clients/client-${String(index + 1).padStart(2, '0')}.jpg`);
 const run = logos.slice(0, 18);
@@ -17,7 +17,7 @@ const run = logos.slice(0, 18);
     current="Clients"
   />
   <div class="page-wide clients-page">
-    <p class="clients-count">{logos.length} organisations</p>
+    <p class="clients-count"><span data-count={clientsNamed.length}>{clientsNamed.length}</span>+ organisations served</p>
     <div class="logo-run" aria-hidden="true">
       <div class="logo-run-track">
         {[...run, ...run].map((src) => <img src={src} alt="" />)}
@@ -33,9 +33,14 @@ const run = logos.slice(0, 18);
         </div>
       ))}
     </div>
-    <h2 class="page-subhead" data-reveal>Organisations we have served</h2>
+    <h2 class="page-subhead" data-reveal>Partial client list of Tiger Force Group</h2>
     <ul class="name-columns">
-      {clientsNamed.map((name) => <li data-reveal>{name}</li>)}
+      {clientsNamed.map((name) => <li>{name}</li>)}
+    </ul>
+    <p class="clients-more" data-reveal>&amp; others</p>
+    <h2 class="page-subhead" data-reveal>Security survey assignments by Col K. K. Nanda (Retd)</h2>
+    <ul class="name-columns">
+      {surveyAssignments.map((name) => <li>{name}</li>)}
     </ul>
   </div>
 </Base>

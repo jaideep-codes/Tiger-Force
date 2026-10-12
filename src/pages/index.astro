@@ -27,7 +27,7 @@ const wings = [
     href: '/security',
     crest: '/media/crest/security.png',
     intro: 'Guards verified by the police before deployment and briefed before every shift. Headed by Col K. K. Nanda (Retd).',
-    services: ['Uniformed guarding', 'Event and VIP security', 'Security audits and surveys', 'Investigations'],
+    services: ['Uniformed guarding', 'Event and VIP security', 'Security audits and surveys', 'Attendance, patrol and gates'],
   },
   {
     key: 'housekeeping',
@@ -63,6 +63,15 @@ const starPoints = [
 ];
 
 const logos = Array.from({ length: 18 }, (_, index) => `/media/clients/client-${String(index + 1).padStart(2, '0')}.jpg`);
+
+const systems = [
+  { title: 'Face kiosk', text: 'Touchless attendance, including with a mask, reported to the cloud.' },
+  { title: 'Mobile attendance', text: 'A phone on the post, confirmed by face recognition and a geofence.' },
+  { title: 'Guard patrol', text: 'Identity, location, and proof on each round, then a report by email.' },
+  { title: 'Anti-sleep alarm', text: 'A scheduled wake-up on night duty, answered with a face check and a QR scan.' },
+  { title: 'Visitor entry', text: 'The host approves or declines before the visitor is let in.' },
+  { title: 'Vehicle and material', text: 'QR codes at the vehicle gate, and challan, driver, and truck logged for material.' },
+];
 
 const gallery = [
   { src: '/media/gallery/picture-212.jpg', alt: 'Event security escorting guests at an exhibition.', label: 'Event security' },
@@ -152,6 +161,27 @@ const gallery = [
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="systems" aria-labelledby="systems-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="eyebrow" data-reveal>Part of security services</p>
+        <h2 id="systems-title" data-reveal>Systems that record the duty</h2>
+        <p data-reveal>
+          Attendance, patrol, visitors, material and vehicles are logged on site and sent to the client the same day.
+        </p>
+      </div>
+      <ul class="system-grid">
+        {systems.map((item) => (
+          <li data-reveal>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="systems-more" data-reveal><a class="link-arrow" href="/security">See security services</a></p>
     </div>
   </section>
 
