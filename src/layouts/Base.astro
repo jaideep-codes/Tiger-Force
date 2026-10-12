@@ -245,6 +245,7 @@ const business = {
           duration: 0.45,
           stagger: 0.045,
           ease: 'power2.out',
+          clearProps: 'transform',
           scrollTrigger: once('.clients-band .sector-chips', 'top 88%'),
         });
 
@@ -359,6 +360,7 @@ const business = {
             duration: 0.45,
             stagger: 0.04,
             ease: 'power2.out',
+            clearProps: 'transform',
           });
           gsap.from('.clients-page .logo-cell', {
             y: 32,
