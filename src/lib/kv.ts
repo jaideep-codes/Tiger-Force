@@ -1,3 +1,5 @@
+import { neon } from '@neondatabase/serverless';
+
 export type KeyValue = {
   get(key: string): Promise<string | null>;
   set(key: string, value: string): Promise<void>;
@@ -15,28 +17,25 @@ export function memoryKv(): KeyValue {
   };
 }
 
-type UpstashResponse = { result?: unknown; error?: string };
-
-export function upstashKv(url: string, token: string, fetchImpl: typeof fetch = fetch): KeyValue {
-  async function command(args: string[]) {
-    const response = await fetchImpl(url, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(args),
-    });
-    if (!response.ok) throw new Error('The store request failed.');
-    const data = (await response.json()) as UpstashResponse;
-    if (data.error) throw new Error(data.error);
-    return data.result;
-  }
+export function neonKv(url: string): KeyValue {
+  const sql = neon(url);
+  let ready: Promise<unknown> | null = null;
+  const table = () =>
+    (ready ??= sql`create table if not exists kv (key text primary key, value text not null)`.catch((error) => {
+      ready = null;
+      throw error;
+    }));
 
   return {
     async get(key) {
-      const result = await command(['GET', key]);
-      return result == null ? null : String(result);
+      await table();
+      const rows = await sql`select value from kv where key = ${key}`;
+      return rows.length ? String(rows[0].value) : null;
     },
     async set(key, value) {
-      await command(['SET', key, value]);
+      await table();
+      await sql`insert into kv (key, value) values (${key}, ${value})
+        on conflict (key) do update set value = excluded.value`;
     },
   };
 }

@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import fallback from '../data/cms.json';
-import { upstashKv, type KeyValue } from './kv';
+import { neonKv, type KeyValue } from './kv';
 import type { Enquiry } from './enquiry';
 
 export type { Enquiry, EnquiryStatus } from './enquiry';
@@ -26,10 +26,8 @@ export const CMS_KEY = 'tf:cms';
 export const ENQUIRY_KEY = 'tf:enquiries';
 
 export function remoteKv(): KeyValue | null {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
-  return upstashKv(url, token);
+  const url = process.env.DATABASE_URL;
+  return url ? neonKv(url) : null;
 }
 
 function fileValue(path: string): KeyValue {
@@ -53,7 +51,7 @@ function readOnlyKv(): KeyValue {
       return null;
     },
     async set() {
-      throw new Error('Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN to save data on Vercel.');
+      throw new Error('Set DATABASE_URL to save data on Vercel.');
     },
   };
 }
