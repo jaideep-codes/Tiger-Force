@@ -9,10 +9,10 @@ interface Props {
 
 const { title, lede, trail, current, tone = 'group' } = Astro.props;
 const crests: Record<string, string> = {
-  group: '/media/crest/group.png',
-  security: '/media/crest/security.png',
-  housekeeping: '/media/crest/housekeeping.png',
-  manpower: '/media/crest/manpower.png',
+  group: '/media/crest/group.webp',
+  security: '/media/crest/security.webp',
+  housekeeping: '/media/crest/housekeeping.webp',
+  manpower: '/media/crest/manpower.webp',
 };
 const crest = crests[tone] ?? crests.group;
 ---

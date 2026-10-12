@@ -16,7 +16,7 @@ export const POST: APIRoute = async ({ request }) => {
   const posts = parsePosts((body as { posts?: unknown })?.posts);
   if (typeof posts === 'string') return Response.json({ error: posts }, { status: 400 });
   try {
-    const cms = await getCms();
+    const cms = await getCms({ fresh: true });
     await saveCms({ ...cms, posts });
   } catch (reason) {
     const message = reason instanceof Error ? reason.message : 'The post list could not be saved.';

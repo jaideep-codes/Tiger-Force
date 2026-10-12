@@ -24,7 +24,7 @@ const wings = [
     key: 'security',
     name: 'Security',
     href: '/security',
-    crest: '/media/crest/security.png',
+    crest: '/media/crest/security.webp',
     intro: 'Guards verified by the police before deployment and briefed before every shift. Headed by Col K. K. Nanda (Retd).',
     services: ['Uniformed guarding', 'Event and VIP security', 'Security audits and surveys', 'Attendance, patrol and gates'],
   },
@@ -32,7 +32,7 @@ const wings = [
     key: 'housekeeping',
     name: 'Housekeeping',
     href: '/housekeeping',
-    crest: '/media/crest/housekeeping.png',
+    crest: '/media/crest/housekeeping.webp',
     intro: 'Mechanised cleaning, the right chemical for each surface, regular audits and a relationship manager for every site.',
     services: ['Offices and IT parks', 'Hospitals', 'Hotels', 'Factories and warehouses'],
   },
@@ -40,7 +40,7 @@ const wings = [
     key: 'manpower',
     name: 'Manpower',
     href: '/manpower',
-    crest: '/media/crest/manpower.png',
+    crest: '/media/crest/manpower.webp',
     intro: 'Front-office, hospitality and back-office staff, led by Mr Aditya Nanda, who specialises in the hospitality industry.',
     services: ['Reception desks', 'Data entry and office assistants', 'Food and beverage staff', 'Call centre and IT desks'],
   },
@@ -112,7 +112,7 @@ const gallery = [
               src={panel.src}
               alt={panel.alt}
               style={`object-position:${panel.position}`}
-              fetchpriority={index === 2 ? 'high' : undefined}
+              fetchpriority={index === 0 ? 'high' : undefined}
             />
           </span>
           <span class="hero-panel-copy">

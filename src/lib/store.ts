@@ -71,7 +71,7 @@ async function writeJson(path: string, data: unknown) {
   await rename(tmp, path);
 }
 
-export async function getCms(): Promise<Cms> {
+async function loadCms(): Promise<Cms> {
   try {
     const raw = await cmsStore().get(CMS_KEY);
     if (raw) {
@@ -91,8 +91,19 @@ export async function getCms(): Promise<Cms> {
   }
 }
 
+const CMS_TTL = 30_000;
+let cached: { at: number; value: Promise<Cms> } | null = null;
+
+export async function getCms({ fresh = false } = {}): Promise<Cms> {
+  if (!fresh && cached && Date.now() - cached.at < CMS_TTL) return cached.value;
+  const value = loadCms();
+  cached = { at: Date.now(), value };
+  return value;
+}
+
 export async function saveCms(data: Cms) {
   await cmsStore().set(CMS_KEY, JSON.stringify(data));
+  cached = { at: Date.now(), value: Promise.resolve(data) };
 }
 
 export async function getSite() {

@@ -7,7 +7,7 @@ export const prerender = false;
 
 if (!isAuthed(Astro.request)) return Astro.redirect('/admin/login');
 
-const cms = await getCms();
+const cms = await getCms({ fresh: true });
 const enquiries = await getEnquiries();
 const waiting = enquiries.filter((item) => item.status === 'new').length;
 const formatter = new Intl.DateTimeFormat('en-IN', {
@@ -22,7 +22,7 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
   <div class="desk-shell">
     <header class="desk-top">
       <a class="desk-brand" href="/">
-        <img src="/media/crest/group.png" alt="" width="40" height="34" />
+        <img src="/media/crest/group.webp" alt="" width="40" height="34" />
         <span>Tiger Force <b>desk</b></span>
       </a>
       <p>{waiting === 0 ? 'No new enquiries' : `${waiting} new ${waiting === 1 ? 'enquiry' : 'enquiries'}`}</p>

@@ -16,7 +16,7 @@ export const POST: APIRoute = async ({ request }) => {
   const site = parseSite(body);
   if (typeof site === 'string') return Response.json({ error: site }, { status: 400 });
   try {
-    const cms = await getCms();
+    const cms = await getCms({ fresh: true });
     await saveCms({ ...cms, site });
   } catch (reason) {
     const message = reason instanceof Error ? reason.message : 'Contact details could not be saved.';
