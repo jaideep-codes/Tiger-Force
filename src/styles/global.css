@@ -2397,6 +2397,118 @@ html:not(.js) .dossier-panel[hidden] {
   transform: translateX(18px);
 }
 
+.letters-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin: -8px 0 28px;
+  color: var(--muted);
+}
+
+.letters-intro .link-arrow {
+  color: var(--ink);
+}
+
+.letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.letter {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 24px;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--yellow);
+}
+
+.letter blockquote {
+  flex: 1;
+  margin: 0 0 20px;
+}
+
+.letter blockquote p {
+  margin: 0;
+  font-family: var(--display);
+  font-stretch: 85%;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.letter p {
+  margin: 0;
+}
+
+.letter-client {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.letter-detail {
+  margin-top: 4px !important;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.letter-sign {
+  margin-top: 12px !important;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.record-wrap {
+  overflow-x: auto;
+  border-top: 2px solid var(--ink);
+}
+
+.record {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.record th,
+.record td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.record thead th {
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.record tbody th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.record .nowrap {
+  white-space: nowrap;
+}
+
+.record .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .name-columns li:hover::before {
   transform: skewX(calc(var(--slant) * -1)) scaleX(1);
 }
@@ -2421,7 +2533,7 @@ html:not(.js) .dossier-panel[hidden] {
 
 .doc-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 36px);
 }
 

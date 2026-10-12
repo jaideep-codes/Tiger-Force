@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { clientLogos, clientsNamed, sectors, surveyAssignments } from '../data/site';
+import { clientLetters, clientLogos, clientsNamed, contractRecord, sectors, surveyAssignments } from '../data/site';
 
 const run = clientLogos.slice(0, 18);
 const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -37,6 +37,48 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         </div>
       ))}
     </div>
+    <h2 class="page-subhead" data-reveal>In their words</h2>
+    <p class="letters-intro" data-reveal>
+      Quoted from performance certificates issued to Tiger Force by our clients.
+      <a class="link-arrow" href="/media/docs/tiger-force-client-certificates.pdf" target="_blank" rel="noopener">Read the certificates</a>
+    </p>
+    <ul class="letters">
+      {clientLetters.map((letter) => (
+        <li class="letter" data-reveal>
+          <blockquote>
+            <p>“{letter.quote}”</p>
+          </blockquote>
+          <p class="letter-client">{letter.client}</p>
+          <p class="letter-detail">{letter.detail}</p>
+          <p class="letter-sign">{[letter.signatory, letter.date].filter(Boolean).join(', ')}</p>
+        </li>
+      ))}
+    </ul>
+    <h2 class="page-subhead" data-reveal>Contracts on record</h2>
+    <div class="record-wrap" data-reveal>
+      <table class="record">
+        <thead>
+          <tr>
+            <th scope="col">Organisation</th>
+            <th scope="col">Services</th>
+            <th scope="col">Period</th>
+            <th scope="col" class="num">Deployed</th>
+            <th scope="col">Location</th>
+          </tr>
+        </thead>
+        <tbody>
+          {contractRecord.map((row) => (
+            <tr>
+              <th scope="row">{row.client}</th>
+              <td>{row.services}</td>
+              <td class="nowrap">{row.period}</td>
+              <td class="num">{row.deployed}</td>
+              <td>{row.place}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
     <h2 class="page-subhead" data-reveal>Partial client list of Tiger Force Group</h2>
     <ul class="name-columns">
       {clientsNamed.map((name) => <li>{name}</li>)}
@@ -48,38 +90,3 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     </ul>
   </div>
 </Base>
-
-<script>
-  const w = window as Window & { __clientFilterBound?: boolean };
-  if (!w.__clientFilterBound) {
-    w.__clientFilterBound = true;
-    document.addEventListener('click', (event) => {
-      const chip = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-client-filter] button');
-      if (!chip) return;
-      const group = chip.closest('[data-client-filter]');
-      const grid = document.querySelector<HTMLElement>('[data-client-grid]');
-      if (!group || !grid) return;
-
-      const sector = chip.dataset.sector || 'all';
-      group.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', String(button === chip)));
-
-      let shown = 0;
-      grid.querySelectorAll<HTMLElement>('.logo-cell').forEach((cell) => {
-        const match = sector === 'all' || (cell.dataset.sectors || '').split(' ').includes(sector);
-        cell.hidden = !match;
-        cell.classList.remove('is-in');
-        if (match) {
-          cell.style.removeProperty('opacity');
-          cell.style.removeProperty('visibility');
-          cell.style.setProperty('--i', String(shown));
-          void cell.offsetWidth;
-          cell.classList.add('is-in');
-          shown += 1;
-        }
-      });
-
-      const status = document.querySelector('[data-client-status]');
-      if (status) status.textContent = `${shown} clients shown`;
-    });
-  }
-</script>

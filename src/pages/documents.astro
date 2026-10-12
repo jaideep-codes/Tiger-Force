@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
+import { responsive } from '../lib/images';
 
 const docs = [
   {
@@ -19,17 +20,25 @@ const docs = [
     cover: '/media/docs/group-profile-cover.jpg',
     alt: 'First page of the Tiger Force Security Services profile.',
   },
+  {
+    title: 'Client certificates',
+    text: 'Performance certificates from Jamia Millia Islamia, NIC, NSIC, LG Electronics, Daikin, the Indian Coast Guard and others.',
+    meta: '14 pages · PDF · 1.2 MB',
+    href: '/media/docs/tiger-force-client-certificates.pdf',
+    cover: '/media/docs/certificates-cover.jpg',
+    alt: 'Performance certificate from Jamia Millia Islamia.',
+  },
 ];
 ---
 
-<Base title="Documents" description="Download the Tiger Force Group company brochure and group profile.">
-  <PageBanner title="Documents" lede="The company brochure and group profile, to read online or download." current="Documents" />
+<Base title="Documents" description="Download the Tiger Force Group company brochure, group profile and client performance certificates.">
+  <PageBanner title="Documents" lede="The company brochure, group profile and client certificates, to read online or download." current="Documents" />
   <div class="page-wide">
     <div class="doc-grid">
       {docs.map((doc) => (
         <article class="doc-card">
           <a class="doc-cover" href={doc.href} target="_blank" rel="noopener">
-            <img {...responsive(doc.cover, '(max-width: 640px) 100vw, 50vw')} alt={doc.alt} loading="lazy" />
+            <img {...responsive(doc.cover, '(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw')} alt={doc.alt} loading="lazy" />
           </a>
           <div class="doc-body">
             <h2>{doc.title}</h2>
