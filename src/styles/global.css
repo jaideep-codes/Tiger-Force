@@ -1,24 +1,24 @@
 /* Tiger Force Group. Palette, angle and textures are taken from the printed brochure. */
 
 :root {
-  --yellow: #fdb912;
-  --yellow-hi: #ffc83a;
-  --black: #07111c;
-  --coal: #16304a;
-  --steel: #d5e2ec;
-  --steel-2: #c5d5e2;
-  --paper: #e7eef4;
-  --white: #f4f8fb;
-  --ink: #102033;
-  --text: #243444;
-  --muted: #4c6274;
-  --rule: #c9d7e3;
-  --rule-dark: rgba(214, 228, 240, 0.16);
-  --on-dark: rgba(226, 236, 244, 0.78);
+  --yellow: #e8b423;
+  --yellow-hi: #f6d36a;
+  --black: #101114;
+  --coal: #23282e;
+  --steel: #e4e0d8;
+  --steel-2: #d4cfc4;
+  --paper: #f3f1ec;
+  --white: #faf8f5;
+  --ink: #16181c;
+  --text: #2a2e33;
+  --muted: #5e656c;
+  --rule: #ddd6cc;
+  --rule-dark: rgba(232, 220, 190, 0.16);
+  --on-dark: rgba(236, 232, 224, 0.78);
   --error: #b42318;
 
-  --field: #10263c;
-  --mist: #d7e3ee;
+  --field: #14181d;
+  --mist: #e8e4dc;
 
   --slant: 14deg;
   --header: 76px;
@@ -1241,14 +1241,11 @@ h3 {
   max-width: 100%;
   max-height: 64px;
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.7;
-  transition: filter 0.4s ease, opacity 0.4s ease;
+  transition: transform 0.45s var(--ease);
 }
 
 .logo-cell:hover img {
-  filter: none;
-  opacity: 1;
+  transform: scale(1.06);
 }
 
 .clients-band .center {

@@ -1,16 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { aboutLinks, articles, serviceLinks, site } from '../data/site';
+import { aboutLinks, getArticle, serviceLinks } from '../data/site';
+import { getSite } from '../lib/store';
 
-export function getStaticPaths() {
-  return articles.map((article) => ({
-    params: { slug: article.slug },
-    props: { article },
-  }));
-}
-
-const { article } = Astro.props;
+const article = getArticle(Astro.params.slug ?? '');
+if (!article) return Astro.rewrite('/404');
+const site = await getSite();
 const href = `/${article.slug}`;
 const isService = serviceLinks.some((link) => link.href === href);
 const siblings = isService ? serviceLinks : aboutLinks;

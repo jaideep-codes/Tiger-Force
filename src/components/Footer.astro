@@ -1,5 +1,8 @@
 ---
-import { serviceLinks, site } from '../data/site';
+import { serviceLinks } from '../data/site';
+import { getSite } from '../lib/store';
+
+const site = await getSite();
 ---
 
 <footer class="site-footer">

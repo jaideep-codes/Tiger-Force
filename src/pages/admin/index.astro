@@ -1,0 +1,231 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { isAuthed } from '../../lib/auth';
+import { getCms, getEnquiries } from '../../lib/store';
+
+export const prerender = false;
+
+if (!isAuthed(Astro.request)) return Astro.redirect('/admin/login');
+
+const cms = await getCms();
+const enquiries = await getEnquiries();
+const waiting = enquiries.filter((item) => item.status === 'new').length;
+const formatter = new Intl.DateTimeFormat('en-IN', {
+  day: 'numeric',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+---
+
+<Admin title="Desk | Tiger Force Group">
+  <div class="desk-shell">
+    <header class="desk-top">
+      <a class="desk-brand" href="/">
+        <img src="/media/crest/group.png" alt="" width="40" height="34" />
+        <span>Tiger Force <b>desk</b></span>
+      </a>
+      <p>{waiting === 0 ? 'No new enquiries' : `${waiting} new ${waiting === 1 ? 'enquiry' : 'enquiries'}`}</p>
+      <button class="desk-text" type="button" id="logout">Sign out</button>
+    </header>
+
+    <div class="desk-body">
+      <nav class="desk-nav" aria-label="Desk">
+        <button type="button" aria-selected="true" data-tab="enquiries">Enquiries</button>
+        <button type="button" aria-selected="false" data-tab="contact">Contact details</button>
+        <button type="button" aria-selected="false" data-tab="posts">Posts on duty</button>
+      </nav>
+
+      <section id="enquiries" data-panel>
+        <div class="desk-head">
+          <h1>Enquiries</h1>
+          <p>Sent from the contact form. Mark one called once you have spoken to them.</p>
+        </div>
+        {enquiries.length === 0 ? (
+          <p class="desk-empty">No enquiries yet. They appear here when someone uses the contact form.</p>
+        ) : (
+          <ul class="enquiry-list">
+            {enquiries.map((item) => (
+              <li class="enquiry-card" data-status={item.status}>
+                <div class="enquiry-meta">
+                  <strong>{item.name}</strong>
+                  <span>{item.service}</span>
+                  <time datetime={item.createdAt}>{formatter.format(new Date(item.createdAt))}</time>
+                </div>
+                <p>{item.message}</p>
+                <p class="enquiry-reach">
+                  <a href={`tel:${item.phone}`}>{item.phone}</a>
+                  {item.email && <a href={`mailto:${item.email}`}>{item.email}</a>}
+                </p>
+                <div class="enquiry-actions">
+                  <span class="status-pill">{item.status}</span>
+                  {item.status !== 'called' && <button type="button" data-id={item.id} data-status="called">Mark called</button>}
+                  {item.status !== 'closed' && <button type="button" data-id={item.id} data-status="closed">Close</button>}
+                  {item.status !== 'new' && <button type="button" data-id={item.id} data-status="new">Mark new</button>}
+                  <button type="button" data-id={item.id} data-status="delete">Delete</button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section id="contact" data-panel hidden>
+        <div class="desk-head">
+          <h1>Contact details</h1>
+          <p>These numbers and addresses appear in the header, footer and contact page.</p>
+        </div>
+        <form class="desk-form" id="contact-form">
+          <label>Primary email <input name="email" type="email" value={cms.site.email} required /></label>
+          <label>Second email <input name="emailAlt" type="email" value={cms.site.emailAlt} required /></label>
+          <label class="span-2">
+            Phone numbers
+            <textarea name="phones" rows="3" required>{cms.site.phones.join('\n')}</textarea>
+          </label>
+          {cms.site.offices.map((office, index) => (
+            <fieldset>
+              <legend>Office {index + 1}</legend>
+              <label>Label <input name="label" value={office.label} required /></label>
+              <label>Address <input name="line" value={office.line} required /></label>
+            </fieldset>
+          ))}
+          <p class="desk-error" role="alert" data-error></p>
+          <p class="desk-ok" data-ok hidden>Contact details saved.</p>
+          <button class="btn btn-yellow" type="submit">Save contact details</button>
+        </form>
+      </section>
+
+      <section id="posts" data-panel hidden>
+        <div class="desk-head">
+          <h1>Posts on duty</h1>
+          <p>The count is the number of Tiger Force people at that site. This list is on the home page.</p>
+        </div>
+        <div id="post-list">
+          {cms.posts.map((post) => (
+            <div class="post-edit" data-row>
+              <label>People <input name="count" type="number" min="0" value={post.count} required /></label>
+              <label>Site <input name="name" value={post.name} required /></label>
+              <label>Work <input name="role" value={post.role} required /></label>
+              <label>Place <input name="place" value={post.place} required /></label>
+              <button type="button" data-remove>Remove</button>
+            </div>
+          ))}
+        </div>
+        <div class="desk-row-actions">
+          <button type="button" id="add-post">Add a post</button>
+          <button class="btn btn-yellow" type="button" id="save-posts">Save posts</button>
+        </div>
+        <p class="desk-error" role="alert" data-posts-error></p>
+        <p class="desk-ok" data-posts-ok hidden>Posts saved. The home page now shows this list.</p>
+      </section>
+    </div>
+  </div>
+</Admin>
+
+<template id="post-template">
+  <div class="post-edit" data-row>
+    <label>People <input name="count" type="number" min="0" value="0" required /></label>
+    <label>Site <input name="name" required /></label>
+    <label>Work <input name="role" required /></label>
+    <label>Place <input name="place" required /></label>
+    <button type="button" data-remove>Remove</button>
+  </div>
+</template>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== tab.dataset.tab;
+      });
+    });
+  });
+
+  document.querySelector('#logout')?.addEventListener('click', async () => {
+    await fetch('/api/admin/logout', { method: 'POST' });
+    window.location.href = '/admin/login';
+  });
+
+  async function send(url: string, body: unknown) {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.status === 401) {
+      window.location.href = '/admin/login';
+      throw new Error('Sign in again.');
+    }
+    if (!response.ok) throw new Error(data.error || 'Save failed.');
+  }
+
+  document.querySelector('#contact-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const ok = form.querySelector<HTMLElement>('[data-ok]')!;
+    error.textContent = '';
+    ok.hidden = true;
+    const data = new FormData(form);
+    const labels = data.getAll('label').map(String);
+    const lines = data.getAll('line').map(String);
+    try {
+      await send('/api/admin/site', {
+        email: data.get('email'),
+        emailAlt: data.get('emailAlt'),
+        phones: String(data.get('phones') || '').split('\n'),
+        offices: labels.map((label, index) => ({ label, line: lines[index] || '' })),
+      });
+      ok.hidden = false;
+    } catch (reason) {
+      error.textContent = reason instanceof Error ? reason.message : 'Save failed.';
+    }
+  });
+
+  const list = document.querySelector('#post-list')!;
+  const template = document.querySelector<HTMLTemplateElement>('#post-template')!;
+  document.querySelector('#add-post')?.addEventListener('click', () => {
+    list.append(template.content.cloneNode(true));
+  });
+  list.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.matches('[data-remove]')) target.closest('[data-row]')?.remove();
+  });
+  document.querySelector('#save-posts')?.addEventListener('click', async () => {
+    const error = document.querySelector<HTMLElement>('[data-posts-error]')!;
+    const ok = document.querySelector<HTMLElement>('[data-posts-ok]')!;
+    error.textContent = '';
+    ok.hidden = true;
+    const posts = [...list.querySelectorAll<HTMLElement>('[data-row]')].map((row) => ({
+      count: Number((row.querySelector<HTMLInputElement>('[name="count"]')!).value),
+      name: row.querySelector<HTMLInputElement>('[name="name"]')!.value,
+      role: row.querySelector<HTMLInputElement>('[name="role"]')!.value,
+      place: row.querySelector<HTMLInputElement>('[name="place"]')!.value,
+    }));
+    try {
+      await send('/api/admin/posts', { posts });
+      ok.hidden = false;
+    } catch (reason) {
+      error.textContent = reason instanceof Error ? reason.message : 'Save failed.';
+    }
+  });
+
+  document.querySelector('#enquiries')?.addEventListener('click', async (event) => {
+    const target = event.target as HTMLElement;
+    if (!target.matches('[data-status]')) return;
+    const button = target as HTMLButtonElement;
+    if (button.dataset.status === 'delete' && !window.confirm('Delete this enquiry? This cannot be undone.')) return;
+    button.disabled = true;
+    try {
+      await send('/api/admin/enquiries', { id: button.dataset.id, status: button.dataset.status });
+      window.location.reload();
+    } catch (reason) {
+      button.disabled = false;
+      window.alert(reason instanceof Error ? reason.message : 'Update failed.');
+    }
+  });
+</script>

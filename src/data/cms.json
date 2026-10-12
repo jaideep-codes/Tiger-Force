@@ -1,0 +1,60 @@
+{
+  "site": {
+    "name": "Tiger Force Group",
+    "email": "info@tigerforcegroup.com",
+    "emailAlt": "tigerforce007@yahoo.com",
+    "phones": [
+      "9266972224",
+      "01146091507",
+      "9811165954"
+    ],
+    "offices": [
+      {
+        "label": "Delhi office",
+        "line": "K-316, Lado Sarai, New Delhi 110 030"
+      },
+      {
+        "label": "Head office",
+        "line": "C-1/2796, Sushant Lok-I, Gurgaon, Haryana"
+      }
+    ]
+  },
+  "posts": [
+    {
+      "count": 894,
+      "name": "Jamia Millia Islamia",
+      "role": "General manpower",
+      "place": "New Delhi"
+    },
+    {
+      "count": 112,
+      "name": "Institute of Chartered Accountants of India",
+      "role": "Security",
+      "place": "Delhi and Noida"
+    },
+    {
+      "count": 98,
+      "name": "Daikin Air-Conditioning India",
+      "role": "Security",
+      "place": "Neemrana, Rajasthan"
+    },
+    {
+      "count": 92,
+      "name": "Fortis Escorts Heart Institute",
+      "role": "Security and manpower",
+      "place": "New Delhi"
+    },
+    {
+      "count": 65,
+      "name": "Ministry of Defence, CWE",
+      "role": "Tradesmen",
+      "place": "New Delhi"
+    },
+    {
+      "count": 52,
+      "name": "Army College of Medical Sciences",
+      "role": "Security, housekeeping, horticulture",
+      "place": "New Delhi"
+    }
+  ]
+}

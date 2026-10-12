@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { site } from '../data/site';
+import { getSite } from '../lib/store';
+
+const site = await getSite();
 ---
 
 <Base title="Contact" description="Contact Tiger Force Group in New Delhi and Gurgaon by phone, email or enquiry form.">
@@ -11,7 +13,7 @@ import { site } from '../data/site';
     current="Contact"
   />
   <div class="page-wide contact-grid">
-    <form class="enquiry" id="enquiry" novalidate data-reveal>
+      <form class="enquiry" id="enquiry" novalidate data-reveal data-email={site.email} data-phone={site.phones[0]}>
       <h2>Send an enquiry</h2>
       <div class="field-row">
         <label class="field">
@@ -41,10 +43,7 @@ import { site } from '../data/site';
       </label>
       <p class="form-error" role="alert" data-error></p>
       <button class="btn btn-yellow" type="submit">Send enquiry</button>
-      <p class="form-note" data-status hidden>
-        Your email app should now open with this enquiry addressed to {site.email}. If it does not, email us
-        directly or call {site.phones[0]}.
-      </p>
+      <p class="form-note" data-status hidden>Enquiry received. We will call you back.</p>
     </form>
 
     <div class="contact-info" data-reveal style="--d:1">
@@ -70,8 +69,6 @@ import { site } from '../data/site';
 </Base>
 
 <script>
-  import { site } from '../data/site';
-
   function bindForm() {
     const form = document.querySelector<HTMLFormElement>('#enquiry');
     if (!form || form.dataset.bound) return;
@@ -79,33 +76,47 @@ import { site } from '../data/site';
     const error = form.querySelector<HTMLElement>('[data-error]')!;
     const status = form.querySelector<HTMLElement>('[data-status]')!;
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const data = new FormData(form);
-      const name = String(data.get('name') || '').trim();
-      const phone = String(data.get('phone') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const service = String(data.get('service') || '');
-      const message = String(data.get('message') || '').trim();
+      const payload = {
+        name: String(data.get('name') || '').trim(),
+        phone: String(data.get('phone') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        service: String(data.get('service') || ''),
+        message: String(data.get('message') || '').trim(),
+      };
 
-      if (!name || phone.replace(/\D/g, '').length < 8 || !message) {
+      if (!payload.name || payload.phone.replace(/\D/g, '').length < 8 || !payload.message) {
         error.textContent = 'Enter your name, a phone number with at least 8 digits, and a message.';
         status.hidden = true;
         return;
       }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
         error.textContent = 'Check the email address, or leave it empty.';
         status.hidden = true;
         return;
       }
 
       error.textContent = '';
-      const lines = [`Name: ${name}`, `Phone: ${phone}`];
-      if (email) lines.push(`Email: ${email}`);
-      lines.push(`Service: ${service}`, '', message);
-      const body = lines.join('\n');
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`${service} enquiry from ${name}`)}&body=${encodeURIComponent(body)}`;
-      status.hidden = false;
+      try {
+        const response = await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Send failed.');
+        status.hidden = false;
+        form.reset();
+      } catch (reason) {
+        const office = form.dataset.email;
+        const lines = [`Name: ${payload.name}`, `Phone: ${payload.phone}`];
+        if (payload.email) lines.push(`Email: ${payload.email}`);
+        lines.push(`Service: ${payload.service}`, '', payload.message);
+        window.location.href = `mailto:${office}?subject=${encodeURIComponent(`${payload.service} enquiry from ${payload.name}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        error.textContent = reason instanceof Error ? `${reason.message} Your email app is opening as a backup.` : 'Your email app is opening as a backup.';
+      }
     });
   }
 

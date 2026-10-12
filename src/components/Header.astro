@@ -1,6 +1,8 @@
 ---
-import { aboutLinks, serviceLinks, site } from '../data/site';
+import { aboutLinks, serviceLinks } from '../data/site';
+import { getSite } from '../lib/store';
 
+const site = await getSite();
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (path === href ? 'page' : undefined);
 const inGroup = (links: { href: string }[]) => links.some((link) => link.href === path);

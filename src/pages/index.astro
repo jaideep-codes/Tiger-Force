@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { sectors, site } from '../data/site';
+import { sectors } from '../data/site';
+import { getCms, getSite } from '../lib/store';
+
+const site = await getSite();
+const { posts } = await getCms();
 
 const credentials = [
   { mark: 'DGR', text: 'Registered, Ministry of Defence' },
@@ -47,15 +51,6 @@ const wings = [
     intro: 'Front-office, hospitality and back-office staff, led by Mr Aditya Nanda, who specialises in the hospitality industry.',
     services: ['Reception desks', 'Data entry and office assistants', 'Food and beverage staff', 'Call centre and IT desks'],
   },
-];
-
-const posts = [
-  { count: 894, name: 'Jamia Millia Islamia', role: 'General manpower', place: 'New Delhi' },
-  { count: 112, name: 'Institute of Chartered Accountants of India', role: 'Security', place: 'Delhi and Noida' },
-  { count: 98, name: 'Daikin Air-Conditioning India', role: 'Security', place: 'Neemrana, Rajasthan' },
-  { count: 92, name: 'Fortis Escorts Heart Institute', role: 'Security and manpower', place: 'New Delhi' },
-  { count: 65, name: 'Ministry of Defence, CWE', role: 'Tradesmen', place: 'New Delhi' },
-  { count: 52, name: 'Army College of Medical Sciences', role: 'Security, housekeeping, horticulture', place: 'New Delhi' },
 ];
 
 const supervision = [
