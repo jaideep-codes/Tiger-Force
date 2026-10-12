@@ -2831,9 +2831,42 @@ html:not(.js) .dossier-panel[hidden] {
     grid-area: actions;
     margin-top: 28px;
   }
+
+  .leader-inner {
+    grid-template-columns: minmax(200px, 0.42fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .dossier-tab {
+    padding: 12px 10px 14px;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (min-width: 1081px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 1081px) and (max-width: 1360px) {
+  .hero-lede {
+    max-width: 29ch;
+  }
 }
 
 @media (max-width: 640px) {
+  .dossier > .dossier-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dossier > .dossier-tabs .dossier-tab {
+    padding: 12px 4px 14px;
+  }
+
   :root {
     --header: 68px;
   }
@@ -3074,7 +3107,7 @@ html:not(.js) .dossier-panel[hidden] {
     justify-content: center;
   }
 
-  body {
+  body:has(> .reach) {
     padding-bottom: 52px;
   }
 }
@@ -3103,9 +3136,7 @@ html:not(.js) .dossier-panel[hidden] {
     transform: none;
   }
 
-  .logo-run-track {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
+  .logo-run {
+    display: none;
   }
 }
