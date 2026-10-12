@@ -1,7 +1,9 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 const COOKIE = 'tf_desk';
-const attempts = new Map<string, { count: number; reset: number }>();
+const WINDOW = 15 * 60 * 1000;
+const MAX_BUCKETS = 5000;
+const buckets = new Map<string, { count: number; reset: number }>();
 
 function secret() {
   const value = import.meta.env.ADMIN_SECRET || process.env.ADMIN_SECRET;
@@ -22,25 +24,36 @@ export function checkPassword(input: string) {
   return timingSafeEqual(expected, given);
 }
 
-export function clientKey(request: Request) {
+function clientKey(request: Request) {
   return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
 }
 
-export function tooManyAttempts(key: string) {
+function bucket(key: string) {
   const now = Date.now();
-  const row = attempts.get(key);
-  if (!row || row.reset < now) return false;
-  return row.count >= 8;
+  let row = buckets.get(key);
+  if (!row || row.reset < now) {
+    if (buckets.size >= MAX_BUCKETS) {
+      for (const [name, item] of buckets) if (item.reset < now) buckets.delete(name);
+      while (buckets.size >= MAX_BUCKETS) buckets.delete(buckets.keys().next().value!);
+    }
+    row = { count: 0, reset: now + WINDOW };
+    buckets.set(key, row);
+  }
+  return row;
 }
 
-export function noteAttempt(key: string, ok: boolean) {
-  const now = Date.now();
-  const row = attempts.get(key);
-  if (!row || row.reset < now) {
-    attempts.set(key, { count: ok ? 0 : 1, reset: now + 15 * 60 * 1000 });
-    return;
-  }
-  row.count = ok ? 0 : row.count + 1;
+// The client key comes from a header anyone can set, so the overall cap is what actually bounds abuse.
+export function isLimited(scope: string, request: Request, perClient: number, overall: number) {
+  return bucket(`${scope}:${clientKey(request)}`).count >= perClient || bucket(scope).count >= overall;
+}
+
+export function noteAttempt(scope: string, request: Request) {
+  bucket(`${scope}:${clientKey(request)}`).count += 1;
+  bucket(scope).count += 1;
+}
+
+export function clearClient(scope: string, request: Request) {
+  buckets.delete(`${scope}:${clientKey(request)}`);
 }
 
 export function sessionCookie() {

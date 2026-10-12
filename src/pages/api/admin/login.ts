@@ -1,11 +1,10 @@
 import type { APIRoute } from 'astro';
-import { checkPassword, clientKey, noteAttempt, sessionCookie, tooManyAttempts } from '../../../lib/auth';
+import { checkPassword, clearClient, isLimited, noteAttempt, sessionCookie } from '../../../lib/auth';
 
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
-  const key = `login:${clientKey(request)}`;
-  if (tooManyAttempts(key)) {
+  if (isLimited('login', request, 8, 40)) {
     return Response.json({ error: 'Too many attempts. Wait a few minutes and try again.' }, { status: 429 });
   }
   let password = '';
@@ -21,8 +20,11 @@ export const POST: APIRoute = async ({ request }) => {
   } catch {
     return Response.json({ error: 'The desk password is not configured.' }, { status: 500 });
   }
-  noteAttempt(key, ok);
-  if (!ok) return Response.json({ error: 'That password is not right.' }, { status: 401 });
+  if (!ok) {
+    noteAttempt('login', request);
+    return Response.json({ error: 'That password is not right.' }, { status: 401 });
+  }
+  clearClient('login', request);
   return new Response(JSON.stringify({ ok: true }), {
     headers: { 'content-type': 'application/json', 'set-cookie': sessionCookie() },
   });
