@@ -16,6 +16,8 @@
   --rule-dark: rgba(232, 220, 190, 0.16);
   --on-dark: rgba(236, 232, 224, 0.78);
   --error: #b42318;
+  --whatsapp: #25d366;
+  --whatsapp-dark: #128c7e;
 
   --field: #14181d;
   --mist: #e8e4dc;
@@ -479,10 +481,11 @@ h3 {
 .header-wa {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 40px;
-  padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: var(--white);
+  padding: 0 18px;
+  background: var(--whatsapp);
+  color: #fff;
   font-family: var(--display);
   font-stretch: 100%;
   font-size: 13px;
@@ -492,12 +495,15 @@ h3 {
   text-transform: uppercase;
   white-space: nowrap;
   clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-  transition: border-color 0.25s ease, color 0.25s ease;
+  transition: background 0.25s ease;
 }
 
 .header-wa:hover {
-  border-color: var(--yellow);
-  color: var(--yellow);
+  background: var(--whatsapp-dark);
+}
+
+.wa-icon {
+  flex: 0 0 auto;
 }
 
 .header-call {
@@ -2030,6 +2036,98 @@ h3 {
   line-height: 1.55;
 }
 
+.dossier {
+  scroll-margin-top: calc(var(--header) + 16px);
+}
+
+.dossier-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 0 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dossier-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-family: var(--display);
+  font-stretch: 75%;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.dossier-tab span {
+  color: var(--yellow);
+  font-stretch: 62%;
+}
+
+.dossier-tab[aria-selected='true'] {
+  border-bottom-color: var(--yellow);
+  color: var(--ink);
+}
+
+.dossier-tabs.is-leaves {
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  overflow: visible;
+}
+
+.dossier-tabs.is-leaves .dossier-tab {
+  padding: 8px 12px 10px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.dossier-panel.is-in {
+  animation: dossier-in 0.45s var(--ease);
+}
+
+.dossier-block + .dossier-block {
+  margin-top: 8px;
+}
+
+.dossier-panel h2 {
+  margin-top: 28px;
+  font-size: clamp(26px, 2.6vw, 36px);
+}
+
+.dossier-block:first-child h2,
+.dossier-panel > h2:first-child {
+  margin-top: 0;
+}
+
+@keyframes dossier-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html:not(.js) .dossier-panel {
+  display: block;
+}
+
+html:not(.js) .dossier-panel[hidden] {
+  display: block;
+}
+
 .aside-phone {
   display: block;
   margin-bottom: 18px;
@@ -2923,14 +3021,20 @@ h3 {
   text-transform: uppercase;
 }
 
-.reach a:last-child {
-  background: var(--yellow);
-  color: var(--ink);
+.reach a.reach-wa {
+  gap: 8px;
+  background: var(--whatsapp);
+  color: #fff;
 }
 
 .reach a:hover {
   background: var(--white);
   color: var(--ink);
+}
+
+.reach a.reach-wa:hover {
+  background: var(--whatsapp-dark);
+  color: #fff;
 }
 
 .nav-open .reach {

@@ -1,6 +1,7 @@
 ---
 import { aboutLinks, serviceLinks } from '../data/site';
 import { getSite } from '../lib/store';
+import WhatsAppIcon from './WhatsAppIcon.astro';
 
 const site = await getSite();
 const phoneDigits = (site.phones[0] ?? '').replace(/\D/g, '');
@@ -43,7 +44,7 @@ const inGroup = (links: { href: string }[]) => links.some((link) => link.href ==
     </ul>
   </nav>
 
-  <a class="header-wa" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a class="header-wa" href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp</a>
   <a class="header-call" href={`tel:+91${site.phones[0]}`}>
     <span>Call</span> {site.phones[0]}
   </a>

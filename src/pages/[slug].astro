@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
+import ArticleBlocks from '../components/ArticleBlocks.astro';
+import SecurityDossier from '../components/SecurityDossier.astro';
 import { aboutLinks, getArticle, serviceLinks } from '../data/site';
 import { getSite } from '../lib/store';
 
@@ -24,47 +26,25 @@ const tone = isService ? article.slug : 'group';
 
   <div class="page-body">
     <article class="prose">
-      {article.image && (
-        <figure class:list={['prose-figure', article.portrait && 'is-portrait']} data-reveal="wipe">
-          <img src={article.image} alt={article.imageAlt || ''} />
-        </figure>
+      {article.slug === 'security' ? (
+        <SecurityDossier sections={article.sections} image={article.image} imageAlt={article.imageAlt} />
+      ) : (
+        <>
+          {article.image && (
+            <figure class:list={['prose-figure', article.portrait && 'is-portrait']} data-reveal="wipe">
+              <img src={article.image} alt={article.imageAlt || ''} />
+            </figure>
+          )}
+          {article.sections.map((section) => (
+            <section>
+              {section.heading && <h2 data-reveal>{section.heading}</h2>}
+              <div data-reveal>
+                <ArticleBlocks blocks={section.blocks} />
+              </div>
+            </section>
+          ))}
+        </>
       )}
-      {article.sections.map((section) => (
-        <section>
-          {section.heading && <h2 data-reveal>{section.heading}</h2>}
-          {section.blocks.map((block) => {
-            if (block.kind === 'prose') {
-              return block.paragraphs.map((paragraph) => <p data-reveal>{paragraph}</p>);
-            }
-            if (block.kind === 'figure') {
-              return (
-                <figure class:list={['section-figure', block.wide && 'is-wide']} data-reveal>
-                  <img src={block.src} alt={block.alt} loading="lazy" />
-                </figure>
-              );
-            }
-            if (block.kind === 'list') {
-              return (
-                <ul class="checks">
-                  {block.items.map((item, index) => (
-                    <li data-reveal style={`--d:${Math.min(index, 6)}`}>{item}</li>
-                  ))}
-                </ul>
-              );
-            }
-            return (
-              <dl class="cards">
-                {block.items.map((item, index) => (
-                  <div data-reveal style={`--d:${index % 3}`}>
-                    <dt>{item.title}</dt>
-                    <dd>{item.text}</dd>
-                  </div>
-                ))}
-              </dl>
-            );
-          })}
-        </section>
-      ))}
     </article>
 
     <aside class="page-aside">

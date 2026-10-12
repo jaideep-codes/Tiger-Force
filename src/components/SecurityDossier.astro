@@ -1,0 +1,238 @@
+---
+import ArticleBlocks from './ArticleBlocks.astro';
+import type { Section } from '../data/site';
+
+interface Props {
+  sections: Section[];
+  image?: string;
+  imageAlt?: string;
+}
+
+interface Leaf {
+  id: string;
+  label: string;
+  section: Section;
+  showHeading?: boolean;
+}
+
+interface Chapter {
+  id: string;
+  label: string;
+  intro?: Section;
+  sections: Section[];
+  leaves?: Leaf[];
+}
+
+const { sections, image, imageAlt } = Astro.props;
+
+function byHeading(heading: string) {
+  const section = sections.find((item) => item.heading === heading);
+  if (!section) throw new Error(`Missing security section: ${heading}`);
+  return section;
+}
+
+const systemsIntro = byHeading('Comprehensive security solutions through technology');
+const systemLeaves: Leaf[] = [
+  ['Face attendance kiosk', 'Face kiosk'],
+  ['Mobile attendance system', 'Mobile attendance'],
+  ['Guard patrol system', 'Guard patrol'],
+  ['Anti-sleep alarm system', 'Anti-sleep'],
+  ['Visitor management system', 'Visitors'],
+  ['Material movement system', 'Material'],
+  ['QR-based vehicle entry and exit system', 'Vehicle QR'],
+].map(([heading, label]) => ({
+  id: heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+  label,
+  section: byHeading(heading),
+  showHeading: true,
+}));
+
+const trainingLeaves: Leaf[] = [
+  ['Training and supervision', 'Supervision'],
+  ['Shift supervisors’ training: firefighting, first aid, and disaster management', 'Programme'],
+  ['Training of security personnel', 'Duties'],
+  ['Firefighting', 'Firefighting'],
+  ['First aid', 'First aid'],
+  ['Disaster management', 'Disaster'],
+  ['Other training topics', 'Other topics'],
+].map(([heading, label]) => ({
+  id: heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+  label,
+  section: byHeading(heading),
+  showHeading: true,
+}));
+
+const chapters: Chapter[] = [
+  {
+    id: 'service',
+    label: 'Service',
+    sections: [sections.find((section) => !section.heading) ?? sections[0]],
+  },
+  { id: 'guarding', label: 'Guarding', sections: [byHeading('Uniformed guarding')] },
+  {
+    id: 'deployment',
+    label: 'Deployment',
+    sections: [],
+    leaves: [
+      { id: 'stages', label: 'Three stages', section: byHeading('Our deployment system'), showHeading: true },
+      { id: 'first-days', label: 'First 24 days', section: byHeading('Post-deployment: the first 24 days'), showHeading: true },
+    ],
+  },
+  {
+    id: 'events',
+    label: 'Events',
+    sections: [],
+    leaves: [
+      { id: 'cover', label: 'Events', section: byHeading('Events, audit, and special cover'), showHeading: true },
+      { id: 'equipment', label: 'Equipment', section: byHeading('Security equipment'), showHeading: true },
+      { id: 'consultancy', label: 'Consultancy', section: byHeading('Security consultancy and investigations'), showHeading: true },
+    ],
+  },
+  { id: 'systems', label: 'Systems', intro: systemsIntro, sections: [], leaves: systemLeaves },
+  { id: 'training', label: 'Training', sections: [], leaves: trainingLeaves },
+  { id: 'on-post', label: 'On post', sections: [byHeading('Other value added services')] },
+];
+---
+
+<div class="dossier" data-switch>
+  <div class="dossier-tabs" role="tablist" aria-label="Security services">
+    {
+      chapters.map((chapter, index) => (
+        <button
+          type="button"
+          class="dossier-tab"
+          role="tab"
+          id={`security-tab-${chapter.id}`}
+          aria-controls={`security-panel-${chapter.id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+        >
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          {chapter.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="dossier-stage">
+    {
+      chapters.map((chapter, index) => (
+        <section
+          class:list={['dossier-panel', index === 0 && 'is-on']}
+          id={`security-panel-${chapter.id}`}
+          role="tabpanel"
+          aria-labelledby={`security-tab-${chapter.id}`}
+          hidden={index === 0 ? undefined : true}
+        >
+          {chapter.id === 'service' && image && (
+            <figure class="prose-figure">
+              <img src={image} alt={imageAlt || ''} />
+            </figure>
+          )}
+          {chapter.intro && (
+            <div class="dossier-block">
+              {chapter.intro.heading && <h2>{chapter.intro.heading}</h2>}
+              <ArticleBlocks blocks={chapter.intro.blocks} />
+            </div>
+          )}
+          {chapter.sections.map((section) => (
+            <div class="dossier-block">
+              {section.heading && <h2>{section.heading}</h2>}
+              <ArticleBlocks blocks={section.blocks} />
+            </div>
+          ))}
+          {chapter.leaves && (
+            <div class="dossier-leaves" data-switch>
+              <div class="dossier-tabs is-leaves" role="tablist" aria-label={chapter.label}>
+                {chapter.leaves.map((leaf, leafIndex) => (
+                  <button
+                    type="button"
+                    class="dossier-tab"
+                    role="tab"
+                    id={`security-tab-${leaf.id}`}
+                    aria-controls={`security-panel-${leaf.id}`}
+                    aria-selected={leafIndex === 0 ? 'true' : 'false'}
+                    tabindex={leafIndex === 0 ? 0 : -1}
+                  >
+                    {leaf.label}
+                  </button>
+                ))}
+              </div>
+              <div class="dossier-stage">
+                {chapter.leaves.map((leaf, leafIndex) => (
+                  <div
+                    class:list={['dossier-panel', leafIndex === 0 && 'is-on']}
+                    id={`security-panel-${leaf.id}`}
+                    role="tabpanel"
+                    aria-labelledby={`security-tab-${leaf.id}`}
+                    hidden={leafIndex === 0 ? undefined : true}
+                  >
+                    {leaf.showHeading && leaf.section.heading && <h2>{leaf.section.heading}</h2>}
+                    <ArticleBlocks blocks={leaf.section.blocks} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  function bindDossier() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll<HTMLElement>('[data-switch]').forEach((root) => {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>(':scope > .dossier-tabs > [role="tab"]')];
+      const panels = [...root.querySelectorAll<HTMLElement>(':scope > .dossier-stage > [role="tabpanel"]')];
+      if (!tabs.length) return;
+
+      function select(next: HTMLButtonElement) {
+        const id = next.getAttribute('aria-controls');
+        tabs.forEach((tab) => {
+          const on = tab === next;
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          const on = panel.id === id;
+          panel.hidden = !on;
+          panel.classList.toggle('is-on', on);
+          if (on && !reduce) {
+            panel.classList.remove('is-in');
+            void panel.offsetWidth;
+            panel.classList.add('is-in');
+          }
+        });
+        if (root.classList.contains('dossier')) {
+          const top = root.getBoundingClientRect().top;
+          if (top < 88) {
+            root.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+          }
+        }
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', (event) => {
+          const key = event.key;
+          if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key)) return;
+          event.preventDefault();
+          const last = tabs.length - 1;
+          const target =
+            key === 'Home' ? 0 : key === 'End' ? last : key === 'ArrowRight' ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
+          tabs[target].focus();
+          select(tabs[target]);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', bindDossier);
+  bindDossier();
+</script>

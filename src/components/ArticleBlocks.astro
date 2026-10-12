@@ -1,0 +1,43 @@
+---
+import type { Block } from '../data/site';
+
+interface Props {
+  blocks: Block[];
+}
+
+const { blocks } = Astro.props;
+---
+
+{
+  blocks.map((block) => {
+    if (block.kind === 'prose') {
+      return block.paragraphs.map((paragraph) => <p>{paragraph}</p>);
+    }
+    if (block.kind === 'figure') {
+      return (
+        <figure class:list={['section-figure', block.wide && 'is-wide']}>
+          <img src={block.src} alt={block.alt} loading="lazy" />
+        </figure>
+      );
+    }
+    if (block.kind === 'list') {
+      return (
+        <ul class="checks">
+          {block.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      );
+    }
+    return (
+      <dl class="cards">
+        {block.items.map((item) => (
+          <div>
+            <dt>{item.title}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  })
+}
