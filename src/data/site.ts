@@ -148,6 +148,14 @@ export const aboutLinks = [
   { href: '/why-tiger-force', label: 'Why Tiger Force' },
 ];
 
+export const socials = [
+  { name: 'LinkedIn', href: '#', icon: 'linkedin' },
+  { name: 'Facebook', href: '#', icon: 'facebook' },
+  { name: 'Instagram', href: '#', icon: 'instagram' },
+  { name: 'YouTube', href: '#', icon: 'youtube' },
+  { name: 'X', href: '#', icon: 'x' },
+] as const;
+
 export const serviceLinks = [
   { href: '/security', label: 'Security' },
   { href: '/housekeeping', label: 'Housekeeping' },

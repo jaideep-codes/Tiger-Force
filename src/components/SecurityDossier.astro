@@ -4,8 +4,6 @@ import type { Section } from '../data/site';
 
 interface Props {
   sections: Section[];
-  image?: string;
-  imageAlt?: string;
 }
 
 interface Leaf {
@@ -18,12 +16,14 @@ interface Leaf {
 interface Chapter {
   id: string;
   label: string;
+  image: string;
+  imageAlt: string;
   intro?: Section;
   sections: Section[];
   leaves?: Leaf[];
 }
 
-const { sections, image, imageAlt } = Astro.props;
+const { sections } = Astro.props;
 
 function byHeading(heading: string) {
   const section = sections.find((item) => item.heading === heading);
@@ -66,12 +66,22 @@ const chapters: Chapter[] = [
   {
     id: 'service',
     label: 'Service',
+    image: '/media/home/three.jpg',
+    imageAlt: 'Three Tiger Force guards in uniform.',
     sections: [sections.find((section) => !section.heading) ?? sections[0]],
   },
-  { id: 'guarding', label: 'Guarding', sections: [byHeading('Uniformed guarding')] },
+  {
+    id: 'guarding',
+    label: 'Guarding',
+    image: '/media/home/radio.jpg',
+    imageAlt: 'A uniformed Tiger Force guard on the radio.',
+    sections: [byHeading('Uniformed guarding')],
+  },
   {
     id: 'deployment',
     label: 'Deployment',
+    image: '/media/gallery/wa.jpg',
+    imageAlt: 'A briefing beside trucks at a logistics yard.',
     sections: [],
     leaves: [
       { id: 'stages', label: 'Three stages', section: byHeading('Our deployment system'), showHeading: true },
@@ -81,6 +91,8 @@ const chapters: Chapter[] = [
   {
     id: 'events',
     label: 'Events',
+    image: '/media/gallery/picture-19.jpg',
+    imageAlt: 'Guards posted at an exhibition stand.',
     sections: [],
     leaves: [
       { id: 'cover', label: 'Events', section: byHeading('Events, audit, and special cover'), showHeading: true },
@@ -88,9 +100,30 @@ const chapters: Chapter[] = [
       { id: 'consultancy', label: 'Consultancy', section: byHeading('Security consultancy and investigations'), showHeading: true },
     ],
   },
-  { id: 'systems', label: 'Systems', intro: systemsIntro, sections: [], leaves: systemLeaves },
-  { id: 'training', label: 'Training', sections: [], leaves: trainingLeaves },
-  { id: 'on-post', label: 'On post', sections: [byHeading('Other value added services')] },
+  {
+    id: 'systems',
+    label: 'Systems',
+    image: '/media/gallery/picture-20.jpg',
+    imageAlt: 'Tiger Force staff at a reception desk with visitor registers.',
+    intro: systemsIntro,
+    sections: [],
+    leaves: systemLeaves,
+  },
+  {
+    id: 'training',
+    label: 'Training',
+    image: '/media/gallery/training-fire-drill-2.jpg',
+    imageAlt: 'Guards practising with a fire extinguisher during a fire drill.',
+    sections: [],
+    leaves: trainingLeaves,
+  },
+  {
+    id: 'on-post',
+    label: 'On post',
+    image: '/media/gallery/picture-212.jpg',
+    imageAlt: 'Tiger Force guards on duty among visitors at an event.',
+    sections: [byHeading('Other value added services')],
+  },
 ];
 ---
 
@@ -124,11 +157,9 @@ const chapters: Chapter[] = [
           aria-labelledby={`security-tab-${chapter.id}`}
           hidden={index === 0 ? undefined : true}
         >
-          {chapter.id === 'service' && image && (
-            <figure class="prose-figure">
-              <img src={image} alt={imageAlt || ''} />
-            </figure>
-          )}
+          <figure class="prose-figure dossier-figure">
+            <img src={chapter.image} alt={chapter.imageAlt} loading={index === 0 ? 'eager' : 'lazy'} />
+          </figure>
           {chapter.intro && (
             <div class="dossier-block">
               {chapter.intro.heading && <h2>{chapter.intro.heading}</h2>}
@@ -181,58 +212,74 @@ const chapters: Chapter[] = [
 </div>
 
 <script>
-  function bindDossier() {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    document.querySelectorAll<HTMLElement>('[data-switch]').forEach((root) => {
-      if (root.dataset.bound === '1') return;
-      root.dataset.bound = '1';
-
-      const tabs = [...root.querySelectorAll<HTMLButtonElement>(':scope > .dossier-tabs > [role="tab"]')];
-      const panels = [...root.querySelectorAll<HTMLElement>(':scope > .dossier-stage > [role="tabpanel"]')];
-      if (!tabs.length) return;
-
-      function select(next: HTMLButtonElement) {
-        const id = next.getAttribute('aria-controls');
-        tabs.forEach((tab) => {
-          const on = tab === next;
-          tab.setAttribute('aria-selected', on ? 'true' : 'false');
-          tab.tabIndex = on ? 0 : -1;
-        });
-        panels.forEach((panel) => {
-          const on = panel.id === id;
-          panel.hidden = !on;
-          panel.classList.toggle('is-on', on);
-          if (on && !reduce) {
-            panel.classList.remove('is-in');
-            void panel.offsetWidth;
-            panel.classList.add('is-in');
-          }
-        });
-        if (root.classList.contains('dossier')) {
-          const top = root.getBoundingClientRect().top;
-          if (top < 88) {
-            root.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-          }
-        }
-      }
-
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => select(tab));
-        tab.addEventListener('keydown', (event) => {
-          const key = event.key;
-          if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key)) return;
-          event.preventDefault();
-          const last = tabs.length - 1;
-          const target =
-            key === 'Home' ? 0 : key === 'End' ? last : key === 'ArrowRight' ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
-          tabs[target].focus();
-          select(tabs[target]);
-        });
-      });
-    });
+  function parts(root: Element) {
+    return {
+      tabs: [...root.querySelectorAll<HTMLButtonElement>(':scope > .dossier-tabs > [role="tab"]')],
+      panels: [...root.querySelectorAll<HTMLElement>(':scope > .dossier-stage > [role="tabpanel"]')],
+    };
   }
 
-  document.addEventListener('astro:page-load', bindDossier);
-  bindDossier();
+  function select(next: HTMLButtonElement) {
+    const root = next.closest('[data-switch]');
+    if (!root) return;
+    const { tabs, panels } = parts(root);
+    const id = next.getAttribute('aria-controls');
+
+    tabs.forEach((tab) => {
+      const on = tab === next;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      const on = panel.id === id;
+      panel.hidden = !on;
+      panel.classList.toggle('is-on', on);
+      if (on) panel.querySelectorAll('img[loading="lazy"]').forEach((img) => img.setAttribute('loading', 'eager'));
+      if (on && !reduce()) {
+        panel.classList.remove('is-in');
+        void panel.offsetWidth;
+        panel.classList.add('is-in');
+      }
+    });
+
+    if (root.classList.contains('dossier')) {
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header')) || 76;
+      const top = root.getBoundingClientRect().top;
+      if (top < header) window.scrollTo({ top: window.scrollY + top - header - 16, behavior: 'auto' });
+    }
+  }
+
+  const w = window as Window & { __dossierBound?: boolean };
+  if (!w.__dossierBound) {
+    w.__dossierBound = true;
+
+    document.addEventListener('click', (event) => {
+      const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-switch] .dossier-tab');
+      if (tab) select(tab);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const tab = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-switch] .dossier-tab');
+      if (!tab || !['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+      const root = tab.closest('[data-switch]');
+      if (!root) return;
+      const { tabs } = parts(root);
+      const index = tabs.indexOf(tab);
+      if (index < 0) return;
+      event.preventDefault();
+      const last = tabs.length - 1;
+      const target =
+        event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? last
+            : event.key === 'ArrowRight'
+              ? (index + 1) % tabs.length
+              : (index - 1 + tabs.length) % tabs.length;
+      tabs[target].focus();
+      select(tabs[target]);
+    });
+  }
 </script>

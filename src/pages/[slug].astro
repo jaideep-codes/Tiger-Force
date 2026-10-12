@@ -27,7 +27,7 @@ const tone = isService ? article.slug : 'group';
   <div class="page-body">
     <article class="prose">
       {article.slug === 'security' ? (
-        <SecurityDossier sections={article.sections} image={article.image} imageAlt={article.imageAlt} />
+        <SecurityDossier sections={article.sections} />
       ) : (
         <>
           {article.image && (
