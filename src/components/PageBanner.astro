@@ -17,7 +17,9 @@ const crests: Record<string, string> = {
 const crest = crests[tone] ?? crests.group;
 ---
 
-<header class={`banner tone-${tone}`}>
+<header class={`banner tone-${tone}`} data-banner>
+  <div class="banner-sweep" aria-hidden="true"><span></span></div>
+  <span class="banner-slash" aria-hidden="true"><span></span></span>
   <div class="banner-inner">
     <div class="banner-copy">
       <ol class="crumbs">
@@ -25,7 +27,8 @@ const crest = crests[tone] ?? crests.group;
         {trail && <li>{trail}</li>}
         <li aria-current="page">{current}</li>
       </ol>
-      <h1 class="banner-title">{title}</h1>
+      <h1 class="banner-title"><span>{title}</span></h1>
+      <span class="banner-draw" aria-hidden="true"><span></span></span>
       {lede && <p class="banner-lede">{lede}</p>}
     </div>
     <img class="banner-crest" src={crest} alt="" />

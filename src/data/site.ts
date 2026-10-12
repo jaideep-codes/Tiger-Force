@@ -61,7 +61,6 @@ export const aboutLinks = [
   { href: '/ethos', label: 'Ethos' },
   { href: '/mds-profile', label: 'MD’s profile' },
   { href: '/mds-message', label: 'MD’s message' },
-  { href: '/eds-profile', label: 'ED’s profile' },
   { href: '/why-tiger-force', label: 'Why Tiger Force' },
 ];
 
@@ -89,6 +88,7 @@ export type Article = {
   description: string;
   image?: string;
   imageAlt?: string;
+  portrait?: boolean;
   sections: Section[];
 };
 
@@ -292,8 +292,9 @@ export const articles: Article[] = [
     lede: 'Managing Director. Thirty-two years in the Indian Army, then two decades building Tiger Force.',
     description:
       'Profile of Col K. K. Nanda (Retd), Managing Director of Tiger Force Security Services.',
-    image: '/media/gallery/picture-19.jpg',
-    imageAlt: 'Guards posted at an exhibition stand.',
+    image: '/media/team/kk-nanda.jpg',
+    imageAlt: 'Col K. K. Nanda (Retd), Managing Director of Tiger Force Group.',
+    portrait: true,
     sections: [
       {
         blocks: [
@@ -316,8 +317,9 @@ export const articles: Article[] = [
     kicker: 'MD’s message',
     lede: 'Col K. K. Nanda (Retd) on two decades of Tiger Force Group.',
     description: 'Message from Col K. K. Nanda (Retd), Managing Director of Tiger Force Group.',
-    image: '/media/gallery/picture-1.jpg',
-    imageAlt: 'Tiger Force guards assembled outdoors for parade.',
+    image: '/media/team/kk-nanda.jpg',
+    imageAlt: 'Col K. K. Nanda (Retd), Managing Director of Tiger Force Group.',
+    portrait: true,
     sections: [
       {
         blocks: [
@@ -330,26 +332,6 @@ export const articles: Article[] = [
               'Dedicated people cover operations, administration, and HR. Delivery is on time. The service is monitored. A professional survey comes before personnel are placed, and senior operational staff stay at the client’s location in the early days so the environment and the procedures settle.',
               'The approach with clients and with staff has been an honest one. That is what has distinguished the company. Personnel are paid on time. Their welfare is part of the work. Many of the officers come from an army background. The security personnel are the strength of the company.',
               'We look forward to you as a client.',
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'eds-profile',
-    title: 'Executive Director',
-    kicker: 'ED’s profile',
-    lede: 'This profile has not been published.',
-    description: 'The Executive Director profile at Tiger Force Group is not yet published.',
-    sections: [
-      {
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'The current Tiger Force website reserves this page and does not publish a biography. Nothing has been invented to fill it. When the company releases the Executive Director’s profile, it belongs here.',
-              'For the published leadership record, read the Managing Director’s profile.',
             ],
           },
         ],

@@ -25,7 +25,7 @@ const tone = isService ? article.slug : 'group';
   <div class="page-body">
     <article class="prose">
       {article.image && (
-        <figure class="prose-figure" data-reveal="wipe">
+        <figure class:list={['prose-figure', article.portrait && 'is-portrait']} data-reveal="wipe">
           <img src={article.image} alt={article.imageAlt || ''} />
         </figure>
       )}
@@ -58,9 +58,6 @@ const tone = isService ? article.slug : 'group';
           })}
         </section>
       ))}
-      {article.slug === 'eds-profile' && (
-        <p data-reveal><a class="btn btn-navy" href="/mds-profile">Read the MD’s profile</a></p>
-      )}
     </article>
 
     <aside class="page-aside">

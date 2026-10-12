@@ -104,25 +104,284 @@ const business = {
       }
 
       function heroIntro(hero: HTMLElement) {
+        const sweep = hero.querySelector<HTMLElement>('.hero-sweep span');
+        const draw = hero.querySelector<HTMLElement>('.hero-draw span');
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-        tl.from(hero.querySelector('.hero-panels'), {
-          clipPath: 'inset(0% 100% 0% 0%)',
-          duration: 1.15,
-          ease: 'expo.inOut',
-        })
+
+        if (sweep) {
+          gsap.set(sweep, { scaleX: 0, transformOrigin: 'left center' });
+          tl.to(sweep, { scaleX: 1, duration: 0.5, ease: 'power4.inOut' }).to(sweep, {
+            scaleX: 0,
+            duration: 0.42,
+            ease: 'power4.in',
+            transformOrigin: 'right center',
+          });
+        }
+
+        tl.from(
+          hero.querySelector('.hero-panels'),
+          { clipPath: 'inset(0% 100% 0% 0%)', duration: 1.05, ease: 'expo.inOut' },
+          0.15,
+        )
           .from(
             hero.querySelectorAll('.hero-panel'),
-            { clipPath: 'inset(0% 100% 0% 0%)', duration: 1.15, stagger: 0.12, ease: 'expo.inOut', clearProps: 'clipPath' },
-            0.18,
+            { yPercent: 36, autoAlpha: 0, duration: 0.95, stagger: 0.13, ease: 'power3.out', clearProps: 'transform' },
+            0.32,
           )
           .from(
             hero.querySelectorAll('.hero-panel img'),
-            { scale: 1.16, duration: 1.7, stagger: 0.12, clearProps: 'transform' },
-            0.3,
+            { scale: 1.22, duration: 1.55, stagger: 0.13, clearProps: 'transform' },
+            0.4,
           )
-          .from(hero.querySelectorAll('.hero-line > span'), { yPercent: 115, duration: 1.1, stagger: 0.08 }, 0.08)
-          .from(hero.querySelectorAll('.hero-panel-copy'), { autoAlpha: 0, y: 18, duration: 0.7, stagger: 0.1 }, 0.72)
-          .from(hero.querySelectorAll('[data-intro-fade]'), { autoAlpha: 0, y: 14, duration: 0.9, stagger: 0.08 }, 0.55);
+          .from(
+            hero.querySelectorAll('.hero-line > span'),
+            { yPercent: 120, duration: 1, stagger: 0.1, ease: 'power4.out' },
+            0.2,
+          )
+          .from(hero.querySelectorAll('.hero-panel-copy'), { autoAlpha: 0, y: 32, duration: 0.65, stagger: 0.1 }, 0.9)
+          .from(hero.querySelectorAll('[data-intro-fade]'), { autoAlpha: 0, y: 24, duration: 0.7, stagger: 0.09 }, 0.62);
+
+        if (draw) {
+          gsap.set(draw, { scaleX: 0, transformOrigin: 'left center' });
+          tl.to(draw, { scaleX: 1, duration: 0.55, ease: 'power3.inOut' }, 1);
+        }
+      }
+
+      function homeScroll() {
+        const once = (trigger: Element | string, start = 'top 84%') => ({
+          trigger,
+          start,
+          once: true as const,
+        });
+
+        gsap.from('.creds li', {
+          y: 32,
+          autoAlpha: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'back.out(1.6)',
+          scrollTrigger: once('.creds', 'top 94%'),
+        });
+
+        const wings = gsap.utils.toArray<HTMLElement>('.wing');
+        if (wings.length) {
+          gsap.from(wings, {
+            y: 80,
+            autoAlpha: 0,
+            duration: 0.9,
+            stagger: 0.15,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: once('.wing-grid', 'top 82%'),
+          });
+          gsap.from('.wing-bar', {
+            scaleX: 0,
+            duration: 0.7,
+            stagger: 0.15,
+            ease: 'power3.inOut',
+            transformOrigin: 'left center',
+            scrollTrigger: once('.wing-grid', 'top 82%'),
+          });
+          gsap.from('.wing-crest', {
+            scale: 0.4,
+            autoAlpha: 0,
+            duration: 0.7,
+            stagger: 0.15,
+            ease: 'back.out(1.8)',
+            transformOrigin: 'center',
+            scrollTrigger: once('.wing-grid', 'top 80%'),
+          });
+        }
+
+        gsap.from('.metrics li', {
+          y: 56,
+          autoAlpha: 0,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: once('.metrics', 'top 80%'),
+        });
+
+        gsap.from('.metric-value', {
+          scale: 0.45,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'back.out(1.7)',
+          transformOrigin: 'left center',
+          clearProps: 'transform',
+          scrollTrigger: once('.metrics', 'top 80%'),
+        });
+
+        gsap.from('.star-points li', {
+          y: 40,
+          autoAlpha: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'back.out(1.4)',
+          scrollTrigger: once('.star-points', 'top 86%'),
+        });
+
+        const photo = document.querySelector<HTMLElement>('.leader-photo');
+        const portrait = photo?.querySelector('img');
+        if (photo && portrait) {
+          const tl = gsap.timeline({ scrollTrigger: once(photo, 'top 80%') });
+          tl.from(photo, { autoAlpha: 0, x: -48, duration: 0.9, ease: 'power3.out' }).fromTo(
+            portrait,
+            { clipPath: 'polygon(50% 0, 50% 0, 50% 100%, 50% 100%)' },
+            {
+              clipPath: 'polygon(14% 0, 100% 0, 86% 100%, 0 100%)',
+              duration: 1.05,
+              ease: 'expo.inOut',
+              clearProps: 'clipPath',
+            },
+            0,
+          );
+        }
+
+        gsap.from('.clients-band .sector-chips li', {
+          y: 18,
+          autoAlpha: 0,
+          duration: 0.45,
+          stagger: 0.045,
+          ease: 'power2.out',
+          scrollTrigger: once('.clients-band .sector-chips', 'top 88%'),
+        });
+
+        gsap.from('.clients-band .logo-cell', {
+          y: 36,
+          autoAlpha: 0,
+          scale: 0.86,
+          duration: 0.5,
+          stagger: 0.04,
+          ease: 'back.out(1.4)',
+          clearProps: 'transform',
+          scrollTrigger: once('.clients-band .logo-grid', 'top 88%'),
+        });
+
+        const slash = document.querySelector<HTMLElement>('.cta-slash span');
+        if (slash) {
+          gsap.from(slash, {
+            scaleY: 0,
+            duration: 0.75,
+            ease: 'power3.inOut',
+            transformOrigin: 'bottom center',
+            scrollTrigger: once('.cta', 'top 86%'),
+          });
+        }
+      }
+
+      function bannerIntro(banner: HTMLElement) {
+        const sweep = banner.querySelector<HTMLElement>('.banner-sweep span');
+        const draw = banner.querySelector<HTMLElement>('.banner-draw span');
+        const slash = banner.querySelector<HTMLElement>('.banner-slash span');
+        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+
+        if (sweep) {
+          gsap.set(sweep, { scaleX: 0, transformOrigin: 'left center' });
+          tl.to(sweep, { scaleX: 1, duration: 0.46, ease: 'power4.inOut' }).to(sweep, {
+            scaleX: 0,
+            duration: 0.38,
+            ease: 'power4.in',
+            transformOrigin: 'right center',
+          });
+        }
+
+        tl.from(banner.querySelector('.banner-title > span'), { yPercent: 115, duration: 0.9, ease: 'power4.out' }, 0.08)
+          .from(banner.querySelector('.crumbs'), { autoAlpha: 0, y: 14, duration: 0.5 }, 0.28)
+          .from(banner.querySelector('.banner-lede'), { autoAlpha: 0, y: 22, duration: 0.65 }, 0.42)
+          .from(
+            banner.querySelector('.banner-crest'),
+            { autoAlpha: 0, scale: 0.55, duration: 0.75, ease: 'back.out(1.7)', transformOrigin: 'center', clearProps: 'transform' },
+            0.22,
+          );
+
+        if (draw) {
+          gsap.set(draw, { scaleX: 0, transformOrigin: 'left center' });
+          tl.to(draw, { scaleX: 1, duration: 0.5, ease: 'power3.inOut' }, 0.62);
+        }
+        if (slash) {
+          tl.from(slash, { scaleY: 0, duration: 0.7, ease: 'power3.inOut', transformOrigin: 'bottom center' }, 0.16);
+        }
+      }
+
+      function pageMotion() {
+        const banner = document.querySelector<HTMLElement>('[data-banner]');
+        if (!banner) return;
+        bannerIntro(banner);
+
+        const once = (trigger: Element | string, start = 'top 86%') => ({
+          trigger,
+          start,
+          once: true as const,
+        });
+
+        const enquiry = document.querySelector<HTMLElement>('.enquiry');
+        const info = document.querySelector<HTMLElement>('.contact-info');
+        if (enquiry) {
+          gsap.from(enquiry, {
+            x: -64,
+            autoAlpha: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          });
+        }
+        if (info) {
+          gsap.from(info, {
+            x: 64,
+            autoAlpha: 0,
+            duration: 0.85,
+            delay: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          });
+        }
+
+        const aside = document.querySelector<HTMLElement>('.page-aside');
+        if (aside) {
+          gsap.from(aside.children, {
+            x: 48,
+            autoAlpha: 0,
+            duration: 0.75,
+            stagger: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: once(aside, 'top 88%'),
+          });
+        }
+
+        if (document.querySelector('.clients-page')) {
+          gsap.from('.clients-count', { y: 22, autoAlpha: 0, duration: 0.55, ease: 'power3.out' });
+          gsap.from('.clients-page .sector-chips li', {
+            y: 18,
+            autoAlpha: 0,
+            duration: 0.45,
+            stagger: 0.04,
+            ease: 'power2.out',
+          });
+          gsap.from('.clients-page .logo-cell', {
+            y: 32,
+            autoAlpha: 0,
+            scale: 0.88,
+            duration: 0.45,
+            stagger: 0.028,
+            ease: 'power2.out',
+            clearProps: 'transform',
+            scrollTrigger: once('.clients-page .logo-grid', 'top 90%'),
+          });
+        }
+
+        const docs = gsap.utils.toArray<HTMLElement>('.doc');
+        if (docs.length) {
+          gsap.from(docs, {
+            y: 56,
+            autoAlpha: 0,
+            duration: 0.75,
+            stagger: 0.14,
+            ease: 'power3.out',
+            scrollTrigger: once('.doc-grid', 'top 86%'),
+          });
+        }
       }
 
       function sweepRule(out: boolean) {
@@ -171,34 +430,64 @@ const business = {
           const hero = document.querySelector<HTMLElement>('[data-intro]');
           if (hero) {
             heroIntro(hero);
+            homeScroll();
             gsap.to(hero.querySelector('.hero-copy'), {
-              yPercent: -12,
+              yPercent: -18,
               ease: 'none',
               scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 },
             });
+          } else {
+            pageMotion();
           }
 
-          gsap.utils.toArray<HTMLElement>('.wing-photo img, .mosaic-item img').forEach((img) => {
+          gsap.utils.toArray<HTMLElement>('.metric-value').forEach((el) => {
+            const target = Number(el.textContent);
+            if (!Number.isFinite(target)) return;
+            const proxy = { n: 0 };
+            el.textContent = '0';
+            ScrollTrigger.create({
+              trigger: el,
+              start: 'top 86%',
+              once: true,
+              onEnter: () =>
+                gsap.to(proxy, {
+                  n: target,
+                  duration: 1.35,
+                  ease: 'power2.out',
+                  onUpdate: () => {
+                    el.textContent = String(Math.round(proxy.n));
+                  },
+                }),
+            });
+          });
+
+          gsap.utils.toArray<HTMLElement>('.mosaic-item img').forEach((img) => {
             gsap.fromTo(
               img,
-              { '--py': '-28px' },
+              { '--py': '-8px' },
               {
-                '--py': '28px',
+                '--py': '8px',
                 ease: 'none',
                 scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
               },
             );
           });
 
-          gsap.utils.toArray<HTMLElement>('.post').forEach((row) => {
-            gsap.from(row, {
-              x: -36,
+          const posts = gsap.utils.toArray<HTMLElement>('.post');
+          if (posts.length) {
+            gsap.from(posts, {
+              x: -88,
               autoAlpha: 0,
-              ease: 'none',
-              scrollTrigger: { trigger: row, start: 'top 96%', end: 'top 74%', scrub: 0.45 },
+              duration: 0.72,
+              stagger: 0.07,
+              ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: { trigger: '.post-list', start: 'top 84%', once: true },
             });
-          });
+          }
 
+          const home = Boolean(hero);
+          const riseDistance = home ? 64 : 48;
           const rise = gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="wipe"]):not(.post)');
           const fold = window.innerHeight * 0.88;
           const inView = rise.filter((el) => el.getBoundingClientRect().top < fold);
@@ -206,30 +495,34 @@ const business = {
           if (inView.length) {
             gsap.fromTo(
               inView,
-              { autoAlpha: 0, y: 22 },
-              { autoAlpha: 1, y: 0, duration: 1.15, ease: 'power3.out', stagger: 0.07, delay: 0.15 },
+              { autoAlpha: 0, y: riseDistance },
+              { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, delay: home ? 0.15 : 0.35 },
             );
           }
-          gsap.set(below, { autoAlpha: 0, y: 22 });
+          gsap.set(below, { autoAlpha: 0, y: riseDistance });
           ScrollTrigger.batch(below, {
-            start: 'top 88%',
+            start: 'top 86%',
             once: true,
             onEnter: (batch) =>
               gsap.to(batch, {
                 autoAlpha: 1,
                 y: 0,
-                duration: 1.15,
+                duration: 0.8,
                 ease: 'power3.out',
-                stagger: 0.07,
+                stagger: 0.08,
                 overwrite: true,
               }),
           });
 
           gsap.utils.toArray<HTMLElement>('[data-reveal="wipe"]').forEach((el) => {
             const img = el.querySelector('img');
-            const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
-            tl.fromTo(el, { clipPath: shut }, { clipPath: open, duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' });
-            if (img) tl.from(img, { scale: 1.12, duration: 1.9, ease: 'expo.out' }, 0.15);
+            const delay = Number.parseFloat(el.style.getPropertyValue('--d')) * 0.12 || 0;
+            const tl = gsap.timeline({
+              delay,
+              scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+            });
+            tl.fromTo(el, { clipPath: shut }, { clipPath: open, duration: 1.05, ease: 'expo.inOut', clearProps: 'clipPath' });
+            if (img) tl.from(img, { scale: 1.14, duration: 1.35, ease: 'expo.out', clearProps: 'transform' }, 0.12);
           });
         });
       }

@@ -13,7 +13,7 @@ const site = await getSite();
     current="Contact"
   />
   <div class="page-wide contact-grid">
-      <form class="enquiry" id="enquiry" novalidate data-reveal data-email={site.email} data-phone={site.phones[0]}>
+      <form class="enquiry" id="enquiry" novalidate data-email={site.email} data-phone={site.phones[0]}>
       <h2>Send an enquiry</h2>
       <div class="field-row">
         <label class="field">
@@ -56,7 +56,7 @@ const site = await getSite();
       <p class="form-note" data-status hidden>Enquiry received. We will call you back.</p>
     </form>
 
-    <div class="contact-info" data-reveal style="--d:1">
+    <div class="contact-info">
       <div class="info-block">
         <h2>Call</h2>
         {site.phones.map((phone) => (

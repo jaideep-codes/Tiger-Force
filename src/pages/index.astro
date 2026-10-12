@@ -26,8 +26,6 @@ const wings = [
     name: 'Security',
     href: '/security',
     crest: '/media/crest/security.png',
-    photo: '/media/home/three.jpg',
-    photoAlt: 'Three Tiger Force guards posted outside a building.',
     intro: 'Guards verified by the police before deployment and briefed before every shift. Headed by Col K. K. Nanda (Retd).',
     services: ['Uniformed guarding', 'Event and VIP security', 'Security audits and surveys', 'Investigations'],
   },
@@ -36,8 +34,6 @@ const wings = [
     name: 'Housekeeping',
     href: '/housekeeping',
     crest: '/media/crest/housekeeping.png',
-    photo: '/media/housekeeping-wide.jpg',
-    photoAlt: 'A housekeeper preparing a hotel room.',
     intro: 'Mechanised cleaning, the right chemical for each surface, regular audits and a relationship manager for every site.',
     services: ['Offices and IT parks', 'Hospitals', 'Hotels', 'Factories and warehouses'],
   },
@@ -46,8 +42,6 @@ const wings = [
     name: 'Manpower',
     href: '/manpower',
     crest: '/media/crest/manpower.png',
-    photo: '/media/gallery/picture-20.jpg',
-    photoAlt: 'Tiger Force staff at a reception desk.',
     intro: 'Front-office, hospitality and back-office staff, led by Mr Aditya Nanda, who specialises in the hospitality industry.',
     services: ['Reception desks', 'Data entry and office assistants', 'Food and beverage staff', 'Call centre and IT desks'],
   },
@@ -84,6 +78,7 @@ const gallery = [
   description="Tiger Force Group provides security, housekeeping and manpower services. Registered with DGR, Ministry of Defence. PSARA licensed and ISO certified. Led by Col K. K. Nanda (Retd)."
 >
   <section class="hero" data-intro aria-labelledby="hero-title">
+    <div class="hero-sweep" aria-hidden="true"><span></span></div>
     <div class="hero-copy">
       <p class="eyebrow" data-intro-fade>DGR registered · Ministry of Defence</p>
       <h1 id="hero-title">
@@ -91,6 +86,7 @@ const gallery = [
         <span class="hero-line"><span>housekeepers,</span></span>
         <span class="hero-line"><span>office staff.</span></span>
       </h1>
+      <span class="hero-draw" aria-hidden="true"><span></span></span>
       <p class="hero-lede" data-intro-fade>
         For government offices, hospitals, universities, hotels and factories across Delhi NCR. Briefed before the
         shift. Checked on the post.
@@ -142,10 +138,8 @@ const gallery = [
       </div>
       <div class="wing-grid">
         {wings.map((wing) => (
-          <article class="wing" data-reveal>
-            <figure class="wing-photo">
-              <img src={wing.photo} alt={wing.photoAlt} loading="lazy" />
-            </figure>
+          <article class="wing">
+            <span class="wing-bar" aria-hidden="true"></span>
             <div class="wing-body">
               <img class="wing-crest" src={wing.crest} alt="" width="84" height="73" loading="lazy" />
               <h3>{wing.name}</h3>
@@ -201,7 +195,7 @@ const gallery = [
       </div>
       <ul class="metrics">
         {supervision.map((item) => (
-          <li data-reveal>
+          <li>
             <span class="metric-value">{item.value}</span>
             <span class="metric-unit">{item.unit}</span>
             <span class="metric-label">{item.label}</span>
@@ -215,7 +209,7 @@ const gallery = [
         </div>
         <ul class="star-points">
           {starPoints.map((point) => (
-            <li data-reveal><b>{point.title}</b>{point.text}</li>
+            <li><b>{point.title}</b>{point.text}</li>
           ))}
         </ul>
       </div>
@@ -224,7 +218,7 @@ const gallery = [
 
   <section class="leader" aria-labelledby="leader-title">
     <div class="wrap leader-inner">
-      <figure class="leader-photo" data-reveal>
+      <figure class="leader-photo">
         <img src="/media/team/kk-nanda.jpg" alt="Col K. K. Nanda (Retd)" width="348" height="371" loading="lazy" />
         <figcaption><strong>Col K. K. Nanda (Retd)</strong>Managing Director</figcaption>
       </figure>
@@ -256,10 +250,10 @@ const gallery = [
         <p class="eyebrow" data-reveal>Clients</p>
         <h2 id="clients-title" data-reveal>Trusted by government and industry</h2>
       </div>
-      <ul class="sector-chips" data-reveal>
+      <ul class="sector-chips">
         {sectors.map((sector) => <li>{sector}</li>)}
       </ul>
-      <div class="logo-grid" data-reveal>
+      <div class="logo-grid">
         {logos.map((src) => (
           <div class="logo-cell"><img src={src} alt="" loading="lazy" /></div>
         ))}
@@ -286,6 +280,7 @@ const gallery = [
   </section>
 
   <section class="cta" aria-labelledby="cta-title">
+    <span class="cta-slash" aria-hidden="true"><span></span></span>
     <div class="cta-inner">
       <div>
         <h2 id="cta-title" data-reveal>Request a site survey</h2>

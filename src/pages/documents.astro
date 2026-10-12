@@ -15,7 +15,7 @@ const docs = [
   <div class="page-wide">
     <div class="doc-grid">
       {docs.map((doc, index) => (
-        <button type="button" class="doc" data-full={doc.src} data-alt={doc.alt} data-reveal style={`--d:${index}`}>
+        <button type="button" class="doc" data-full={doc.src} data-alt={doc.alt} style={`--d:${index}`}>
           <img src={doc.src} alt={doc.alt} loading="lazy" />
           <span>View full size</span>
         </button>
