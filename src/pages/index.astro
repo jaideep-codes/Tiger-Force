@@ -7,10 +7,10 @@ const site = await getSite();
 const { posts } = await getCms();
 
 const credentials = [
-  { mark: 'DGR', text: 'Registered, Ministry of Defence' },
-  { mark: 'PSARA', text: 'Licensed across multiple states' },
-  { mark: 'ISO', text: '9001:2015 · 14001:2015 · SA 8000:2014' },
-  { mark: 'CAPSI', text: 'Active member' },
+  { mark: 'DGR', text: 'Registered, Ministry of Defence', href: '/documents' },
+  { mark: 'PSARA', text: 'Licensed across multiple states', href: '/documents' },
+  { mark: 'ISO', text: '9001:2015 · 14001:2015 · SA 8000:2014', href: '/documents' },
+  { mark: 'CAPSI', text: 'Active member', href: '/documents' },
   { mark: '20+ yrs', text: 'In security services' },
 ];
 
@@ -123,7 +123,13 @@ const gallery = [
   <section class="creds" aria-label="Credentials">
     <ul>
       {credentials.map((item) => (
-        <li><b>{item.mark}</b> {item.text}</li>
+        <li>
+          {item.href ? (
+            <a href={item.href}><b>{item.mark}</b> {item.text}</a>
+          ) : (
+            <><b>{item.mark}</b> {item.text}</>
+          )}
+        </li>
       ))}
     </ul>
   </section>

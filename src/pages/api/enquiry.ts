@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { isLimited, noteAttempt } from '../../lib/auth';
-import { getEnquiries, parseEnquiry, saveEnquiries, type Enquiry } from '../../lib/store';
+import { acceptEnquiry } from '../../lib/delivery';
+import { sendEnquiryEmail } from '../../lib/mail';
+import { enquiryStore } from '../../lib/store';
 
 export const prerender = false;
 
@@ -15,16 +17,10 @@ export const POST: APIRoute = async ({ request }) => {
   } catch {
     return Response.json({ error: 'The enquiry could not be read.' }, { status: 400 });
   }
-  const parsed = parseEnquiry(body);
-  if (typeof parsed === 'string') return Response.json({ error: parsed }, { status: 400 });
-  const item: Enquiry = {
-    ...parsed,
-    id: crypto.randomUUID(),
-    status: 'new',
-    createdAt: new Date().toISOString(),
-  };
-  const items = await getEnquiries();
-  items.unshift(item);
-  await saveEnquiries(items.slice(0, 500));
+  const result = await acceptEnquiry(body, { kv: enquiryStore(), email: sendEnquiryEmail });
+  if (!result.ok) {
+    const status = result.error.startsWith('The enquiry could not be saved') ? 503 : 400;
+    return Response.json({ error: result.error }, { status });
+  }
   return Response.json({ ok: true });
 };

@@ -1,6 +1,11 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import fallback from '../data/cms.json';
+import { upstashKv, type KeyValue } from './kv';
+import type { Enquiry } from './enquiry';
+
+export type { Enquiry, EnquiryStatus } from './enquiry';
+export { parseEnquiry } from './enquiry';
 
 export type Office = { label: string; line: string };
 export type Post = { count: number; name: string; role: string; place: string };
@@ -15,20 +20,51 @@ export type Cms = {
   posts: Post[];
 };
 
-export type EnquiryStatus = 'new' | 'called' | 'closed';
-export type Enquiry = {
-  id: string;
-  name: string;
-  phone: string;
-  email: string;
-  service: string;
-  message: string;
-  status: EnquiryStatus;
-  createdAt: string;
-};
-
 const cmsPath = join(process.cwd(), 'src/data/cms.json');
 const enquiryPath = join(process.cwd(), 'data/enquiries.json');
+export const CMS_KEY = 'tf:cms';
+export const ENQUIRY_KEY = 'tf:enquiries';
+
+export function remoteKv(): KeyValue | null {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return null;
+  return upstashKv(url, token);
+}
+
+function fileValue(path: string): KeyValue {
+  return {
+    async get() {
+      try {
+        return await readFile(path, 'utf8');
+      } catch {
+        return null;
+      }
+    },
+    async set(_key, value) {
+      await writeJson(path, JSON.parse(value) as unknown);
+    },
+  };
+}
+
+function readOnlyKv(): KeyValue {
+  return {
+    async get() {
+      return null;
+    },
+    async set() {
+      throw new Error('Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN to save data on Vercel.');
+    },
+  };
+}
+
+export function cmsStore(): KeyValue {
+  return remoteKv() ?? (process.env.VERCEL ? readOnlyKv() : fileValue(cmsPath));
+}
+
+export function enquiryStore(): KeyValue {
+  return remoteKv() ?? (process.env.VERCEL ? readOnlyKv() : fileValue(enquiryPath));
+}
 
 async function writeJson(path: string, data: unknown) {
   await mkdir(dirname(path), { recursive: true });
@@ -38,6 +74,15 @@ async function writeJson(path: string, data: unknown) {
 }
 
 export async function getCms(): Promise<Cms> {
+  try {
+    const raw = await cmsStore().get(CMS_KEY);
+    if (raw) {
+      const data = JSON.parse(raw) as Cms;
+      if (data?.site && Array.isArray(data.posts)) return data;
+    }
+  } catch {
+    /* Use the copy shipped with the site. */
+  }
   try {
     const raw = await readFile(cmsPath, 'utf8');
     const data = JSON.parse(raw) as Cms;
@@ -49,7 +94,7 @@ export async function getCms(): Promise<Cms> {
 }
 
 export async function saveCms(data: Cms) {
-  await writeJson(cmsPath, data);
+  await cmsStore().set(CMS_KEY, JSON.stringify(data));
 }
 
 export async function getSite() {
@@ -63,7 +108,8 @@ export async function getSite() {
 
 export async function getEnquiries(): Promise<Enquiry[]> {
   try {
-    const raw = await readFile(enquiryPath, 'utf8');
+    const raw = await enquiryStore().get(ENQUIRY_KEY);
+    if (!raw) return [];
     const data = JSON.parse(raw) as Enquiry[];
     return Array.isArray(data) ? data : [];
   } catch {
@@ -72,7 +118,7 @@ export async function getEnquiries(): Promise<Enquiry[]> {
 }
 
 export async function saveEnquiries(items: Enquiry[]) {
-  await writeJson(enquiryPath, items);
+  await enquiryStore().set(ENQUIRY_KEY, JSON.stringify(items));
 }
 
 const emailOk = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -125,18 +171,3 @@ export function parsePosts(input: unknown): Post[] | string {
   return posts;
 }
 
-export function parseEnquiry(input: unknown): Omit<Enquiry, 'id' | 'status' | 'createdAt'> | string {
-  if (!input || typeof input !== 'object') return 'The enquiry is empty.';
-  const body = input as Record<string, unknown>;
-  const name = String(body.name || '').trim();
-  const phone = String(body.phone || '').trim();
-  const email = String(body.email || '').trim();
-  const service = String(body.service || '').trim();
-  const message = String(body.message || '').trim();
-  if (!name || name.length > 80 || phone.replace(/\D/g, '').length < 8 || message.length < 2 || message.length > 2000) {
-    return 'Enter your name, a phone number with at least 8 digits, and a message.';
-  }
-  if (email && !emailOk(email)) return 'Check the email address, or leave it empty.';
-  if (!['Security', 'Housekeeping', 'Manpower'].includes(service)) return 'Choose a service.';
-  return { name, phone, email, service, message };
-}

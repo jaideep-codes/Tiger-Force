@@ -37,9 +37,19 @@ const site = await getSite();
           <label><input type="radio" name="service" value="Manpower" /> Manpower</label>
         </div>
       </fieldset>
+      <div class="field-row">
+        <label class="field">
+          <span>City or site</span>
+          <input name="city" autocomplete="address-level2" />
+        </label>
+        <label class="field">
+          <span>People needed</span>
+          <input name="headcount" inputmode="numeric" />
+        </label>
+      </div>
       <label class="field">
         <span>Message</span>
-        <textarea name="message" rows="5" required placeholder="Site location, type of premises and how many people you need."></textarea>
+        <textarea name="message" rows="5" required placeholder="Type of premises and the shifts you need covered."></textarea>
       </label>
       <p class="form-error" role="alert" data-error></p>
       <button class="btn btn-yellow" type="submit">Send enquiry</button>
@@ -86,6 +96,10 @@ const site = await getSite();
         service: String(data.get('service') || ''),
         message: String(data.get('message') || '').trim(),
       };
+      const city = String(data.get('city') || '').trim();
+      const headcount = String(data.get('headcount') || '').trim();
+      if (city) payload.message += `\nCity or site: ${city}`;
+      if (headcount) payload.message += `\nPeople needed: ${headcount}`;
 
       if (!payload.name || payload.phone.replace(/\D/g, '').length < 8 || !payload.message) {
         error.textContent = 'Enter your name, a phone number with at least 8 digits, and a message.';
