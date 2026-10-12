@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import Lightbox from '../components/Lightbox.astro';
+import { fullSize, responsive } from '../lib/images';
 
 const shots = [
   { src: '/media/gallery/picture-1.jpg', alt: 'Tiger Force guards assembled for parade.', label: 'Morning parade' },
@@ -27,8 +28,12 @@ const shots = [
   <div class="page-wide">
     <div class="photo-grid">
       {shots.map((shot, index) => (
-        <button type="button" class="photo" data-full={shot.src} data-alt={shot.alt} data-reveal="wipe" style={`--d:${index % 3}`}>
-          <img src={shot.src} alt={shot.alt} loading="lazy" />
+        <button type="button" class="photo" data-full={fullSize(shot.src)} data-alt={shot.alt} data-reveal="wipe" style={`--d:${index % 3}`}>
+          <img
+            {...responsive(shot.src, '(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw')}
+            alt={shot.alt}
+            loading="lazy"
+          />
           <span>{shot.label}</span>
         </button>
       ))}

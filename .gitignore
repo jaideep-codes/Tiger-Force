@@ -6,3 +6,5 @@ dist
 .superpowers
 .env
 data/enquiries.json
+public/media/_opt
+src/data/image-sizes.json

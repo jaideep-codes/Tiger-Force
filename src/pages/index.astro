@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { sectors } from '../data/site';
 import { getCms, getSite } from '../lib/store';
+import { responsive } from '../lib/images';
 
 const site = await getSite();
 const { posts } = await getCms();
@@ -109,7 +110,7 @@ const gallery = [
         <a class="hero-panel" href={panel.href}>
           <span class="hero-panel-media">
             <img
-              src={panel.src}
+              {...responsive(panel.src, '(max-width: 1080px) 60vw, 40vw')}
               alt={panel.alt}
               style={`object-position:${panel.position}`}
               fetchpriority={index === 0 ? 'high' : undefined}
@@ -248,7 +249,7 @@ const gallery = [
   <section class="leader" aria-labelledby="leader-title">
     <div class="wrap leader-inner">
       <figure class="leader-photo">
-        <img src="/media/team/kk-nanda.jpg" alt="Col K. K. Nanda (Retd)" width="348" height="371" loading="lazy" />
+        <img {...responsive('/media/team/kk-nanda.jpg', '348px')} alt="Col K. K. Nanda (Retd)" loading="lazy" />
         <figcaption><strong>Col K. K. Nanda (Retd)</strong>Managing Director</figcaption>
       </figure>
       <div>
@@ -298,28 +299,16 @@ const gallery = [
         <h2 id="gallery-title" data-reveal>On duty</h2>
       </div>
       <div class="mosaic">
-        {gallery.map((shot) => (
+        {gallery.map((shot, index) => (
           <a class="mosaic-item" href="/gallery" data-reveal="wipe">
-            <img src={shot.src} alt={shot.alt} loading="lazy" />
+            <img
+              {...responsive(shot.src, index === 0 ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 50vw, 25vw')}
+              alt={shot.alt}
+              loading="lazy"
+            />
             <span>{shot.label}</span>
           </a>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="cta" aria-labelledby="cta-title">
-    <span class="cta-slash" aria-hidden="true"><span></span></span>
-    <div class="cta-inner">
-      <div>
-        <h2 id="cta-title" data-reveal>Request a site survey</h2>
-        <p data-reveal>
-          We survey your premises and send a written report with our recommendations before anyone is deployed.
-        </p>
-      </div>
-      <div class="cta-actions" data-reveal>
-        <a class="btn btn-light" href="/contact">Send an enquiry</a>
-        <a class="cta-phone" href={`tel:+91${site.phones[0]}`}>{site.phones[0]}</a>
       </div>
     </div>
   </section>

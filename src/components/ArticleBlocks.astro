@@ -1,5 +1,6 @@
 ---
 import type { Block } from '../data/site';
+import { responsive } from '../lib/images';
 
 interface Props {
   blocks: Block[];
@@ -16,7 +17,7 @@ const { blocks } = Astro.props;
     if (block.kind === 'figure') {
       return (
         <figure class:list={['section-figure', block.wide && 'is-wide']}>
-          <img src={block.src} alt={block.alt} loading="lazy" />
+          <img {...responsive(block.src, block.wide ? '(max-width: 800px) 100vw, 760px' : '360px')} alt={block.alt} loading="lazy" />
         </figure>
       );
     }

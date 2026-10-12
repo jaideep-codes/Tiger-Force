@@ -259,17 +259,6 @@ const business = {
           clearProps: 'transform',
           scrollTrigger: once('.clients-band .logo-grid', 'top 88%'),
         });
-
-        const slash = document.querySelector<HTMLElement>('.cta-slash span');
-        if (slash) {
-          gsap.from(slash, {
-            scaleY: 0,
-            duration: 0.75,
-            ease: 'power3.inOut',
-            transformOrigin: 'bottom center',
-            scrollTrigger: once('.cta', 'top 86%'),
-          });
-        }
       }
 
       function bannerIntro(banner: HTMLElement) {

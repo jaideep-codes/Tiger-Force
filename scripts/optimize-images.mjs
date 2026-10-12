@@ -1,32 +1,43 @@
-import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
+import { dirname, join, relative, sep } from 'node:path';
 import sharp from 'sharp';
 
-const root = new URL('../public/media/', import.meta.url);
+const root = 'public/media';
+const out = 'public/media/_opt';
+const manifestPath = 'src/data/image-sizes.json';
+const widths = [480, 800, 1200, 1600];
+const skip = new Set(['_opt', 'clients']);
 
-async function files(dir) {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const found = [];
-  for (const entry of entries) {
+async function* walk(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (skip.has(entry.name)) continue;
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) found.push(...(await files(path)));
-    else if (/\.jpe?g$/i.test(entry.name)) found.push(path);
+    if (entry.isDirectory()) yield* walk(path);
+    else if (/\.(jpe?g|png)$/i.test(entry.name)) yield path;
   }
-  return found;
 }
 
-let saved = 0;
-for (const path of await files(root.pathname)) {
-  const before = await stat(path);
-  if (before.size < 250_000) continue;
-  const ext = extname(path).toLowerCase();
-  const image = sharp(await readFile(path), { failOn: 'none' }).rotate();
-  const meta = await image.metadata();
-  const resized = image.resize({ width: 1800, height: 1800, fit: 'inside', withoutEnlargement: true });
-  const output = ext === '.png' ? await resized.png({ compressionLevel: 9, palette: true }).toBuffer() : await resized.jpeg({ quality: 72, mozjpeg: true }).toBuffer();
-  if (output.length >= before.size) continue;
-  await writeFile(path, output);
-  saved += before.size - output.length;
-  console.log(`${path} ${before.size} -> ${output.length} (${meta.width}x${meta.height})`);
+const mtime = (path) => stat(path).then((s) => s.mtimeMs, () => 0);
+
+const manifest = {};
+let written = 0;
+
+for await (const file of walk(root)) {
+  const rel = relative(root, file).split(sep).join('/');
+  const { width, height } = await sharp(file).metadata();
+  const sizes = [...new Set(widths.map((w) => Math.min(w, width)))];
+  const source = await mtime(file);
+
+  for (const w of sizes) {
+    const target = join(out, rel.replace(/\.\w+$/, `-${w}.webp`));
+    if ((await mtime(target)) > source) continue;
+    await mkdir(dirname(target), { recursive: true });
+    await sharp(file).resize({ width: w, withoutEnlargement: true }).webp({ quality: 72, effort: 5 }).toFile(target);
+    written += 1;
+  }
+
+  manifest[`/media/${rel}`] = { width, height, widths: sizes };
 }
-console.log(`saved ${saved} bytes`);
+
+await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+console.log(`images: ${Object.keys(manifest).length} sources, ${written} variants written`);

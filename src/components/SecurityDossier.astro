@@ -1,6 +1,7 @@
 ---
 import ArticleBlocks from './ArticleBlocks.astro';
 import type { Section } from '../data/site';
+import { responsive } from '../lib/images';
 
 interface Props {
   sections: Section[];
@@ -158,7 +159,11 @@ const chapters: Chapter[] = [
           hidden={index === 0 ? undefined : true}
         >
           <figure class="prose-figure dossier-figure">
-            <img src={chapter.image} alt={chapter.imageAlt} loading={index === 0 ? 'eager' : 'lazy'} />
+            <img
+              {...responsive(chapter.image, '(max-width: 800px) 100vw, 760px')}
+              alt={chapter.imageAlt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+            />
           </figure>
           {chapter.intro && (
             <div class="dossier-block">

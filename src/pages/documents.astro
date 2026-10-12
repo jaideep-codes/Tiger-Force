@@ -29,7 +29,7 @@ const docs = [
       {docs.map((doc) => (
         <article class="doc-card">
           <a class="doc-cover" href={doc.href} target="_blank" rel="noopener">
-            <img src={doc.cover} alt={doc.alt} loading="lazy" />
+            <img {...responsive(doc.cover, '(max-width: 640px) 100vw, 50vw')} alt={doc.alt} loading="lazy" />
           </a>
           <div class="doc-body">
             <h2>{doc.title}</h2>

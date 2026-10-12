@@ -5,6 +5,7 @@ import ArticleBlocks from '../components/ArticleBlocks.astro';
 import SecurityDossier from '../components/SecurityDossier.astro';
 import { aboutLinks, getArticle, serviceLinks } from '../data/site';
 import { getSite } from '../lib/store';
+import { responsive } from '../lib/images';
 
 const article = getArticle(Astro.params.slug ?? '');
 if (!article) return Astro.rewrite('/404');
@@ -32,7 +33,10 @@ const tone = isService ? article.slug : 'group';
         <>
           {article.image && (
             <figure class:list={['prose-figure', article.portrait && 'is-portrait']} data-reveal="wipe">
-              <img src={article.image} alt={article.imageAlt || ''} />
+              <img
+                {...responsive(article.image, article.portrait ? '280px' : '(max-width: 800px) 100vw, 760px')}
+                alt={article.imageAlt || ''}
+              />
             </figure>
           )}
           {article.sections.map((section) => (
