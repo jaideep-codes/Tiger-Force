@@ -243,7 +243,7 @@ export const articles: Article[] = [
     slug: 'vision',
     title: 'Our vision',
     kicker: 'Vision',
-    lede: 'Touching lives by providing quality manpower solutions — on the sites where a missed post is felt immediately.',
+    lede: 'Touching lives across the globe by providing quality manpower solutions — on the sites where a missed post is felt immediately.',
     description: 'Tiger Force Group’s vision: quality manpower solutions that hold up where people depend on them.',
     image: '/media/gallery/wa.jpg',
     imageAlt: 'A briefing beside trucks at a logistics yard.',
@@ -253,7 +253,7 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'The stated vision is to touch lives by providing quality manpower solutions. In practice that means the guard at a hospital entrance, the housekeeping team on a hotel floor, and the desk that a visitor actually meets.',
+              'Our vision is to touch lives across the globe by providing quality manpower solutions. In practice that means the guard at a hospital entrance, the housekeeping team on a hotel floor, and the desk that a visitor actually meets.',
               'The highest standard in security, housekeeping, and manpower is the work. Clients are treated as partners. Demand is taken as it is, then met with trained people, timely delivery, and constant monitoring.',
             ],
           },
@@ -364,6 +364,9 @@ export const articles: Article[] = [
               'Dedicated people for operations, administration, and HR.',
               'Timely delivery, value for money, and constant monitoring.',
               'A professional survey before deployment, then senior operational staff on the client’s location while the environment, process, and procedures settle.',
+              'An honest approach with clients, staff, and personnel. That is what has made the company stand apart.',
+              'The welfare and well-being of personnel are looked after, and they are always paid on time. The manpower is the strength of the company.',
+              'A team of highly trained officers, with efficient and motivated staff.',
             ],
           },
         ],
@@ -387,7 +390,7 @@ export const articles: Article[] = [
             kind: 'prose',
             paragraphs: [
               'Tiger Force Security Services is headed by Col K. K. Nanda (Retd), a known name in the security industry. He served in the Army for 32 years, during which he commanded an infantry battalion. He was an instructor at the National Defence Academy, Khadakwasla, Pune, and Chief Instructor at the NCC Women Officer Training School, Gwalior.',
-              'Col Nanda works as a security consultant and auditor for multinational companies. He has organised security for major events in the country, including provision of security to Mr Bill Gates, and he specialises in event security. He has written security manuals, trained senior executives from the industry, and set down standard operating procedures across the field.',
+              'Col Nanda works as a security consultant and auditor for multinational companies. He has organised security for major events in the country, including provision of security to Mr Bill Gates, and he specialises in event security. He has written security manuals, trained senior executives from the industry, and set down standard operating procedures across the field. A keen golfer and a good sportsman, he takes an active interest in the development of security in the country.',
               'Before Tiger Force, he was Regional Director of Tops Security for six and a half years and sat on its board. He has handled security for industrial houses, five-star hotels, and LG Electronics, and he has written the security for events including the Hrithik Roshan Nite and the Japan Life show at Jawaharlal Nehru Stadium, the Sansui Movie Awards at Indira Gandhi Stadium, and the International Jewellery Exhibition at ITPO. Celebrity and VVIP cover has included Bill Gates and Cindy Crawford.',
               'He built Tiger Force Group into a disciplined, result-oriented company whose attention stays on the client: a clear security solution, and close support after the people are on post.',
             ],
@@ -470,7 +473,7 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'It is a privilege to present Tiger Force Group, and to thank the clients who have stayed with the company for the past nineteen years — two decades of continuous work.',
+              'It is a privilege to present Tiger Force Group, and to thank the clients who have stayed with the company through more than two decades of continuous work.',
               'The endeavour has been the highest standard in security, housekeeping, and manpower. Clients are partners. The requirement is understood first, then met in the form the site actually needs.',
               'The client list crosses sectors: LG Electronics India, Videocon, Honda, Shoppers Stop, Paras Hospital, Sheraton New Delhi Hotel, Stellar Gymkhana, Linfox Logistics, and Daikin Air-Conditioning, alongside government and semi-government organisations including Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling, and Aditi Mahavidyalaya.',
               'Dedicated people cover operations, administration, and HR. Delivery is on time. The service is monitored. A professional survey comes before personnel are placed, and senior operational staff stay at the client’s location in the early days so the environment and the procedures settle.',
@@ -497,7 +500,7 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'Many companies offer security, housekeeping, and manpower. The useful question is which standard they can actually keep. Tiger Force answers with what it calls the Star — a core strength it is willing to state in plain terms. The company holds itself among the most cost-effective providers in these three fields, and it says so as a claim the work has to support.',
+              'Many companies offer security, housekeeping, and manpower. The useful question is which standard they can actually keep. Tiger Force answers with the Star, its core strength. With conviction and honesty, Tiger Force is among the best and most cost-effective providers of security, housekeeping, and manpower.',
             ],
           },
         ],
@@ -615,7 +618,7 @@ export const articles: Article[] = [
               },
               {
                 title: 'Logistics and warehouses',
-                text: 'Incoming material, storage, and distribution, with guards trained not to let material be stacked or released against the procedure. Sites include LG warehouses, Agility Logistics, Honda Logistics, and Linfox Logistics.',
+                text: 'Incoming material, storage, and distribution, with guards trained not to let material be stacked or released against the procedure. Sites include LG warehouses, Agility Logistics, SD Loditrade, Honda Logistics, and Linfox Logistics.',
               },
             ],
           },
@@ -732,7 +735,7 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'Event security runs from the day infrastructure is laid down through the close of the event, including escort of guests and hosts. Assignments have included Bridal Asia, a B.A. fashion show, Bride and Groom shows, an art and design show, an Indian Oil loud show, the India Gold Fair, a motor car rally, Petrotech Asia — 120 guards across four days — and the Amway Show in 2011.',
+              'Event security runs from the day infrastructure is laid down through the close of the event, including escort of guests and hosts. Assignments have included JCK, Bridal Asia, a B.A. fashion show, Bride and Groom shows, an art and design show, an Indian Oil loud show, the India Gold Fair, a motor car rally, Petrotech Asia — 120 guards across four days — and the Amway Show in 2011.',
               'The division also provides security cover for VIPs and night patrol.',
             ],
           },
@@ -1137,7 +1140,7 @@ export const articles: Article[] = [
             kind: 'prose',
             paragraphs: [
               'Tiger Force Housekeeping Services offers integrated and customised services to clients seeking increased business value. It brings innovative mechanised technology and the highest degree of capability, competence, and commitment, at a price the site can sustain.',
-              'It is committed to quality service for a large customer base and firmly believes in good hygiene. Chemicals used in building maintenance can harm building systems and finishes, and different surfaces need specific chemicals. The wrong chemical can damage an expensive surface, so green housekeeping techniques are used.',
+              'It is committed to quality service for a large customer base and firmly believes in good hygiene. The workspace is kept safe and healthy, so that employees, customers, and visitors have a hygienic environment, and machines are used for proper and speedier cleaning. Chemicals used in building maintenance can harm building systems and finishes, and different surfaces need specific chemicals. The wrong chemical can damage an expensive surface, so green housekeeping techniques are used.',
             ],
           },
         ],
@@ -1153,6 +1156,24 @@ export const articles: Article[] = [
               'The expectation to beat is the client’s, not an internal checklist alone.',
               'Staff are trained again after the specific gap is identified.',
               'Sites are audited, with a relationship manager assigned.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Sectors we cater to',
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              'Offices',
+              'Hospitals',
+              'Hotels',
+              'Public areas',
+              'Factories',
+              'Shopping malls',
+              'IT parks',
+              'Warehouses',
             ],
           },
         ],
@@ -1276,7 +1297,7 @@ export const articles: Article[] = [
     slug: 'aditya-nanda',
     title: 'Aditya Nanda',
     kicker: 'Executive Director',
-    lede: 'Executive Director of Tiger Force Group, and head of the manpower wing. Hospitality operations, then the security company.',
+    lede: 'Executive Director of Tiger Force Group, and head of the manpower wing, with a background in hospitality operations at DLF and ITC.',
     description:
       'Aditya Nanda, Executive Director of Tiger Force Group, heads Tiger Force Manpower Services.',
     image: '/media/gallery/picture-20.jpg',
