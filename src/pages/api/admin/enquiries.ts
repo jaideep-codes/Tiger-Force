@@ -25,6 +25,11 @@ export const POST: APIRoute = async ({ request }) => {
     if (!found) return Response.json({ error: 'That enquiry is no longer here.' }, { status: 404 });
     found.status = status as EnquiryStatus;
   }
-  await saveEnquiries(next);
+  try {
+    await saveEnquiries(next);
+  } catch (reason) {
+    const message = reason instanceof Error ? reason.message : 'That enquiry could not be updated.';
+    return Response.json({ error: message }, { status: 500 });
+  }
   return Response.json({ ok: true });
 };

@@ -97,8 +97,13 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
 
       <section id="posts" data-panel hidden>
         <div class="desk-head">
-          <h1>Posts on duty</h1>
-          <p>The count is the number of Tiger Force people at that site. This list is on the home page.</p>
+          <div class="desk-head-row">
+            <h1>Posts on duty</h1>
+            <button class="btn btn-yellow" type="button" data-save-posts>Save posts</button>
+          </div>
+          <p>Change a number, then press Save posts. Refreshing the page before that brings the old number back.</p>
+          <p class="desk-error" role="alert" data-posts-error></p>
+          <p class="desk-ok" data-posts-ok hidden>Posts saved. The home page now shows this list.</p>
         </div>
         <div id="post-list">
           {cms.posts.map((post) => (
@@ -113,10 +118,8 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
         </div>
         <div class="desk-row-actions">
           <button type="button" id="add-post">Add a post</button>
-          <button class="btn btn-yellow" type="button" id="save-posts">Save posts</button>
+          <button class="btn btn-yellow" type="button" data-save-posts>Save posts</button>
         </div>
-        <p class="desk-error" role="alert" data-posts-error></p>
-        <p class="desk-ok" data-posts-ok hidden>Posts saved. The home page now shows this list.</p>
       </section>
     </div>
   </div>
@@ -195,7 +198,7 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
     const target = event.target as HTMLElement;
     if (target.matches('[data-remove]')) target.closest('[data-row]')?.remove();
   });
-  document.querySelector('#save-posts')?.addEventListener('click', async () => {
+  document.querySelectorAll('[data-save-posts]').forEach((button) => button.addEventListener('click', async () => {
     const error = document.querySelector<HTMLElement>('[data-posts-error]')!;
     const ok = document.querySelector<HTMLElement>('[data-posts-ok]')!;
     error.textContent = '';
@@ -212,7 +215,7 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
     } catch (reason) {
       error.textContent = reason instanceof Error ? reason.message : 'Save failed.';
     }
-  });
+  }));
 
   document.querySelector('#enquiries')?.addEventListener('click', async (event) => {
     const target = event.target as HTMLElement;

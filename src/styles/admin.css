@@ -158,6 +158,14 @@
   min-width: 0;
 }
 
+.desk-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
 .desk-head h1 {
   font-size: clamp(36px, 4vw, 56px);
 }
