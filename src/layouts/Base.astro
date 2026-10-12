@@ -64,6 +64,7 @@ const business = {
     />
     <script is:inline>
       document.documentElement.classList.add('js');
+      document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
       const reveal = () => document.documentElement.classList.add('is-ready');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) reveal();
       else window.addEventListener('DOMContentLoaded', () => window.setTimeout(reveal, 700), { once: true });
