@@ -34,6 +34,8 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
         <button type="button" aria-selected="true" data-tab="enquiries">Enquiries</button>
         <button type="button" aria-selected="false" data-tab="contact">Contact details</button>
         <button type="button" aria-selected="false" data-tab="posts">Posts on duty</button>
+        <button type="button" aria-selected="false" data-tab="contracts">Clients</button>
+        <button type="button" aria-selected="false" data-tab="names">Partial client list</button>
       </nav>
 
       <section id="enquiries" data-panel>
@@ -121,6 +123,66 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
           <button class="btn btn-yellow" type="button" data-save-posts>Save posts</button>
         </div>
       </section>
+
+      <section id="contracts" data-panel data-list="contracts" hidden>
+        <div class="desk-head">
+          <div class="desk-head-row">
+            <h1>Clients</h1>
+            <button class="btn btn-yellow" type="button" data-save>Save clients</button>
+          </div>
+          <p>The “Contracts on record” table on the clients page. Add, change or remove a client, then press Save clients.</p>
+          <p class="desk-error" role="alert" data-error></p>
+          <p class="desk-ok" data-ok hidden>Clients saved. The clients page now shows this table.</p>
+        </div>
+        <div class="desk-tools">
+          <button type="button" data-add>Add a client</button>
+          <label>Find <input type="search" data-filter placeholder="Organisation, service or place" /></label>
+          <span data-total></span>
+        </div>
+        <div data-rows>
+          {cms.contracts.map((row) => (
+            <div class="post-edit contract-edit" data-row>
+              <label>Organisation <input name="client" value={row.client} required /></label>
+              <label>Services <input name="services" value={row.services} required /></label>
+              <label>Period <input name="period" value={row.period} required /></label>
+              <label>Deployed <input name="deployed" type="number" min="0" value={row.deployed} required /></label>
+              <label>Location <input name="place" value={row.place} required /></label>
+              <button type="button" data-remove>Remove</button>
+            </div>
+          ))}
+        </div>
+        <div class="desk-row-actions">
+          <button class="btn btn-yellow" type="button" data-save>Save clients</button>
+        </div>
+      </section>
+
+      <section id="names" data-panel data-list="clients" hidden>
+        <div class="desk-head">
+          <div class="desk-head-row">
+            <h1>Partial client list</h1>
+            <button class="btn btn-yellow" type="button" data-save>Save list</button>
+          </div>
+          <p>The names under “Partial client list” on the clients page. The count of organisations served follows this list.</p>
+          <p class="desk-error" role="alert" data-error></p>
+          <p class="desk-ok" data-ok hidden>List saved. The clients page now shows these names.</p>
+        </div>
+        <div class="desk-tools">
+          <button type="button" data-add>Add a name</button>
+          <label>Find <input type="search" data-filter placeholder="Name or city" /></label>
+          <span data-total></span>
+        </div>
+        <div data-rows>
+          {cms.clients.map((name) => (
+            <div class="post-edit name-edit" data-row>
+              <label>Name <input name="name" value={name} required /></label>
+              <button type="button" data-remove>Remove</button>
+            </div>
+          ))}
+        </div>
+        <div class="desk-row-actions">
+          <button class="btn btn-yellow" type="button" data-save>Save list</button>
+        </div>
+      </section>
     </div>
   </div>
 </Admin>
@@ -131,6 +193,24 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
     <label>Site <input name="name" required /></label>
     <label>Work <input name="role" required /></label>
     <label>Place <input name="place" required /></label>
+    <button type="button" data-remove>Remove</button>
+  </div>
+</template>
+
+<template id="contracts-template">
+  <div class="post-edit contract-edit" data-row>
+    <label>Organisation <input name="client" required /></label>
+    <label>Services <input name="services" required /></label>
+    <label>Period <input name="period" placeholder="2026 to date" required /></label>
+    <label>Deployed <input name="deployed" type="number" min="0" value="0" required /></label>
+    <label>Location <input name="place" required /></label>
+    <button type="button" data-remove>Remove</button>
+  </div>
+</template>
+
+<template id="clients-template">
+  <div class="post-edit name-edit" data-row>
+    <label>Name <input name="name" required /></label>
     <button type="button" data-remove>Remove</button>
   </div>
 </template>
@@ -216,6 +296,86 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
       error.textContent = reason instanceof Error ? reason.message : 'Save failed.';
     }
   }));
+
+  const readers: Record<string, (row: HTMLElement) => unknown> = {
+    contracts: (row) => ({
+      client: row.querySelector<HTMLInputElement>('[name="client"]')!.value,
+      services: row.querySelector<HTMLInputElement>('[name="services"]')!.value,
+      period: row.querySelector<HTMLInputElement>('[name="period"]')!.value,
+      deployed: Number(row.querySelector<HTMLInputElement>('[name="deployed"]')!.value),
+      place: row.querySelector<HTMLInputElement>('[name="place"]')!.value,
+    }),
+    clients: (row) => row.querySelector<HTMLInputElement>('[name="name"]')!.value,
+  };
+  const unsaved = new Set<string>();
+
+  document.querySelectorAll<HTMLElement>('[data-list]').forEach((section) => {
+    const kind = section.dataset.list!;
+    const rows = section.querySelector<HTMLElement>('[data-rows]')!;
+    const template = document.querySelector<HTMLTemplateElement>(`#${kind}-template`)!;
+    const filter = section.querySelector<HTMLInputElement>('[data-filter]')!;
+    const total = section.querySelector<HTMLElement>('[data-total]')!;
+    const error = section.querySelector<HTMLElement>('[data-error]')!;
+    const ok = section.querySelector<HTMLElement>('[data-ok]')!;
+    const all = () => [...rows.querySelectorAll<HTMLElement>('[data-row]')];
+
+    const refresh = () => {
+      const query = filter.value.trim().toLowerCase();
+      let shown = 0;
+      all().forEach((row) => {
+        const text = [...row.querySelectorAll('input')].map((input) => input.value).join(' ').toLowerCase();
+        row.hidden = Boolean(query) && !text.includes(query);
+        if (!row.hidden) shown += 1;
+      });
+      total.textContent = query ? `${shown} of ${all().length} shown` : `${all().length} in total`;
+    };
+    const touched = () => {
+      unsaved.add(kind);
+      ok.hidden = true;
+      refresh();
+    };
+
+    section.querySelector('[data-add]')!.addEventListener('click', () => {
+      filter.value = '';
+      rows.prepend(template.content.cloneNode(true));
+      touched();
+      rows.querySelector<HTMLInputElement>('[data-row] input')?.focus();
+    });
+    rows.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (!target.matches('[data-remove]')) return;
+      target.closest('[data-row]')?.remove();
+      touched();
+    });
+    rows.addEventListener('input', () => {
+      unsaved.add(kind);
+      ok.hidden = true;
+    });
+    filter.addEventListener('input', refresh);
+
+    section.querySelectorAll<HTMLButtonElement>('[data-save]').forEach((button) =>
+      button.addEventListener('click', async () => {
+        error.textContent = '';
+        ok.hidden = true;
+        section.querySelectorAll<HTMLButtonElement>('[data-save]').forEach((item) => (item.disabled = true));
+        try {
+          await send(`/api/admin/${kind}`, { [kind]: all().map(readers[kind]) });
+          unsaved.delete(kind);
+          ok.hidden = false;
+        } catch (reason) {
+          error.textContent = reason instanceof Error ? reason.message : 'Save failed.';
+        } finally {
+          section.querySelectorAll<HTMLButtonElement>('[data-save]').forEach((item) => (item.disabled = false));
+        }
+      }),
+    );
+
+    refresh();
+  });
+
+  window.addEventListener('beforeunload', (event) => {
+    if (unsaved.size) event.preventDefault();
+  });
 
   document.querySelector('#enquiries')?.addEventListener('click', async (event) => {
     const target = event.target as HTMLElement;

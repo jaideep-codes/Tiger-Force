@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { clientLetters, clientLogos, clientsNamed, contractRecord, sectors, surveyAssignments } from '../data/site';
+import { clientLetters, clientLogos, sectors, surveyAssignments } from '../data/site';
+import { getCms } from '../lib/store';
+
+const { contracts: contractRecord, clients: clientsNamed } = await getCms();
 
 const run = clientLogos.slice(0, 18);
 const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -54,8 +57,8 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         </li>
       ))}
     </ul>
-    <h2 class="page-subhead" data-reveal>Contracts on record</h2>
-    <div class="record-wrap" data-reveal>
+    {contractRecord.length > 0 && <h2 class="page-subhead" data-reveal>Contracts on record</h2>}
+    {contractRecord.length > 0 && <div class="record-wrap" data-reveal>
       <table class="record">
         <thead>
           <tr>
@@ -78,7 +81,7 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           ))}
         </tbody>
       </table>
-    </div>
+    </div>}
     <h2 class="page-subhead" data-reveal>Partial client list of Tiger Force Group</h2>
     <ul class="name-columns">
       {clientsNamed.map((name) => <li>{name}</li>)}

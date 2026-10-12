@@ -1,11 +1,14 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import fallback from '../data/cms.json';
+import shipped from '../data/cms.json';
 import { neonKv, type KeyValue } from './kv';
 import type { Enquiry } from './enquiry';
+import type { Contract } from './clients';
 
 export type { Enquiry, EnquiryStatus } from './enquiry';
 export { parseEnquiry } from './enquiry';
+export type { Contract } from './clients';
+export { parseClientNames, parseContracts } from './clients';
 
 export type Office = { label: string; line: string };
 export type Post = { count: number; name: string; role: string; place: string };
@@ -18,7 +21,21 @@ export type Cms = {
     offices: Office[];
   };
   posts: Post[];
+  contracts: Contract[];
+  clients: string[];
 };
+
+const fallback = shipped as Cms;
+
+function complete(data: Partial<Cms> | null): Cms | null {
+  if (!data?.site || !Array.isArray(data.posts)) return null;
+  return {
+    site: data.site,
+    posts: data.posts,
+    contracts: Array.isArray(data.contracts) ? data.contracts : fallback.contracts,
+    clients: Array.isArray(data.clients) ? data.clients : fallback.clients,
+  };
+}
 
 const cmsPath = join(process.cwd(), 'src/data/cms.json');
 const enquiryPath = join(process.cwd(), 'data/enquiries.json');
@@ -74,18 +91,13 @@ async function writeJson(path: string, data: unknown) {
 async function loadCms(): Promise<Cms> {
   try {
     const raw = await cmsStore().get(CMS_KEY);
-    if (raw) {
-      const data = JSON.parse(raw) as Cms;
-      if (data?.site && Array.isArray(data.posts)) return data;
-    }
+    const data = raw ? complete(JSON.parse(raw)) : null;
+    if (data) return data;
   } catch {
     /* Use the copy shipped with the site. */
   }
   try {
-    const raw = await readFile(cmsPath, 'utf8');
-    const data = JSON.parse(raw) as Cms;
-    if (!data?.site || !Array.isArray(data.posts)) return fallback;
-    return data;
+    return complete(JSON.parse(await readFile(cmsPath, 'utf8'))) ?? fallback;
   } catch {
     return fallback;
   }

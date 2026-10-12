@@ -69,5 +69,328 @@
       "role": "Security, housekeeping, horticulture",
       "place": "New Delhi"
     }
+  ],
+  "contracts": [
+    {
+      "client": "Jamia Millia Islamia",
+      "services": "General manpower",
+      "period": "Sep 2026 to date",
+      "deployed": 894,
+      "place": "New Delhi"
+    },
+    {
+      "client": "Ministry of Defence, CWE",
+      "services": "Tradesmen",
+      "period": "Sep 2026 to date",
+      "deployed": 65,
+      "place": "New Delhi"
+    },
+    {
+      "client": "Fortis La Femme Hospital",
+      "services": "Security",
+      "period": "2026 to date",
+      "deployed": 25,
+      "place": "New Delhi"
+    },
+    {
+      "client": "Fortis C-DOC Hospital",
+      "services": "Security",
+      "period": "2026 to date",
+      "deployed": 5,
+      "place": "New Delhi"
+    },
+    {
+      "client": "DC Office, Ministry of Revenue",
+      "services": "Manpower, IT technicians",
+      "period": "2026 to date",
+      "deployed": 12,
+      "place": "Kurukshetra"
+    },
+    {
+      "client": "LG Soft India Ltd",
+      "services": "Security",
+      "period": "Jul 2026 to date",
+      "deployed": 25,
+      "place": "Greater Noida"
+    },
+    {
+      "client": "Registrar of Cooperative Societies, Central Govt",
+      "services": "Manpower, MTS",
+      "period": "Oct 2025 to date",
+      "deployed": 15,
+      "place": "Delhi"
+    },
+    {
+      "client": "Ministry of Defence, DIPAC",
+      "services": "Manpower, sweepers",
+      "period": "Oct 2025 to date",
+      "deployed": 6,
+      "place": "Delhi"
+    },
+    {
+      "client": "EPFO Office, Labour Department",
+      "services": "Manpower, data entry operators",
+      "period": "Jul 2025 to date",
+      "deployed": 23,
+      "place": "Gurgaon"
+    },
+    {
+      "client": "Fortis Escorts Heart Institute",
+      "services": "Security, manpower",
+      "period": "Apr 2025 to date",
+      "deployed": 92,
+      "place": "Delhi"
+    },
+    {
+      "client": "Army College of Medical Sciences, Ministry of Education",
+      "services": "Security, housekeeping, horticulture",
+      "period": "Jan 2025 to date",
+      "deployed": 52,
+      "place": "Delhi"
+    },
+    {
+      "client": "Krishna Medicare Hospital",
+      "services": "Manpower, security, nurses, ward ayahs, housekeeping",
+      "period": "2024 to date",
+      "deployed": 21,
+      "place": "Gurgaon"
+    },
+    {
+      "client": "Institute of Chartered Accountants of India",
+      "services": "Security",
+      "period": "May 2022 to date",
+      "deployed": 112,
+      "place": "Delhi and Noida"
+    },
+    {
+      "client": "Dixon India Ltd",
+      "services": "Housekeeping",
+      "period": "2021 to date",
+      "deployed": 13,
+      "place": "Noida"
+    },
+    {
+      "client": "Daikin Air-Conditioning India Pvt Ltd",
+      "services": "Security",
+      "period": "2013 to date",
+      "deployed": 98,
+      "place": "Neemrana, Rajasthan"
+    },
+    {
+      "client": "National Informatics Centre, Ministry of Electronics and IT",
+      "services": "Manpower, office assistants, accountants, MTS, drivers",
+      "period": "2023 to 2024",
+      "deployed": 94,
+      "place": "Delhi"
+    },
+    {
+      "client": "National Small Industries Corporation Ltd",
+      "services": "Manpower, faculty, data entry operators",
+      "period": "2022 to 2024",
+      "deployed": 72,
+      "place": "Delhi"
+    },
+    {
+      "client": "Helios Photovoltaic",
+      "services": "Security",
+      "period": "2010 to 2025",
+      "deployed": 21,
+      "place": "Greater Noida"
+    },
+    {
+      "client": "Linfox Logistics India Pvt Ltd",
+      "services": "Security",
+      "period": "2013 to 2023",
+      "deployed": 42,
+      "place": "Ludhiana and Ghaziabad"
+    },
+    {
+      "client": "Karnataka Bhawan, State Govt",
+      "services": "Security",
+      "period": "2021 to 2023",
+      "deployed": 12,
+      "place": "Delhi"
+    },
+    {
+      "client": "Aditi Mahavidyalaya, State Govt",
+      "services": "Security, manpower",
+      "period": "2021 to 2023",
+      "deployed": 20,
+      "place": "Delhi"
+    },
+    {
+      "client": "Institute of Chartered Accountants of India",
+      "services": "Security",
+      "period": "2020 to 2022",
+      "deployed": 45,
+      "place": "Noida"
+    },
+    {
+      "client": "Jamia Millia Islamia, Ministry of Education",
+      "services": "Security",
+      "period": "2017 to 2021",
+      "deployed": 183,
+      "place": "Delhi"
+    },
+    {
+      "client": "Sports Authority of India, Jawaharlal Nehru Stadium",
+      "services": "Security",
+      "period": "2019 to 2021",
+      "deployed": 32,
+      "place": "Delhi"
+    },
+    {
+      "client": "Sheraton New Delhi Hotel",
+      "services": "Security",
+      "period": "2010 to 2020",
+      "deployed": 48,
+      "place": "Delhi"
+    },
+    {
+      "client": "National Institute of Open Schooling",
+      "services": "Manpower, office assistants",
+      "period": "2019 to 2020",
+      "deployed": 34,
+      "place": "Noida"
+    },
+    {
+      "client": "Indian Air Force, Ministry of Defence",
+      "services": "Security",
+      "period": "2019",
+      "deployed": 28,
+      "place": "Gurgaon"
+    },
+    {
+      "client": "Institute of Chartered Accountants of India",
+      "services": "Security",
+      "period": "2015 to 2019",
+      "deployed": 75,
+      "place": "Delhi"
+    },
+    {
+      "client": "Ambedkar University Delhi, State Govt",
+      "services": "Security",
+      "period": "2015 to 2019",
+      "deployed": 118,
+      "place": "Delhi"
+    },
+    {
+      "client": "Indian Navy, Ministry of Defence",
+      "services": "Security",
+      "period": "2015 to 2019",
+      "deployed": 16,
+      "place": "Delhi"
+    },
+    {
+      "client": "LG Electronics India Ltd",
+      "services": "Security",
+      "period": "2007 to 2015",
+      "deployed": 208,
+      "place": "Greater Noida"
+    }
+  ],
+  "clients": [
+    "Doordarshan, Mandi House, New Delhi",
+    "Doordarshan, Khel Gaon CPC, New Delhi",
+    "Doordarshan, Pitampura, New Delhi",
+    "Prasar Bharati, Akashwani Bhawan, New Delhi",
+    "All India Radio, Parliament Street, New Delhi",
+    "Indian Oil Corporation",
+    "MTNL",
+    "Indian Coast Guard (Ministry of Defence)",
+    "Nau Sena Bagh, Chanakyapuri, Delhi (Ministry of Defence)",
+    "Indian Air Force, Gurgaon (Ministry of Defence)",
+    "CWE, New Delhi (Ministry of Defence)",
+    "DIPAC, Delhi (Ministry of Defence)",
+    "EPFO Office, Gurgaon",
+    "Registrar of Cooperative Societies, Delhi",
+    "DC Office, Kurukshetra",
+    "Army College of Medical Sciences, New Delhi",
+    "Institute of Chartered Accountants of India, Delhi",
+    "National Small Industries Corporation",
+    "National Informatics Centre",
+    "National Institute of Open Schooling",
+    "Jawaharlal Nehru Stadium",
+    "Karnataka Bhawan",
+    "Karnal Agricultural, Karnal",
+    "Jamia Millia Islamia",
+    "Ambedkar University, Delhi",
+    "Aditi Mahavidyalaya",
+    "Summer Fields School, Gurgaon",
+    "Shri Ram Global Pre-School, Gurgaon",
+    "Shri Ram Global School, Pre-Primary Wing",
+    "Simkins School, Agra",
+    "Simkins School, Jaipur House, Agra",
+    "Paras Healthcare Pvt Ltd, Gurgaon",
+    "Sheetla Eye Hospital, Gurgaon",
+    "Fortis Escorts Hospital, Jaipur",
+    "Fortis Escorts Heart Institute, New Delhi",
+    "Fortis La Femme Hospital, New Delhi",
+    "Fortis C-DOC Hospital, New Delhi",
+    "Krishna Medicare Hospital, Gurgaon",
+    "ITC Sheraton New Delhi",
+    "The Stellar Gymkhana, Noida",
+    "Shoppers Stop, Unitech Mall, Noida",
+    "Shoppers Stop, Select City Walk, New Delhi",
+    "Shoppers Stop, Ansal Plaza, New Delhi",
+    "Mac Clinque",
+    "Hindustan Times, Noida",
+    "LG Electronics India Pvt Ltd, Surajpur, Greater Noida",
+    "LG Electronics, DLF Phase V, Gurgaon",
+    "LG Logistics Factory, Noida",
+    "LG Mother Warehouse, Noida",
+    "LG Mother Warehouse, Ghaziabad",
+    "LG Soft India Ltd, Greater Noida",
+    "Helios Photovoltaic, Greater Noida",
+    "Daikin Air-Conditioning India Pvt Ltd, Rajasthan",
+    "Ceekay Daikin Ltd, Greater Noida",
+    "Videocon, Noida",
+    "Amber Enterprises Pvt Ltd, Greater Noida",
+    "ILJIN Electronics India Pvt Ltd, Noida Phase II",
+    "K-Three Electronics Pvt Ltd, Greater Noida",
+    "Veira Electronics Pvt Ltd, Noida",
+    "Moserbaer Solar Pvt Ltd, Greater Noida",
+    "Dixon Technologies",
+    "Honda",
+    "Secure Meters Ltd, Gurgaon",
+    "Dynatech Controls Pvt Ltd, Gurgaon",
+    "Goldstar Filter Pvt Ltd, Noida",
+    "E-Pack Polymers Ltd, Greater Noida",
+    "Sargodha Plast India",
+    "Kapcones Pvt Ltd, Gurgaon",
+    "Kamna Industries, Sonipat",
+    "Kuber-Kundli (Kamna Industries), Sonipat",
+    "G.G. Technical Systems & Services Pvt Ltd, Sonipat",
+    "Gitanjali Lifestyle Ltd",
+    "Pearl Fashion Ltd, Gurgaon",
+    "Pearl Lerros Fashion, Gurgaon",
+    "Pearl Lerros Fashion, Plot 592, Gurgaon",
+    "Ornate Collection Pvt Ltd, Noida",
+    "Crest Engineers Pvt Ltd, Noida",
+    "Starion Pvt Ltd, Greater Noida",
+    "Superware, Agra",
+    "Banera Bearing, Units 1 and 2, Agra",
+    "Birrola International, Agra",
+    "Birrola, Units I and II, Free Ganj, Agra",
+    "Linfox Logistics Pvt Ltd, Ludhiana",
+    "Agility Logistics, Delhi and Gurgaon",
+    "Honda Logistics",
+    "DTDC Courier, Noida and Ghaziabad",
+    "Delex Cargo Ltd, Delhi",
+    "Dascher (India) Pvt Ltd, Delhi",
+    "BSC-C&C JV, BR-9, Bihar",
+    "C&C Construction Ltd",
+    "IREO",
+    "DLF Services",
+    "Ambience Facilities Pvt Ltd, Gurgaon",
+    "Infra 13 Pvt Ltd, Noida",
+    "Aralias Building, Gurgaon",
+    "Uniworld City Apartments, Gurgaon",
+    "Kendriya Vihar Apartments, Gurgaon",
+    "Jhanvi Estate Management Services Pvt Ltd",
+    "Entity Solutions Ltd, Gurgaon",
+    "EON Technologies Pvt Ltd, Gurgaon",
+    "JM Morgan Financial Services, New Delhi",
+    "JM Morgan Financial Consultancy, New Delhi"
   ]
 }

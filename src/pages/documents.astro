@@ -5,14 +5,6 @@ import { responsive } from '../lib/images';
 
 const docs = [
   {
-    title: 'Company brochure',
-    text: 'Vision, values, ethos and the three services: security, housekeeping and manpower.',
-    meta: '12 pages · PDF · 5.8 MB',
-    href: '/media/docs/tiger-force-brochure.pdf',
-    cover: '/media/docs/brochure-cover.jpg',
-    alt: 'Cover of the Tiger Force Group brochure.',
-  },
-  {
     title: 'Group profile',
     text: 'Company profile, clients served, deployment procedure, training and leadership.',
     meta: '18 pages · PDF · 360 KB',
@@ -31,14 +23,14 @@ const docs = [
 ];
 ---
 
-<Base title="Documents" description="Download the Tiger Force Group company brochure, group profile and client performance certificates.">
-  <PageBanner title="Documents" lede="The company brochure, group profile and client certificates, to read online or download." current="Documents" />
+<Base title="Documents" description="Download the Tiger Force Group profile and client performance certificates.">
+  <PageBanner title="Documents" lede="The group profile and client certificates, to read online or download." current="Documents" />
   <div class="page-wide">
     <div class="doc-grid">
       {docs.map((doc) => (
         <article class="doc-card">
           <a class="doc-cover" href={doc.href} target="_blank" rel="noopener">
-            <img {...responsive(doc.cover, '(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw')} alt={doc.alt} loading="lazy" />
+            <img {...responsive(doc.cover, '(max-width: 640px) 100vw, 50vw')} alt={doc.alt} loading="lazy" />
           </a>
           <div class="doc-body">
             <h2>{doc.title}</h2>
