@@ -1,13 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { clientLetters, clientLogos, sectors, surveyAssignments } from '../data/site';
-import { getCms } from '../lib/store';
+import { clientLetters, clientLogos, surveyAssignments } from '../data/site';
 
-const { contracts: contractRecord, clients: clientsNamed } = await getCms();
+const organisationsServed = 102;
 
 const run = clientLogos.slice(0, 18);
-const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
 
 <Base
@@ -20,22 +18,15 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     current="Clients"
   />
   <div class="page-wide clients-page">
-    <p class="clients-count"><span data-count={clientsNamed.length}>{clientsNamed.length}</span>+ organisations served</p>
+    <p class="clients-count"><span data-count={organisationsServed}>{organisationsServed}</span>+ organisations served</p>
     <div class="logo-run" aria-hidden="true">
       <div class="logo-run-track">
         {[...run, ...run].map((logo) => <img src={logo.src} alt="" />)}
       </div>
     </div>
-    <div class="sector-chips is-left is-filter" role="group" aria-label="Filter clients by sector" data-client-filter>
-      <button type="button" aria-pressed="true" data-sector="all">All</button>
-      {sectors.map((sector) => (
-        <button type="button" aria-pressed="false" data-sector={slug(sector)}>{sector}</button>
-      ))}
-    </div>
-    <p class="sr-only" aria-live="polite" data-client-status></p>
-    <div class="logo-grid" data-client-grid>
+    <div class="logo-grid">
       {clientLogos.map((logo, index) => (
-        <div class="logo-cell" style={`--d:${index % 6}`} data-sectors={logo.sectors.map(slug).join(' ')}>
+        <div class="logo-cell" style={`--d:${index % 6}`}>
           <img src={logo.src} alt={logo.name} title={logo.name} loading="lazy" />
         </div>
       ))}
@@ -43,7 +34,6 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     <h2 class="page-subhead" data-reveal>In their words</h2>
     <p class="letters-intro" data-reveal>
       Quoted from performance certificates issued to Tiger Force by our clients.
-      <a class="link-arrow" href="/media/docs/tiger-force-client-certificates.pdf" target="_blank" rel="noopener">Read the certificates</a>
     </p>
     <ul class="letters">
       {clientLetters.map((letter) => (
@@ -52,41 +42,9 @@ const slug = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
             <p>“{letter.quote}”</p>
           </blockquote>
           <p class="letter-client">{letter.client}</p>
-          <p class="letter-detail">{letter.detail}</p>
-          <p class="letter-sign">{[letter.signatory, letter.date].filter(Boolean).join(', ')}</p>
         </li>
       ))}
     </ul>
-    {contractRecord.length > 0 && <h2 class="page-subhead" data-reveal>Contracts on record</h2>}
-    {contractRecord.length > 0 && <div class="record-wrap" data-reveal>
-      <table class="record">
-        <thead>
-          <tr>
-            <th scope="col">Organisation</th>
-            <th scope="col">Services</th>
-            <th scope="col">Period</th>
-            <th scope="col" class="num">Deployed</th>
-            <th scope="col">Location</th>
-          </tr>
-        </thead>
-        <tbody>
-          {contractRecord.map((row) => (
-            <tr>
-              <th scope="row">{row.client}</th>
-              <td>{row.services}</td>
-              <td class="nowrap">{row.period}</td>
-              <td class="num">{row.deployed}</td>
-              <td>{row.place}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>}
-    <h2 class="page-subhead" data-reveal>Partial client list of Tiger Force Group</h2>
-    <ul class="name-columns">
-      {clientsNamed.map((name) => <li>{name}</li>)}
-    </ul>
-    <p class="clients-more" data-reveal>&amp; others</p>
     <h2 class="page-subhead" data-reveal>Security survey assignments by Col K. K. Nanda (Retd)</h2>
     <ul class="name-columns">
       {surveyAssignments.map((name) => <li>{name}</li>)}

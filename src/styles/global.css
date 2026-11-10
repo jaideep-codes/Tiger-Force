@@ -615,7 +615,7 @@ h3 {
 }
 
 .hero h1 {
-  font-size: clamp(56px, 5.6vw, 96px);
+  font-size: clamp(46px, 4.4vw, 80px);
   line-height: 0.88;
   color: var(--ink);
 }
@@ -687,6 +687,10 @@ h3 {
 
 .hero-actions .link-arrow {
   color: var(--ink);
+}
+
+.hero-actions .link-arrow .wa-icon {
+  color: var(--whatsapp);
 }
 
 .hero-panels {
@@ -1150,7 +1154,7 @@ h3 {
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0;
   margin: 0;
   padding: 0;
@@ -1447,60 +1451,6 @@ h3 {
   background: var(--yellow);
   border-color: var(--yellow);
   translate: 0 -2px;
-}
-
-.sector-chips.is-left {
-  margin-bottom: 36px;
-}
-
-.sector-chips.is-filter button {
-  padding: 6px 14px;
-  border: 1px solid var(--rule);
-  background: var(--white);
-  color: var(--ink);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.3s ease, border-color 0.3s ease, translate 0.4s var(--ease);
-}
-
-.sector-chips.is-filter button:hover {
-  border-color: var(--yellow);
-  translate: 0 -2px;
-}
-
-.sector-chips.is-filter button[aria-pressed='true'] {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  font-weight: 700;
-}
-
-.sector-chips.is-filter button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.logo-cell[hidden] {
-  display: none;
-}
-
-.logo-cell.is-in {
-  animation: logo-in 0.45s var(--ease) both;
-  animation-delay: calc(min(var(--i, 0), 12) * 35ms);
-}
-
-@keyframes logo-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.96);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-cell.is-in {
-    animation: none;
-  }
 }
 
 .logo-grid {
@@ -2452,63 +2402,6 @@ html:not(.js) .dossier-panel[hidden] {
   color: var(--ink);
 }
 
-.letter-detail {
-  margin-top: 4px !important;
-  font-size: 15px;
-  color: var(--text);
-}
-
-.letter-sign {
-  margin-top: 12px !important;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.record-wrap {
-  overflow-x: auto;
-  border-top: 2px solid var(--ink);
-}
-
-.record {
-  width: 100%;
-  min-width: 760px;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-
-.record th,
-.record td {
-  padding: 12px 14px 12px 0;
-  border-bottom: 1px solid var(--rule);
-  text-align: left;
-  vertical-align: top;
-}
-
-.record thead th {
-  font-family: var(--display);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.record tbody th {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.record .nowrap {
-  white-space: nowrap;
-}
-
-.record .num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
 .name-columns li:hover::before {
   transform: skewX(calc(var(--slant) * -1)) scaleX(1);
 }
@@ -2523,12 +2416,6 @@ html:not(.js) .dossier-panel[hidden] {
   .name-columns li::after {
     transition: none;
   }
-}
-
-.clients-more {
-  margin: 20px 0 0;
-  font-weight: 700;
-  color: var(--ink);
 }
 
 .doc-grid {
@@ -3084,7 +2971,7 @@ html:not(.js) .dossier-panel[hidden] {
   }
 
   .hero h1 {
-    font-size: clamp(44px, min(5.6vw, 10vh), 96px);
+    font-size: clamp(44px, min(4.4vw, 9vh), 80px);
   }
 
   .hero-draw {
@@ -3137,7 +3024,7 @@ html:not(.js) .dossier-panel[hidden] {
   }
 
   .hero h1 {
-    font-size: clamp(42px, 13.5vw, 76px);
+    font-size: clamp(40px, 12vw, 68px);
   }
 
   .prose-figure.is-portrait {

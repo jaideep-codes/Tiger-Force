@@ -80,7 +80,7 @@ const business = {
     </main>
     <Footer />
     <div class="reach">
-      <a href={`tel:${phoneE164}`}>Call {site.phones[0]}</a>
+      <a href="tel:+919818331636">Call +91 9818331636</a>
       <a class="reach-wa" href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp</a>
     </div>
     <script>
@@ -88,7 +88,6 @@ const business = {
       import gsap from 'gsap';
       import { ScrollTrigger } from 'gsap/ScrollTrigger';
       import '../scripts/dossier';
-      import '../scripts/client-filter';
       import '../scripts/lightbox';
       import '../scripts/enquiry-form';
 
@@ -348,14 +347,6 @@ const business = {
 
         if (document.querySelector('.clients-page')) {
           gsap.from('.clients-count', { y: 22, autoAlpha: 0, duration: 0.55, ease: 'power3.out' });
-          gsap.from('.clients-page .sector-chips > *', {
-            y: 18,
-            autoAlpha: 0,
-            duration: 0.45,
-            stagger: 0.04,
-            ease: 'power2.out',
-            clearProps: 'transform',
-          });
           gsap.from('.clients-page .logo-cell', {
             y: 32,
             autoAlpha: 0,
@@ -406,14 +397,6 @@ const business = {
             });
           });
 
-          gsap.from('.clients-more', {
-            scale: 0.6,
-            autoAlpha: 0,
-            duration: 0.6,
-            ease: 'back.out(2)',
-            transformOrigin: 'left center',
-            scrollTrigger: once('.clients-more', 'top 92%'),
-          });
         }
 
         const docs = gsap.utils.toArray<HTMLElement>('.doc-card');

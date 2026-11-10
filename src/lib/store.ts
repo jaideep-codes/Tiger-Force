@@ -3,12 +3,9 @@ import { dirname, join } from 'node:path';
 import shipped from '../data/cms.json';
 import { neonKv, type KeyValue } from './kv';
 import type { Enquiry } from './enquiry';
-import type { Contract } from './clients';
 
 export type { Enquiry, EnquiryStatus } from './enquiry';
 export { parseEnquiry } from './enquiry';
-export type { Contract } from './clients';
-export { parseClientNames, parseContracts } from './clients';
 
 export type Office = { label: string; line: string };
 export type Post = { count: number; name: string; role: string; place: string };
@@ -21,8 +18,6 @@ export type Cms = {
     offices: Office[];
   };
   posts: Post[];
-  contracts: Contract[];
-  clients: string[];
 };
 
 const fallback = shipped as Cms;
@@ -32,8 +27,6 @@ function complete(data: Partial<Cms> | null): Cms | null {
   return {
     site: data.site,
     posts: data.posts,
-    contracts: Array.isArray(data.contracts) ? data.contracts : fallback.contracts,
-    clients: Array.isArray(data.clients) ? data.clients : fallback.clients,
   };
 }
 

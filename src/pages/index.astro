@@ -1,17 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { sectors } from '../data/site';
-import { getCms, getSite } from '../lib/store';
+import { getSite } from '../lib/store';
 import { responsive } from '../lib/images';
 
 const site = await getSite();
-const { posts } = await getCms();
 
 const credentials = [
   { mark: 'DGR', text: 'Registered, Ministry of Defence', href: '/documents' },
   { mark: 'PSARA', text: 'Licensed across multiple states', href: '/documents' },
   { mark: 'CAPSI', text: 'Active member', href: '/documents' },
-  { mark: '20+ yrs', text: 'In security services' },
+  { mark: '20+ years', text: 'In security, housekeeping and manpower' },
 ];
 
 const panels = [
@@ -26,7 +26,7 @@ const wings = [
     name: 'Security',
     href: '/security',
     crest: '/media/crest/security.webp',
-    intro: 'Guards verified by the police before deployment and briefed before every shift. Headed by Col K. K. Nanda (Retd).',
+    intro: 'Guards verified before deployment and briefed before every shift. Headed by Col K. K. Nanda (Retd).',
     services: ['Uniformed guarding', 'Event and VIP security', 'Security audits and surveys', 'Attendance, patrol and gates'],
   },
   {
@@ -42,7 +42,7 @@ const wings = [
     name: 'Manpower',
     href: '/manpower',
     crest: '/media/crest/manpower.webp',
-    intro: 'Front-office, hospitality and back-office staff, led by Mr Aditya Nanda, who specialises in the hospitality industry.',
+    intro: 'Front-office, hospitality and back-office staff.',
     services: ['Reception desks', 'Data entry and office assistants', 'Food and beverage staff', 'Call centre and IT desks'],
   },
 ];
@@ -50,8 +50,6 @@ const wings = [
 const supervision = [
   { value: 14, unit: 'Days', label: 'of training before a guard is deployed, including two days for your sector' },
   { value: 15, unit: 'Minutes', label: 'of briefing before every shift, and a debrief after it' },
-  { value: 4, unit: 'Visits a week', label: 'by the area officer, signed in the muster book on site' },
-  { value: 3, unit: 'Night checks a week', label: 'at varied hours, so every check is a surprise' },
 ];
 
 const starPoints = [
@@ -91,18 +89,18 @@ const gallery = [
     <div class="hero-copy">
       <p class="eyebrow" data-intro-fade>DGR registered · Ministry of Defence</p>
       <h1 id="hero-title">
-        <span class="hero-line"><span>Guards,</span></span>
-        <span class="hero-line"><span>housekeepers,</span></span>
-        <span class="hero-line"><span>office staff.</span></span>
+        <span class="hero-line"><span>Security guards,</span></span>
+        <span class="hero-line"><span>Housekeepers,</span></span>
+        <span class="hero-line"><span>Manpower</span></span>
       </h1>
       <span class="hero-draw" aria-hidden="true"><span></span></span>
       <p class="hero-lede" data-intro-fade>
-        For government offices, hospitals, universities, hotels and factories across Delhi NCR. Briefed before the
+        For government offices, hospitals, universities, hotels and factories across India. Briefed before the
         shift. Checked on the post.
       </p>
       <div class="hero-actions" data-intro-fade>
-        <a class="btn btn-yellow" href="/contact">Request a site survey</a>
-        <a class="link-arrow" href={`tel:+91${site.phones[0]}`}>Call {site.phones[0]}</a>
+        <a class="btn btn-yellow" href="tel:+919818331636">Call us on +91 9818331636</a>
+        <a class="link-arrow" href="https://wa.me/919266972224" target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp at +91 ${site.phones[0]}`}><WhatsAppIcon /> at +91 {site.phones[0]}</a>
       </div>
     </div>
     <div class="hero-panels">
@@ -182,34 +180,6 @@ const gallery = [
         ))}
       </ul>
       <p class="systems-more" data-reveal><a class="link-arrow" href="/security">See security services</a></p>
-    </div>
-  </section>
-
-  <section class="posts" aria-labelledby="posts-title">
-    <div class="wrap">
-      <div class="posts-head">
-        <div class="section-heading">
-          <p class="eyebrow" data-reveal>On duty today</p>
-          <h2 id="posts-title" data-reveal>Posts we hold right now</h2>
-        </div>
-        <p data-reveal>
-          A partial list of current contracts, with the number of Tiger Force personnel deployed at each site.
-        </p>
-      </div>
-      <ul class="post-list">
-        {posts.map((post) => (
-          <li class="post" data-reveal>
-            <span class="post-count">{post.count}<small>Deployed</small></span>
-            <span class="post-name">{post.name}</span>
-            <span class="post-role">{post.role}</span>
-            <span class="post-place">{post.place}</span>
-          </li>
-        ))}
-      </ul>
-      <div class="posts-foot" data-reveal>
-        <span>Performance certificates from clients are available on request.</span>
-        <a class="link-arrow" href="/clients">See all clients</a>
-      </div>
     </div>
   </section>
 
