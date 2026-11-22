@@ -1,7 +1,7 @@
 /* Landing: opening film, client reviews, and the "What do you need from us?" section. */
 
 /* ---------- Film ---------- */
-/* Poster type on the left. The portrait film is a full-height panel on the right, flush to the edge. */
+/* Poster type on the left. The portrait film sits at its native 4:5 size on the right. */
 
 .film {
   --film-h: calc(100svh - var(--header) - 44px);
@@ -40,8 +40,9 @@
 .film-frame {
   position: relative;
   justify-self: end;
-  align-self: stretch;
+  align-self: center;
   width: min(46vw, 720px);
+  aspect-ratio: 4 / 5;
   height: auto;
   margin: 0;
   overflow: hidden;
@@ -58,14 +59,13 @@
   background: var(--field);
 }
 
-/* The file has a contact caption burned into the lower third. Show only the top of the picture. */
 .film-picture {
   position: relative;
   container-type: size;
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
-  background: #141a22 url("/media/film/poster.jpg") center top / 100% auto no-repeat;
+  background: #141a22 url("/media/film/poster.jpg") center / contain no-repeat;
 }
 
 .film-picture::after {
@@ -86,16 +86,12 @@
 
 .film-video {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   display: block;
-  width: 100cqw;
-  height: calc(100cqw * 5 / 4);
+  width: 100%;
+  height: 100%;
   max-width: none;
-  object-fit: fill;
-  transform-origin: top center;
-  /* The contact bars sit in the bottom of the file. Scale so only the top of the shot fills the picture. */
-  transform: scale(max(1, calc(100cqh / (100cqw * 0.65))));
+  object-fit: contain;
   background: #141a22;
 }
 
@@ -326,9 +322,11 @@
 }
 
 .film-bar {
-  position: relative;
+  position: absolute;
   z-index: 4;
-  flex: none;
+  right: 0;
+  bottom: 0;
+  left: 0;
   height: 2px;
   overflow: hidden;
   background: var(--rule);
@@ -402,8 +400,7 @@
     order: -1;
     align-self: center;
     width: min(100%, 520px);
-    /* Full width, top 65% of the 4:5 shot: clear of the burned-in caption without zooming in. */
-    aspect-ratio: 20 / 13;
+    aspect-ratio: 4 / 5;
     max-width: 100%;
     margin-inline: auto;
     box-shadow: none;
