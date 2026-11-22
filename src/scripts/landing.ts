@@ -9,7 +9,8 @@ type Lenisish = { scrollTo: (target: Element, options?: { offset?: number; durat
 const SHOWN_KEY = 'tf-need-shown';
 const SENT_KEY = 'tf-need-sent';
 const NEED_AFTER_REVIEWS_MS = 12000; // after the first review pops
-const POP_GAP_MS = 700;
+const POP_GAP_MS = 450;
+const HOVER_RATE = 0.3; // cards slow to a reading pace under the mouse instead of stopping
 const IDLE_MS = 5000;
 
 let lastInput = 0;
@@ -248,7 +249,7 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
   let tick = 0;
   let lastLane = -1;
   let lastSpawn = 0;
-  type Lane = { card?: HTMLElement; at: number; height: number };
+  type Lane = { card?: HTMLElement; startY: number };
   let lanes: Lane[] = [];
 
   const motion = !reduce();
@@ -258,22 +259,27 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
     const w = flow.clientWidth;
     return w >= 900 ? 3 : w >= 560 ? 2 : 1;
   };
-  const speed = () => (flow.clientWidth < 560 ? 82 : 74); // px per second
+  const speed = () => (flow.clientWidth < 560 ? 96 : 90); // px per second
 
   const layout = () => {
     const n = laneCount();
-    if (lanes.length !== n) lanes = Array.from({ length: n }, () => ({ at: 0, height: 0 }));
+    if (lanes.length !== n) lanes = Array.from({ length: n }, () => ({ startY: 0 }));
   };
 
-  const laneFree = (lane: Lane, now: number) =>
-    !lane.card || ((now - lane.at) / 1000) * speed() > lane.height + 28;
+  // Measure where the lane's lowest card really is, so pauses, hover slow-downs and
+  // throttled background tabs never leave a lane waiting on a stale timer.
+  const laneFree = (lane: Lane) => {
+    if (!lane.card || !lane.card.isConnected) return true;
+    const bottom = lane.card.getBoundingClientRect().bottom - flow.getBoundingClientRect().top;
+    return bottom < lane.startY - 24;
+  };
 
   const spawn = () => {
     if (!live || !visible || document.hidden) return;
     layout();
     const now = performance.now();
     if (now - lastSpawn < POP_GAP_MS) return;
-    const free = lanes.map((lane, i) => (laneFree(lane, now) ? i : -1)).filter((i) => i >= 0);
+    const free = lanes.map((lane, i) => (laneFree(lane) ? i : -1)).filter((i) => i >= 0);
     if (!free.length) return;
     const choices = free.length > 1 ? free.filter((i) => i !== lastLane) : free;
     const laneIndex = choices[Math.floor(Math.random() * choices.length)];
@@ -314,7 +320,7 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
 
     const head = (risen / speed()) * 1000;
     // The lowest card in a lane decides when the lane is free again; seeding launches the lowest first.
-    if (risen === 0 || !lanes[laneIndex].card) lanes[laneIndex] = { card, at: now - head, height: h };
+    if (risen === 0 || !lanes[laneIndex].card) lanes[laneIndex] = { card, startY };
 
     const anim = card.animate(
       [
@@ -328,13 +334,13 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
       { duration, fill: 'both' },
     );
     if (risen > 0) anim.currentTime = popShare * duration + head;
-    if (hovering) anim.pause();
+    if (hovering) anim.playbackRate = HOVER_RATE;
     animations.add(anim);
     anim.finished
       .then(() => {
         animations.delete(anim);
         card.remove();
-        if (lanes[laneIndex]?.card === card) lanes[laneIndex] = { at: 0, height: 0 };
+        if (lanes[laneIndex]?.card === card) lanes[laneIndex] = { startY: 0 };
       })
       .catch(() => {
         animations.delete(anim);
@@ -365,10 +371,13 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
 
   const setRunning = (run: boolean) => {
     window.clearInterval(tick);
-    if (run && motion && !hovering) {
-      animations.forEach((a) => a.play());
+    if (run && motion) {
+      animations.forEach((a) => {
+        a.playbackRate = hovering ? HOVER_RATE : 1;
+        a.play();
+      });
       spawn();
-      tick = window.setInterval(spawn, 450);
+      tick = window.setInterval(spawn, 250);
     } else {
       animations.forEach((a) => a.pause());
     }
@@ -402,7 +411,7 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
   flow.addEventListener('pointerenter', (e) => {
     if ((e as PointerEvent).pointerType !== 'mouse') return;
     hovering = true;
-    setRunning(false);
+    setRunning(visible && live);
   }, { signal });
   flow.addEventListener('pointerleave', () => {
     if (!hovering) return;
