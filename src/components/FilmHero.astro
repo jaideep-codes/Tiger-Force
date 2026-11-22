@@ -1,9 +1,26 @@
 ---
-/* Opening film: full-bleed picture plane; copy sits in the left scrim. */
-const credentials = ['DGR · Ministry of Defence', 'PSARA licensed', 'CAPSI member', 'ISO certified'];
+/* Opening: the film stands full height on the right. The line is set beside it, like a cover. */
 ---
 
 <section class="film" data-film data-scene aria-labelledby="film-title">
+  <div class="film-ambient" aria-hidden="true"><canvas width="32" height="40"></canvas></div>
+
+  <div class="film-copy">
+    <p class="film-kicker film-in" style="--d:0">DGR registered · PSARA licensed</p>
+    <h1 id="film-title" class="film-title">
+      <span class="film-line" style="--d:1"><span>Security, housekeeping</span></span>
+      <span class="film-line" style="--d:2"><span>and manpower.</span></span>
+      <em class="film-line" style="--d:3"><span>On duty for 20+ years.</span></em>
+    </h1>
+    <div class="film-actions film-in" style="--d:4">
+      <button class="btn btn-yellow" type="button" data-need-open>Tell us what you need</button>
+    </div>
+    <p class="film-trust film-in" style="--d:5">
+      <span>Trusted by</span>
+      Apollo Hospitals · Honda · Indian Oil · Fortis · Shoppers Stop
+    </p>
+  </div>
+
   <figure class="film-frame" data-state="loading">
     <div class="film-screen">
       <video
@@ -11,18 +28,13 @@ const credentials = ['DGR · Ministry of Defence', 'PSARA licensed', 'CAPSI memb
         muted
         autoplay
         playsinline
-        preload="auto"
+        preload="metadata"
         poster="/media/film/poster.jpg"
         aria-label="Tiger Force Group film: guarding, housekeeping, licences and night supervision"
       >
         <source src="/media/film/tiger-force-sd.mp4" type="video/mp4" media="(max-width: 760px)" />
         <source src="/media/film/tiger-force-hd.mp4" type="video/mp4" />
       </video>
-
-      <button class="film-sound-cta" type="button" data-film-sound-cta>
-        <span class="film-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        Play with sound
-      </button>
 
       <button class="film-replay" type="button" data-film-replay>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor" /></svg>
@@ -31,12 +43,14 @@ const credentials = ['DGR · Ministry of Defence', 'PSARA licensed', 'CAPSI memb
       </button>
     </div>
 
+    <div class="film-bar" aria-hidden="true"><span></span></div>
+    <button class="film-sound-cta" type="button" data-film-sound-cta>Sound</button>
+
     <div class="film-hud">
       <button class="film-icon" type="button" data-film-toggle aria-label="Pause film">
         <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
         <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
       </button>
-      <div class="film-bar" aria-hidden="true"><span></span></div>
       <span class="film-time" aria-hidden="true">0:00</span>
       <button class="film-icon" type="button" data-film-mute aria-label="Turn sound on" aria-pressed="false">
         <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.2-2.2-1.1-1.1-2.2 2.2-2.2-2.2-1.1 1.1 2.2 2.2-2.2 2.2 1.1 1.1 2.2-2.2 2.2 2.2 1.1-1.1z" fill="currentColor" /></svg>
@@ -45,28 +59,7 @@ const credentials = ['DGR · Ministry of Defence', 'PSARA licensed', 'CAPSI memb
     </div>
   </figure>
 
-  <div class="film-scrim" aria-hidden="true"></div>
-
-  <div class="film-inner">
-    <div class="film-copy">
-      <p class="film-brand film-in" style="--d:0">Tiger Force Group</p>
-      <h1 id="film-title" class="film-title">
-        <span class="film-line film-in" style="--d:1"><span>On duty for <em>20+</em> years</span></span>
-      </h1>
-      <p class="film-lede film-in" style="--d:2">
-        Security guards, housekeepers and manpower for government offices, hospitals, universities, hotels and
-        factories across India.
-      </p>
-      <div class="film-actions film-in" style="--d:3">
-        <button class="btn btn-yellow" type="button" data-need-open>Tell us what you need</button>
-        <a class="link-arrow film-call" href="tel:+919818331636">Call +91 98183 31636</a>
-      </div>
-      <p class="film-creds film-in" style="--d:4">{credentials.join(' · ')}</p>
-    </div>
-  </div>
-
-  <a class="film-cue" href="#voices" data-film-skip>
-    <span>What our clients say</span>
-    <i aria-hidden="true"></i>
+  <a class="film-scroll film-in" style="--d:6" href="#voices" aria-label="Scroll to the rest of the page">
+    <span aria-hidden="true"></span>
   </a>
 </section>

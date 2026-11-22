@@ -483,6 +483,7 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
   let wantsPlay = true;
   let visible = true;
   let raf = 0;
+  let primed = false;
 
   const setState = (state: string) => (frame.dataset.state = state);
 
@@ -494,7 +495,12 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
 
   const paint = () => {
     raf = 0;
-    if (ctx && canvas && video.readyState >= 2) ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    if (ctx && canvas && video.readyState >= 2) {
+      // Blend each frame over the last so scene cuts melt into each other instead of flashing.
+      ctx.globalAlpha = primed ? 0.08 : 1;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      primed = true;
+    }
     if (!video.paused && !signal.aborted) raf = requestAnimationFrame(paint);
   };
 
