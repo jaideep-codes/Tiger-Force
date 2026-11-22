@@ -238,7 +238,10 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
   const section = document.querySelector<HTMLElement>('[data-voices]');
   if (!section) return null;
   const flow = section.querySelector<HTMLElement>('[data-voice-flow]')!;
-  const sources = Array.from(section.querySelectorAll<HTMLElement>('[data-voice-deck] > li'));
+  const invite = section.querySelector<HTMLElement>('[data-voice-invite]');
+  const sources = Array.from(
+    section.querySelectorAll<HTMLElement>('[data-voice-deck] > li:not([data-voice-invite])'),
+  );
   const count = section.querySelector<HTMLElement>('[data-voices-count]');
   const animations = new Set<Animation>();
   let live = false;
@@ -249,6 +252,7 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
   let tick = 0;
   let lastLane = -1;
   let lastSpawn = 0;
+  const INVITE_EVERY = 4; // every 4th card is the "your review is next" invite
   type Lane = { card?: HTMLElement; startY: number };
   let lanes: Lane[] = [];
 
@@ -295,13 +299,18 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
 
   /** Sends one card up a lane. `risen` (px) starts it part-way up, already popped, for the opening fill. */
   const launch = (laneIndex: number, risen: number, now: number) => {
-    const card = sources[next % sources.length].cloneNode(true) as HTMLElement;
+    // Seeded cards stay reviews only; the invite pops in once the stream is running.
+    const showInvite = Boolean(invite) && risen === 0 && next > 0 && next % INVITE_EVERY === 0;
+    const source = showInvite && invite ? invite : sources[next % sources.length];
+    const card = source.cloneNode(true) as HTMLElement;
     next += 1;
+    card.removeAttribute('data-voice-invite');
     card.setAttribute('aria-hidden', 'true');
     card.classList.add('is-live');
+    if (showInvite) card.classList.add('is-invite');
     const n = lanes.length;
     const laneWidth = flow.clientWidth / n;
-    card.style.width = `${Math.min(laneWidth - 20, 380)}px`;
+    card.style.width = `${Math.min(laneWidth - 20, showInvite ? 400 : 380)}px`;
     flow.append(card);
 
     const h = card.offsetHeight;

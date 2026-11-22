@@ -60,6 +60,16 @@ const initials = (name: string) =>
             </span>
           </li>
         ))}
+        <li class="voice-pop voice-pop--invite" data-voice-invite>
+          <span class="voice-pop-mark" aria-hidden="true">+</span>
+          <p class="voice-invite-kicker">Your review is next</p>
+          <p>What service should we get ready for your site — the same way these clients did?</p>
+          <div class="voice-invite-picks">
+            <button type="button" data-need-open data-service="Security">Security</button>
+            <button type="button" data-need-open data-service="Housekeeping">Housekeeping</button>
+            <button type="button" data-need-open data-service="Manpower">Manpower</button>
+          </div>
+        </li>
       </ul>
     </div>
   </div>
