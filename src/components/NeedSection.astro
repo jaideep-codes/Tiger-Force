@@ -1,0 +1,173 @@
+---
+/* "What do you need from us?" — inline, animated enquiry section on the landing page.
+   Step 1 is three photographic "doors" that widen on hover; step 2 pairs the chosen photo with the form.
+   Sends to /api/enquiry like the contact form; behaviour lives in src/scripts/landing.ts. */
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { getSite } from '../lib/store';
+import { responsive } from '../lib/images';
+
+const site = await getSite();
+const phoneDigits = (site.phones[0] ?? '').replace(/\D/g, '');
+const phoneE164 = phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits;
+const whatsapp = `https://wa.me/${phoneE164}`;
+
+const services = [
+  {
+    value: 'Security',
+    crest: '/media/crest/security.webp',
+    photo: '/media/hero/security.jpg',
+    alt: 'A Tiger Force guard on the radio',
+    note: 'Guards for gates, events and night posts',
+    covers: ['Uniformed guarding', 'Event and VIP cover', 'Night patrol and audit'],
+  },
+  {
+    value: 'Housekeeping',
+    crest: '/media/crest/housekeeping.webp',
+    photo: '/media/hero/housekeeping.jpg',
+    alt: 'A housekeeper at work',
+    note: 'Hotels, hospitals, offices and factories',
+    covers: ['Offices and hospitals', 'Hotels and public areas', 'Mechanised, green cleaning'],
+  },
+  {
+    value: 'Manpower',
+    crest: '/media/crest/manpower.webp',
+    photo: '/media/hero/manpower.jpg',
+    alt: 'A front-office professional',
+    note: 'Front office, hospitality and back office',
+    covers: ['Reception and front office', 'Food and beverage', 'Back office and accounts'],
+  },
+];
+const headcounts = ['1–5', '6–20', '21–50', '50+'];
+const steps = ['Choose a service', 'Leave your details', 'We call you back'];
+const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries', 'Hotels', 'Factories', 'Universities'];
+---
+
+<section class="need" id="need" data-need data-whatsapp={whatsapp} aria-labelledby="need-title">
+  <div class="need-aura" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <div class="need-ticker" aria-hidden="true">
+    <div class="need-ticker-track">
+      {[0, 1].map(() => (
+        <span>
+          {ticker.map((word, index) => (
+            <>{index % 2 ? <em>{word}</em> : word}<i>✦</i></>
+          ))}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="need-layout">
+    <header class="need-head">
+      <div class="need-head-main">
+        <p class="eyebrow need-in" style="--d:0">Quick enquiry · 30 seconds</p>
+        <h2 id="need-title" class="need-title">
+          <span class="need-line need-in" style="--d:1"><span>What do you need</span></span>
+          <span class="need-line need-in" style="--d:2"><span><em>from us?</em></span></span>
+        </h2>
+      </div>
+      <div class="need-head-side">
+        <p class="need-lede need-in" style="--d:3">
+          Pick a service and leave a number. The office will call you back to plan a survey of your site.
+        </p>
+        <ol class="need-rail need-in" style="--d:4" aria-label="Steps">
+          {steps.map((label, index) => (
+            <li data-rail={index + 1}><b>{String(index + 1).padStart(2, '0')}</b><span>{label}</span></li>
+          ))}
+        </ol>
+      </div>
+    </header>
+
+    <form class="need-stage" data-need-form novalidate data-step="1">
+      <div class="need-panel need-pick" data-panel="1">
+        <input type="hidden" name="service" value="" />
+        <div class="need-doors">
+          {services.map((service, index) => (
+            <button class="need-door" type="button" style={`--i:${index}`} data-need-service-pick={service.value}>
+              <span class="need-door-media" aria-hidden="true">
+                <img {...responsive(service.photo, '(max-width: 700px) 92vw, 40vw')} alt="" loading="lazy" />
+              </span>
+              <span class="need-door-frame" aria-hidden="true"></span>
+              <span class="need-door-top">
+                <span class="need-door-num">{String(index + 1).padStart(2, '0')}</span>
+                <img class="need-door-crest" src={service.crest} alt="" width="72" height="64" loading="lazy" />
+              </span>
+              <span class="need-door-body">
+                <span class="need-door-name">{service.value}</span>
+                <span class="need-door-note">{service.note}</span>
+                <span class="need-door-covers" aria-hidden="true">
+                  {service.covers.map((item) => <span>{item}</span>)}
+                </span>
+                <span class="need-door-cta">
+                  Choose {service.value.toLowerCase()} <i aria-hidden="true">→</i>
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <p class="need-alt">
+          Not sure yet? <a href={whatsapp} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
+          <span aria-hidden="true">·</span> or call <a href="tel:+919818331636">+91 98183 31636</a>
+        </p>
+      </div>
+
+      <div class="need-panel need-sheet need-form-sheet" data-panel="2" hidden>
+        <figure class="need-chosen" aria-hidden="true">
+          {services.map((service) => (
+            <img data-for={service.value} {...responsive(service.photo, '(max-width: 700px) 92vw, 40vw')} alt="" />
+          ))}
+          <figcaption>
+            <span>You chose</span>
+            <b data-need-service-cap>Security</b>
+          </figcaption>
+        </figure>
+        <div class="need-form-body">
+          <span class="need-sheet-line" aria-hidden="true"></span>
+          <button class="need-back" type="button" data-need-back>← Change service</button>
+          <h3 class="need-h"><span data-need-service>Security</span> for your site</h3>
+          <p class="need-sub">Leave a number and the office will call you back.</p>
+          <div class="need-fields">
+            <label class="need-field">
+              <span>Your name</span>
+              <input name="name" autocomplete="name" maxlength="80" required />
+            </label>
+            <label class="need-field">
+              <span>Phone</span>
+              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required />
+            </label>
+            <label class="need-field is-wide">
+              <span>City or site <em>optional</em></span>
+              <input name="city" autocomplete="address-level2" maxlength="120" />
+            </label>
+            <fieldset class="need-field is-wide need-heads">
+              <legend>People needed <em>optional</em></legend>
+              <div>
+                {headcounts.map((count) => (
+                  <label><input type="radio" name="headcount" value={count} /><span>{count}</span></label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+          <p class="need-error" data-need-error role="alert"></p>
+          <button class="btn btn-yellow need-submit" type="submit">
+            <span>Request a call back</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="need-panel need-sheet need-done" data-panel="3" hidden>
+        <span class="need-sheet-line" aria-hidden="true"></span>
+        <svg class="need-tick" viewBox="0 0 52 52" aria-hidden="true">
+          <circle cx="26" cy="26" r="24" fill="none" />
+          <path d="M15 27l7 7 15-15" fill="none" />
+        </svg>
+        <h3 class="need-h" tabindex="-1" data-need-thanks>Thank you</h3>
+        <p class="need-sub">We have your enquiry. The office will call you back on the number you gave.</p>
+        <div class="need-done-actions">
+          <a class="need-wa" href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />Chat on WhatsApp</a>
+          <button class="link-arrow" type="button" data-need-reset>Send another enquiry</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

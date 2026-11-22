@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import ArticleBlocks from '../components/ArticleBlocks.astro';
 import SecurityDossier from '../components/SecurityDossier.astro';
+import PageCoda from '../components/PageCoda.astro';
 import { aboutLinks, getArticle, serviceLinks } from '../data/site';
 import { getSite } from '../lib/store';
 import { responsive } from '../lib/images';
@@ -68,4 +69,13 @@ const tone = isService ? article.slug : 'group';
       </div>
     </aside>
   </div>
+
+  <PageCoda
+    current={href}
+    pages={siblings.flatMap((link) => {
+      const page = getArticle(link.href.slice(1));
+      return page ? [{ href: link.href, title: page.kicker, lede: page.lede, image: page.image, portrait: page.portrait }] : [];
+    })}
+    group={isService ? 'Services' : 'About us'}
+  />
 </Base>

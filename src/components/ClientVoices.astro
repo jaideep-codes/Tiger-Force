@@ -1,0 +1,66 @@
+---
+/* Client reviews, quoted from the performance certificates in src/data/site.ts.
+   Cards pop out one at a time and flow upward through the stage (see src/scripts/landing.ts). */
+import { clientLetters } from '../data/site';
+
+const lead = [
+  'Paras Hospitals, Gurgaon',
+  'National Small Industries Corporation',
+  'Linfox Logistics (India) Pvt Ltd',
+  'LG Electronics India Pvt Ltd',
+  'Shri Ram Global School, Gurgaon',
+  'Indian Coast Guard',
+];
+const ordered = [
+  ...lead.map((name) => clientLetters.find((letter) => letter.client === name)!).filter(Boolean),
+  ...clientLetters.filter((letter) => !lead.includes(letter.client)),
+];
+
+const initials = (name: string) =>
+  name
+    .replace(/[(),]/g, '')
+    .split(/\s+/)
+    .filter((word) => /^[A-Z]/.test(word) && !['Pvt', 'Ltd', 'India', 'of', 'and'].includes(word))
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join('');
+---
+
+<section class="voices" id="voices" data-voices aria-labelledby="voices-title">
+  <div class="voices-glow" aria-hidden="true"></div>
+
+  <div class="voices-layout">
+    <div class="voices-head">
+      <p class="eyebrow voices-in" style="--d:0">Client letters</p>
+      <h2 id="voices-title" class="voices-title">
+        <span class="voices-line voices-in" style="--d:1"><span>In their</span></span>
+        <span class="voices-line voices-in" style="--d:2"><span><em>own words</em></span></span>
+      </h2>
+      <p class="voices-count voices-in" style="--d:3">
+        <b data-voices-count data-target={clientLetters.length}>{clientLetters.length}</b> performance certificates
+      </p>
+      <p class="voices-note voices-in" style="--d:4">
+        Hospitals, ministries, universities and factories, in the words of the letters they issued us.
+      </p>
+      <div class="voices-actions voices-in" style="--d:5">
+        <button class="btn btn-yellow" type="button" data-need-open>Tell us what you need</button>
+        <a class="link-arrow" href="/documents">See the letters</a>
+      </div>
+    </div>
+
+    <div class="voice-flow" data-voice-flow>
+      <ul class="voice-deck" data-voice-deck aria-label="Client reviews">
+        {ordered.map((letter) => (
+          <li class="voice-pop">
+            <span class="voice-pop-mark" aria-hidden="true">“</span>
+            <p>{letter.quote}</p>
+            <span class="voice-pop-by">
+              <span class="voice-badge" aria-hidden="true">{initials(letter.client)}</span>
+              <span><b>{letter.client}</b>Performance certificate</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

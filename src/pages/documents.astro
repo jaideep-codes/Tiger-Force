@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
+import PageCoda from '../components/PageCoda.astro';
+import { showcasePages } from '../data/site';
 import { responsive } from '../lib/images';
 
 const docs = [
@@ -37,4 +39,5 @@ const docs = [
       ))}
     </div>
   </div>
+  <PageCoda current="/documents" pages={showcasePages} group="Our work" />
 </Base>

@@ -181,6 +181,29 @@ export const serviceLinks = [
   { href: '/manpower', label: 'Manpower' },
 ];
 
+// Gallery, Clients and Documents read as one group for the previous/next doors at the foot of each page.
+export const showcasePages = [
+  {
+    href: '/gallery',
+    title: 'Gallery',
+    lede: 'Tiger Force teams on duty: training, events, warehouses and front desks.',
+    image: '/media/gallery/training-parade.jpg',
+  },
+  {
+    href: '/clients',
+    title: 'Clients',
+    lede: 'Government organisations, universities, hospitals, hotels, manufacturers and logistics companies.',
+    image: '/media/hero/salute.jpg',
+  },
+  {
+    href: '/documents',
+    title: 'Documents',
+    lede: 'The group profile, to read online or download.',
+    image: '/media/docs/group-profile-cover.jpg',
+    portrait: true,
+  },
+];
+
 export type Block =
   | { kind: 'prose'; paragraphs: string[] }
   | { kind: 'list'; items: string[] }

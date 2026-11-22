@@ -1,0 +1,87 @@
+---
+/* Closing band for inner pages: photo cards for the previous and next pages in the same group, then a
+   call-to-action strip. It stops short pages (Vision, Gallery…) from ending on a blank gap. */
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { getSite } from '../lib/store';
+import { responsive } from '../lib/images';
+
+export type CodaPage = { href: string; title: string; lede: string; image?: string; portrait?: boolean };
+
+interface Props {
+  /** href of the page being rendered */
+  current: string;
+  /** the group this page belongs to, in reading order; previous/next wrap around */
+  pages: CodaPage[];
+  group: string;
+}
+
+const { current, pages, group } = Astro.props;
+const site = await getSite();
+const phone = site.phones[0] ?? '';
+const phoneDigits = phone.replace(/\D/g, '');
+const whatsapp = `https://wa.me/${phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits}`;
+
+const index = pages.findIndex((page) => page.href === current);
+const at = (offset: number) => pages[(index + offset + pages.length) % pages.length];
+const doors: [string, CodaPage][] = [];
+if (index !== -1 && pages.length > 1) {
+  const prev = at(-1);
+  const next = at(1);
+  if (pages.length > 2) doors.push(['Previous', prev]);
+  doors.push(['Next', next]);
+}
+---
+
+<section class="coda" aria-label="Continue reading">
+  {doors.length > 0 && (
+    <div class="coda-inner">
+      <p class="coda-eyebrow" data-reveal>Keep reading · {group}</p>
+      <div class:list={['coda-doors', doors.length === 1 && 'is-single']}>
+        {doors.map(([label, page]) => (
+          <a class:list={['coda-door', label === 'Next' && 'is-next']} href={page.href} data-reveal>
+            {page.image && (
+              <img
+                {...responsive(page.image, '(max-width: 800px) 100vw, 640px')}
+                alt=""
+                loading="lazy"
+                style={page.portrait ? 'object-position: center 15%' : undefined}
+              />
+            )}
+            <span class="coda-door-copy">
+              <span class="coda-door-label">
+                {label === 'Previous' && <span aria-hidden="true">←</span>}
+                {label}
+                {label === 'Next' && <span aria-hidden="true">→</span>}
+              </span>
+              <span class="coda-door-title">{page.title}</span>
+              <span class="coda-door-lede">{page.lede}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <div class="coda-cta">
+    <div class="coda-cta-inner" data-reveal>
+      <div>
+        <p class="coda-eyebrow">Talk to us</p>
+        <h2>Tell us about your <em>site.</em></h2>
+        <p class="coda-cta-note">We survey your premises before we deploy anyone.</p>
+      </div>
+      <div class="coda-cta-actions">
+        <a class="btn btn-navy" href="/contact">Send an enquiry</a>
+        {phone && (
+          <a class="coda-cta-link" href={`tel:+91${phone}`}>
+            <span>Call</span> {phone}
+          </a>
+        )}
+        {phoneDigits && (
+          <a class="coda-cta-link" href={whatsapp} target="_blank" rel="noopener">
+            <WhatsAppIcon /> WhatsApp
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

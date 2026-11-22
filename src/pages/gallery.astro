@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
+import PageCoda from '../components/PageCoda.astro';
+import { showcasePages } from '../data/site';
 import Lightbox from '../components/Lightbox.astro';
 import { fullSize, responsive } from '../lib/images';
 
@@ -40,4 +42,5 @@ const shots = [
     </div>
   </div>
   <Lightbox />
+  <PageCoda current="/gallery" pages={showcasePages} group="Our work" />
 </Base>

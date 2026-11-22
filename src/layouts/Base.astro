@@ -53,13 +53,13 @@ const business = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={shareImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="theme-color" content="#0a0d12" />
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
     <link rel="icon" href="/media/logo-wide.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..600,0..100&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
     <script is:inline>
@@ -92,6 +92,7 @@ const business = {
       import '../scripts/enquiry-form';
 
       gsap.registerPlugin(ScrollTrigger);
+      gsap.config({ nullTargetWarn: false });
 
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const shut = 'polygon(0% 0%, 0% 0%, -30% 100%, -30% 100%)';
@@ -100,10 +101,14 @@ const business = {
       let lenis: Lenis | undefined;
       let ctx: gsap.Context | undefined;
       let ticker: ((time: number) => void) | undefined;
+      let revealObserver: IntersectionObserver | undefined;
 
       function teardown() {
         ctx?.revert();
+        revealObserver?.disconnect();
+        revealObserver = undefined;
         lenis?.destroy();
+        delete (window as unknown as { __lenis?: Lenis }).__lenis;
         if (ticker) gsap.ticker.remove(ticker);
         ctx = lenis = ticker = undefined;
       }
@@ -111,7 +116,10 @@ const business = {
       function heroIntro(hero: HTMLElement) {
         const sweep = hero.querySelector<HTMLElement>('.hero-sweep span');
         const draw = hero.querySelector<HTMLElement>('.hero-draw span');
-        const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+        const tl = gsap.timeline({
+          defaults: { ease: 'expo.out' },
+          scrollTrigger: { trigger: hero, start: 'top 72%', once: true },
+        });
 
         if (sweep) {
           gsap.set(sweep, { scaleX: 0, transformOrigin: 'left center' });
@@ -229,14 +237,15 @@ const business = {
         const photo = document.querySelector<HTMLElement>('.leader-photo');
         const portrait = photo?.querySelector('img');
         if (photo && portrait) {
-          const tl = gsap.timeline({ scrollTrigger: once(photo, 'top 80%') });
-          tl.from(photo, { autoAlpha: 0, x: -48, duration: 0.9, ease: 'power3.out' }).fromTo(
+          // Start early and keep the wipe short so the portrait doesn't feel stuck loading.
+          const tl = gsap.timeline({ scrollTrigger: once(photo, 'top 92%') });
+          tl.from(photo, { autoAlpha: 0, x: -28, duration: 0.5, ease: 'power3.out' }).fromTo(
             portrait,
             { clipPath: 'polygon(50% 0, 50% 0, 50% 100%, 50% 100%)' },
             {
-              clipPath: 'polygon(14% 0, 100% 0, 86% 100%, 0 100%)',
-              duration: 1.05,
-              ease: 'expo.inOut',
+              clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
+              duration: 0.55,
+              ease: 'power3.inOut',
               clearProps: 'clipPath',
             },
             0,
@@ -428,16 +437,20 @@ const business = {
       function bindMotion() {
         teardown();
         const header = document.querySelector<HTMLElement>('[data-header]');
-        const markHeader = () => header?.classList.toggle('is-solid', window.scrollY > 8);
-        markHeader();
-        window.addEventListener('scroll', markHeader, { passive: true });
-        document.addEventListener('astro:before-swap', () => window.removeEventListener('scroll', markHeader), {
-          once: true,
-        });
+        // Home film scene owns the solid/transparent toggle in Header.astro.
+        if (header && !document.querySelector('[data-scene]')) {
+          const markHeader = () => header.classList.toggle('is-solid', window.scrollY > 8);
+          markHeader();
+          window.addEventListener('scroll', markHeader, { passive: true });
+          document.addEventListener('astro:before-swap', () => window.removeEventListener('scroll', markHeader), {
+            once: true,
+          });
+        }
         if (reduce) return;
 
         lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
         lenis.on('scroll', ScrollTrigger.update);
+        (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
         ticker = (time) => lenis?.raf(time * 1000);
         gsap.ticker.add(ticker);
         gsap.ticker.lagSmoothing(0);
@@ -456,17 +469,17 @@ const business = {
           }
 
           const hero = document.querySelector<HTMLElement>('[data-intro]');
+          const isHome = Boolean(hero || document.querySelector('[data-film]'));
           if (hero) {
             heroIntro(hero);
-            homeScroll();
             gsap.to(hero.querySelector('.hero-copy'), {
               yPercent: -18,
               ease: 'none',
               scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 },
             });
-          } else {
-            pageMotion();
           }
+          if (isHome) homeScroll();
+          else pageMotion();
 
           gsap.utils.toArray<HTMLElement>('.metric-value').forEach((el) => {
             const target = Number(el.textContent);
@@ -514,7 +527,7 @@ const business = {
             });
           }
 
-          const home = Boolean(hero);
+          const home = isHome;
           const riseDistance = home ? 64 : 48;
           const rise = gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="wipe"]):not(.post)');
           const fold = window.innerHeight * 0.88;
@@ -528,19 +541,19 @@ const business = {
             );
           }
           gsap.set(below, { autoAlpha: 0, y: riseDistance });
-          ScrollTrigger.batch(below, {
-            start: 'top 86%',
-            once: true,
-            onEnter: (batch) =>
-              gsap.to(batch, {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.8,
-                ease: 'power3.out',
-                stagger: 0.08,
-                overwrite: true,
-              }),
-          });
+          // IntersectionObserver rather than ScrollTrigger.batch: trigger positions measured at load go
+          // stale when the film/reviews/need sections change height, leaving content stuck invisible.
+          revealObserver?.disconnect();
+          revealObserver = new IntersectionObserver(
+            (entries) => {
+              const batch = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
+              if (!batch.length) return;
+              batch.forEach((el) => revealObserver?.unobserve(el));
+              gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, overwrite: true });
+            },
+            { rootMargin: '0px 0px -10% 0px' },
+          );
+          below.forEach((el) => revealObserver!.observe(el));
 
           gsap.utils.toArray<HTMLElement>('[data-reveal="wipe"]').forEach((el) => {
             const img = el.querySelector('img');

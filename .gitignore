@@ -8,3 +8,4 @@ dist
 data/enquiries.json
 public/media/_opt
 src/data/image-sizes.json
+media-src

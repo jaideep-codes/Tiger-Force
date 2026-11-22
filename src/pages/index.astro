@@ -1,225 +1,97 @@
 ---
 import Base from '../layouts/Base.astro';
-import WhatsAppIcon from '../components/WhatsAppIcon.astro';
-import { sectors } from '../data/site';
-import { getSite } from '../lib/store';
+import { sectors, clientLogos } from '../data/site';
 import { responsive } from '../lib/images';
-
-const site = await getSite();
+import FilmHero from '../components/FilmHero.astro';
+import ClientVoices from '../components/ClientVoices.astro';
+import NeedSection from '../components/NeedSection.astro';
+import '../styles/landing.css';
 
 const credentials = [
-  { mark: 'DGR', text: 'Registered, Ministry of Defence', href: '/documents' },
-  { mark: 'PSARA', text: 'Licensed across multiple states', href: '/documents' },
-  { mark: 'CAPSI', text: 'Active member', href: '/documents' },
-  { mark: '20+ years', text: 'In security, housekeeping and manpower' },
+  { mark: 'DGR', label: 'Registered', text: 'Directorate General Resettlement, Ministry of Defence', href: '/documents' },
+  { mark: 'PSARA', label: 'Licensed', text: 'Private security licences across multiple states', href: '/documents' },
+  { mark: 'CAPSI', label: 'Member', text: 'Central Association of Private Security Industry', href: '/documents' },
+  { mark: '20', suffix: '+', label: 'Years', text: 'In security, housekeeping and manpower', count: 20 },
 ];
 
-const panels = [
-  { href: '/security', label: 'Security', note: 'Gates, events, night posts', src: '/media/hero/security.jpg', alt: 'A Tiger Force guard in uniform on the radio.', position: '42% 28%' },
-  { href: '/housekeeping', label: 'Housekeeping', note: 'Hotels, hospitals, offices', src: '/media/hero/housekeeping.jpg', alt: 'A Tiger Force housekeeper making up a hotel room.', position: '22% 22%' },
-  { href: '/manpower', label: 'Manpower', note: 'Desks, hospitality, back office', src: '/media/hero/manpower.jpg', alt: 'An office executive in a business suit.', position: '50% 20%' },
-];
-
-const wings = [
-  {
-    key: 'security',
-    name: 'Security',
-    href: '/security',
-    crest: '/media/crest/security.webp',
-    intro: 'Guards verified before deployment and briefed before every shift. Headed by Col K. K. Nanda (Retd).',
-    services: ['Uniformed guarding', 'Event and VIP security', 'Security audits and surveys', 'Attendance, patrol and gates'],
-  },
-  {
-    key: 'housekeeping',
-    name: 'Housekeeping',
-    href: '/housekeeping',
-    crest: '/media/crest/housekeeping.webp',
-    intro: 'Mechanised cleaning, the right chemical for each surface, regular audits and a relationship manager for every site.',
-    services: ['Offices and IT parks', 'Hospitals', 'Hotels', 'Factories and warehouses'],
-  },
-  {
-    key: 'manpower',
-    name: 'Manpower',
-    href: '/manpower',
-    crest: '/media/crest/manpower.webp',
-    intro: 'Front-office, hospitality and back-office staff.',
-    services: ['Reception desks', 'Data entry and office assistants', 'Food and beverage staff', 'Call centre and IT desks'],
-  },
-];
-
-const supervision = [
-  { value: 14, unit: 'Days', label: 'of training before a guard is deployed, including two days for your sector' },
-  { value: 15, unit: 'Minutes', label: 'of briefing before every shift, and a debrief after it' },
-];
-
-const starPoints = [
-  { title: 'Selection', text: 'Recruitment held to a high standard' },
-  { title: 'Training', text: 'Quality training before anyone is posted' },
-  { title: 'Manpower', text: 'Alert, efficient people on the post' },
-  { title: 'Compliance', text: 'Statutory licences kept in order' },
-  { title: 'Response', text: 'A fast answer, and value for money' },
-];
-
-const logos = Array.from({ length: 18 }, (_, index) => `/media/clients/client-${String(index + 1).padStart(2, '0')}.jpg`);
-
-const systems = [
-  { title: 'Face kiosk', text: 'Touchless attendance, including with a mask, reported to the cloud.' },
-  { title: 'Mobile attendance', text: 'A phone on the post, confirmed by face recognition and a geofence.' },
-  { title: 'Guard patrol', text: 'Identity, location, and proof on each round, then a report by email.' },
-  { title: 'Anti-sleep alarm', text: 'A scheduled wake-up on night duty, answered with a face check and a QR scan.' },
-  { title: 'Visitor entry', text: 'The host approves or declines before the visitor is let in.' },
-  { title: 'Vehicle and material', text: 'QR codes at the vehicle gate, and challan, driver, and truck logged for material.' },
-];
-
-const gallery = [
-  { src: '/media/gallery/picture-212.jpg', alt: 'Event security escorting guests at an exhibition.', label: 'Event security' },
-  { src: '/media/gallery/picture-20.jpg', alt: 'Tiger Force staff at an event control desk.', label: 'Control desk' },
-  { src: '/media/gallery/picture-12.jpg', alt: 'A firefighting drill during training.', label: 'Fire drill' },
-  { src: '/media/gallery/picture-19.jpg', alt: 'Guards posted at an exhibition stand.', label: 'Exhibition duty' },
-  { src: '/media/gallery/picture-1.jpg', alt: 'Tiger Force guards assembled for parade.', label: 'Morning parade' },
-];
+const half = Math.ceil(clientLogos.length / 2);
+const logoRows = [clientLogos.slice(0, half), clientLogos.slice(half)];
 ---
 
 <Base
   title="Tiger Force Group"
   description="Tiger Force Group provides security, housekeeping and manpower services. Registered with DGR, Ministry of Defence. PSARA licensed. Led by Col K. K. Nanda (Retd)."
 >
-  <section class="hero" data-intro aria-labelledby="hero-title">
-    <div class="hero-sweep" aria-hidden="true"><span></span></div>
-    <div class="hero-copy">
-      <p class="eyebrow" data-intro-fade>DGR registered · Ministry of Defence</p>
-      <h1 id="hero-title">
-        <span class="hero-line"><span>Security guards,</span></span>
-        <span class="hero-line"><span>Housekeepers,</span></span>
-        <span class="hero-line"><span>Manpower</span></span>
-      </h1>
-      <span class="hero-draw" aria-hidden="true"><span></span></span>
-      <p class="hero-lede" data-intro-fade>
-        For government offices, hospitals, universities, hotels and factories across India. Briefed before the
-        shift. Checked on the post.
-      </p>
-      <div class="hero-actions" data-intro-fade>
-        <a class="btn btn-yellow" href="tel:+919818331636">Call us on +91 9818331636</a>
-        <a class="link-arrow" href="https://wa.me/919266972224" target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp at +91 ${site.phones[0]}`}><WhatsAppIcon /> at +91 {site.phones[0]}</a>
-      </div>
-    </div>
-    <div class="hero-panels">
-      {panels.map((panel, index) => (
-        <a class="hero-panel" href={panel.href}>
-          <span class="hero-panel-media">
-            <img
-              {...responsive(panel.src, '(max-width: 1080px) 60vw, 40vw')}
-              alt={panel.alt}
-              style={`object-position:${panel.position}`}
-              fetchpriority={index === 0 ? 'high' : undefined}
-            />
-          </span>
-          <span class="hero-panel-copy">
-            <span class="hero-panel-label">{panel.label}</span>
-            <span class="hero-panel-note">{panel.note}</span>
-          </span>
-        </a>
-      ))}
-    </div>
-  </section>
+  <FilmHero />
+  <ClientVoices />
+  <NeedSection />
 
-  <section class="creds" aria-label="Credentials">
-    <ul>
-      {credentials.map((item) => (
-        <li>
-          {item.href ? (
-            <a href={item.href}><b>{item.mark}</b> {item.text}</a>
-          ) : (
-            <><b>{item.mark}</b> {item.text}</>
-          )}
-        </li>
-      ))}
+  <section class="creds" data-live aria-labelledby="creds-title">
+    <h2 id="creds-title" class="sr-only">Credentials</h2>
+    <ul class="creds-grid">
+      {credentials.map((item, index) => {
+        const Tag = item.href ? 'a' : 'div';
+        return (
+          <li style={`--i:${index}`}>
+            <Tag class="cred" href={item.href}>
+              <span class="cred-label">{item.label}</span>
+              <span class="cred-mark">
+                {item.count ? <span data-count={item.count}>{item.mark}</span> : item.mark}
+                {item.suffix && <em>{item.suffix}</em>}
+              </span>
+              <span class="cred-text">{item.text}</span>
+              {item.href && <span class="cred-go" aria-hidden="true">View documents →</span>}
+            </Tag>
+          </li>
+        );
+      })}
     </ul>
   </section>
 
-  <section class="wings is-steel" aria-labelledby="wings-title">
-    <div class="wrap">
+  <section class="clients-band is-steel" data-live aria-labelledby="clients-title">
+    <div class="wrap clients-head">
       <div class="section-heading">
-        <p class="eyebrow" data-reveal>Three wings</p>
-        <h2 id="wings-title" data-reveal>Security, housekeeping and manpower under one command</h2>
+        <p class="eyebrow" data-reveal>Clients</p>
+        <h2 id="clients-title" data-reveal>Trusted by <em>government</em> and industry</h2>
       </div>
-      <div class="wing-grid">
-        {wings.map((wing) => (
-          <article class="wing">
-            <span class="wing-bar" aria-hidden="true"></span>
-            <div class="wing-body">
-              <img class="wing-crest" src={wing.crest} alt="" width="84" height="73" loading="lazy" />
-              <h3>{wing.name}</h3>
-              <p>{wing.intro}</p>
-              <ul class="service-list">
-                {wing.services.map((service) => <li>{service}</li>)}
-              </ul>
-              <a class="link-arrow" href={wing.href}>Explore {wing.name.toLowerCase()}</a>
-            </div>
-          </article>
-        ))}
-      </div>
+      <p class="clients-count" data-reveal>
+        <b data-count={clientLogos.length}>{clientLogos.length}</b>
+        <span>organisations we have served, from ministries to factories</span>
+      </p>
     </div>
-  </section>
-
-  <section class="systems" aria-labelledby="systems-title">
     <div class="wrap">
-      <div class="section-heading">
-        <p class="eyebrow" data-reveal>Part of security services</p>
-        <h2 id="systems-title" data-reveal>Systems that record the duty</h2>
-        <p data-reveal>
-          Attendance, patrol, visitors, material and vehicles are logged on site and sent to the client the same day.
-        </p>
-      </div>
-      <ul class="system-grid">
-        {systems.map((item) => (
-          <li data-reveal>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </li>
-        ))}
+      <ul class="sector-chips">
+        {sectors.map((sector) => <li>{sector}</li>)}
       </ul>
-      <p class="systems-more" data-reveal><a class="link-arrow" href="/security">See security services</a></p>
     </div>
-  </section>
 
-  <section class="standard is-dark" aria-labelledby="standard-title">
-    <div class="wrap">
-      <div class="section-heading">
-        <p class="eyebrow" data-reveal>Supervision</p>
-        <h2 id="standard-title" data-reveal>How every post is kept</h2>
-        <p data-reveal>
-          Every guard is vetted and verified by the police before deployment. After that, the same schedule runs at
-          every site.
-        </p>
-      </div>
-      <ul class="metrics">
-        {supervision.map((item) => (
-          <li>
-            <span class="metric-value">{item.value}</span>
-            <span class="metric-unit">{item.unit}</span>
-            <span class="metric-label">{item.label}</span>
-          </li>
-        ))}
-      </ul>
-      <div class="star">
-        <div class="star-head">
-          <h3 data-reveal>The Star: five points we are judged on</h3>
-          <a class="link-arrow" href="/why-tiger-force" data-reveal>Why Tiger Force</a>
+    <div class="logo-marquee">
+      {logoRows.map((row, rowIndex) => (
+        <div class={`logo-row${rowIndex ? ' is-reverse' : ''}`}>
+          <ul class="logo-track">
+            {[...row, ...row].map((logo, index) => (
+              <li class="logo-plaque" aria-hidden={index >= row.length ? 'true' : undefined}>
+                <img src={logo.src} alt={index >= row.length ? '' : logo.name} loading="lazy" title={logo.name} />
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul class="star-points">
-          {starPoints.map((point) => (
-            <li><b>{point.title}</b>{point.text}</li>
-          ))}
-        </ul>
-      </div>
+      ))}
     </div>
+
+    <p class="center"><a class="link-arrow" href="/clients">See the full client list</a></p>
   </section>
 
   <section class="leader" aria-labelledby="leader-title">
     <div class="wrap leader-inner">
       <figure class="leader-photo">
-        <img {...responsive('/media/team/kk-nanda.jpg', '348px')} alt="Col K. K. Nanda (Retd)" loading="lazy" />
+        <img
+          {...responsive('/media/team/kk-nanda.jpg', '(max-width: 700px) 70vw, 420px')}
+          alt="Col K. K. Nanda (Retd)"
+          loading="eager"
+          fetchpriority="low"
+          decoding="async"
+        />
         <figcaption><strong>Col K. K. Nanda (Retd)</strong>Managing Director</figcaption>
       </figure>
       <div>
@@ -243,43 +115,8 @@ const gallery = [
       </div>
     </div>
   </section>
-
-  <section class="clients-band is-steel" aria-labelledby="clients-title">
-    <div class="wrap">
-      <div class="section-heading">
-        <p class="eyebrow" data-reveal>Clients</p>
-        <h2 id="clients-title" data-reveal>Trusted by government and industry</h2>
-      </div>
-      <ul class="sector-chips">
-        {sectors.map((sector) => <li>{sector}</li>)}
-      </ul>
-      <div class="logo-grid">
-        {logos.map((src) => (
-          <div class="logo-cell"><img src={src} alt="" loading="lazy" /></div>
-        ))}
-      </div>
-      <p class="center"><a class="link-arrow" href="/clients">See the full client list</a></p>
-    </div>
-  </section>
-
-  <section class="gallery-band" aria-labelledby="gallery-title">
-    <div class="wrap">
-      <div class="section-heading">
-        <p class="eyebrow" data-reveal>Gallery</p>
-        <h2 id="gallery-title" data-reveal>On duty</h2>
-      </div>
-      <div class="mosaic">
-        {gallery.map((shot, index) => (
-          <a class="mosaic-item" href="/gallery" data-reveal="wipe">
-            <img
-              {...responsive(shot.src, index === 0 ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 50vw, 25vw')}
-              alt={shot.alt}
-              loading="lazy"
-            />
-            <span>{shot.label}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
 </Base>
+
+<script>
+  import '../scripts/landing';
+</script>

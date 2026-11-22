@@ -15,6 +15,10 @@ const crests: Record<string, string> = {
   manpower: '/media/crest/manpower.webp',
 };
 const crest = crests[tone] ?? crests.group;
+// The last word of a multi-word title is set in gold italic, like the landing headlines.
+const words = title.trim().split(/\s+/);
+const tail = words.length > 1 ? words.pop() : '';
+const head = words.join(' ');
 ---
 
 <header class={`banner tone-${tone}`} data-banner>
@@ -27,7 +31,7 @@ const crest = crests[tone] ?? crests.group;
         {trail && <li>{trail}</li>}
         <li aria-current="page">{current}</li>
       </ol>
-      <h1 class="banner-title"><span>{title}</span></h1>
+      <h1 class="banner-title"><span>{head}{tail && <> <em>{tail}</em></>}</span></h1>
       <span class="banner-draw" aria-hidden="true"><span></span></span>
       {lede && <p class="banner-lede">{lede}</p>}
     </div>

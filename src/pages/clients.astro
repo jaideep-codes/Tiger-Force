@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { clientLetters, clientLogos, surveyAssignments } from '../data/site';
+import PageCoda from '../components/PageCoda.astro';
+import { showcasePages, clientLetters, clientLogos, surveyAssignments } from '../data/site';
 
 const organisationsServed = 102;
 
@@ -50,4 +51,5 @@ const run = clientLogos.slice(0, 18);
       {surveyAssignments.map((name) => <li>{name}</li>)}
     </ul>
   </div>
+  <PageCoda current="/clients" pages={showcasePages} group="Our work" />
 </Base>
