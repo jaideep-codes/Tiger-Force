@@ -2791,10 +2791,16 @@ html:not(.js) .dossier-panel[hidden] {
     display: none;
   }
 
+  .brand,
+  .nav-toggle {
+    position: relative;
+    z-index: 2;
+  }
+
   .nav {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 1;
     display: flex;
     align-items: flex-start;
     padding: calc(var(--header) + 24px) var(--gutter) 40px;
@@ -2802,12 +2808,19 @@ html:not(.js) .dossier-panel[hidden] {
     background: var(--field);
     visibility: hidden;
     opacity: 0;
+    pointer-events: none;
     transition: opacity 0.3s ease, visibility 0.3s;
   }
 
   .nav-open .nav {
     visibility: visible;
     opacity: 1;
+    pointer-events: auto;
+  }
+
+  html.nav-open,
+  html.nav-open body {
+    overflow: hidden;
   }
 
   .nav-list {
