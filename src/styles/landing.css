@@ -1392,11 +1392,16 @@
 .need-alt {
   margin: 24px 0 0;
   font-size: 14px;
+  line-height: 1.55;
   color: var(--muted);
 }
 
 .need-alt > span {
   margin: 0 6px;
+}
+
+.need-alt-call {
+  white-space: nowrap;
 }
 
 /* Sheets (steps 2–3) */

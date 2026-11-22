@@ -388,24 +388,34 @@ body:has([data-scene]) .site-header:not(.is-solid) .nav-toggle span {
 }
 
 .site-header.is-solid,
-.site-header.nav-open {
+.nav-open .site-header {
   background: rgba(252, 251, 248, 0.97);
   border-bottom-color: var(--rule-dark);
   color: var(--ink);
   box-shadow: 0 1px 0 var(--rule-dark), 0 12px 40px rgba(15, 20, 26, 0.06);
 }
 
-body:has([data-scene]) .site-header.nav-open .nav-list > li > a,
-body:has([data-scene]) .site-header.nav-open .nav-parent,
-body:has([data-scene]) .site-header.nav-open .brand-word {
-  color: inherit;
+.nav-open body:has([data-scene]) .site-header {
+  background: rgba(252, 251, 248, 0.97);
+  border-bottom-color: var(--rule-dark);
+  color: var(--ink);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
 }
 
-body:has([data-scene]) .site-header.nav-open .brand-word b {
+.nav-open body:has([data-scene]) .site-header:not(.is-solid) .nav-list > li > a,
+.nav-open body:has([data-scene]) .site-header:not(.is-solid) .nav-parent,
+.nav-open body:has([data-scene]) .site-header:not(.is-solid) .brand-word {
+  color: var(--ink);
+}
+
+.nav-open body:has([data-scene]) .site-header:not(.is-solid) .nav-list > li > a[aria-current="page"],
+.nav-open body:has([data-scene]) .site-header:not(.is-solid) .has-menu[data-active] > .nav-parent,
+.nav-open body:has([data-scene]) .site-header:not(.is-solid) .brand-word b {
   color: var(--gold-ink);
 }
 
-body:has([data-scene]) .site-header.nav-open .nav-toggle span {
+.nav-open body:has([data-scene]) .site-header:not(.is-solid) .nav-toggle span {
   background: var(--ink);
 }
 
