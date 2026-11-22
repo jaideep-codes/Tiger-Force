@@ -486,6 +486,22 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
   let primed = false;
 
   const setState = (state: string) => (frame.dataset.state = state);
+  /* The file ends on a caption card. Stop on the last real shot. */
+  const SLATE = 63;
+  let closed = false;
+  const length = () => {
+    const d = video.duration;
+    if (!d || !Number.isFinite(d)) return SLATE;
+    return Math.min(d, SLATE);
+  };
+  const closeFilm = () => {
+    if (closed) return;
+    closed = true;
+    wantsPlay = false;
+    video.pause();
+    setState('ended');
+    onEnded();
+  };
 
   const play = () =>
     video.play().then(
@@ -525,18 +541,27 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
     paint();
   }, { signal });
   video.addEventListener('timeupdate', () => {
-    const d = video.duration || 1;
-    bar.style.transform = `scaleX(${video.currentTime / d})`;
+    if (video.currentTime >= SLATE - 0.05) {
+      closeFilm();
+      return;
+    }
+    const d = length();
+    bar.style.transform = `scaleX(${Math.min(1, video.currentTime / d)})`;
     time.textContent = `${clock(video.currentTime)} / ${clock(d)}`;
   }, { signal });
   video.addEventListener('ended', () => {
-    setState('ended');
-    wantsPlay = false;
-    onEnded();
+    closeFilm();
   }, { signal });
 
   toggle.addEventListener('click', () => {
-    if (video.paused || video.ended) {
+    if (closed || video.ended) {
+      closed = false;
+      video.currentTime = 0;
+      wantsPlay = true;
+      play();
+      return;
+    }
+    if (video.paused) {
       wantsPlay = true;
       play();
     } else {
@@ -545,17 +570,24 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
     }
   }, { signal });
 
-  mute.addEventListener('click', () => setMuted(!video.muted), { signal });
+  // Set once the visitor uses the mute control, so the page never overrides their choice.
+  let chosenSound = false;
+  mute.addEventListener('click', () => {
+    chosenSound = true;
+    setMuted(!video.muted);
+  }, { signal });
 
   film.querySelector('[data-film-sound-cta]')?.addEventListener('click', () => {
+    chosenSound = true;
+    closed = false;
     setMuted(false);
-    if (video.ended || video.currentTime > video.duration - 0.5) video.currentTime = 0;
-    else if (video.currentTime > 3) video.currentTime = 0;
+    if (video.ended || video.currentTime > length() - 0.5 || video.currentTime > 3) video.currentTime = 0;
     wantsPlay = true;
     play();
   }, { signal });
 
   film.querySelector('[data-film-replay]')?.addEventListener('click', () => {
+    closed = false;
     video.currentTime = 0;
     wantsPlay = true;
     play();
@@ -591,8 +623,27 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
     video.pause();
     setState('paused');
   } else {
-    setMuted(true);
-    play();
+    // Try to open with sound. Browsers refuse audible autoplay until the visitor has interacted
+    // with the page, so fall back to muted and turn the sound on at their first click, tap or key.
+    setMuted(false);
+    video.play().then(
+      () => setState('playing'),
+      () => {
+        setMuted(true);
+        play();
+        const unlock = (event: Event) => {
+          // The film's own sound buttons handle themselves.
+          if ((event.target as Element | null)?.closest?.('[data-film-mute], [data-film-sound-cta]')) return;
+          window.removeEventListener('pointerdown', unlock, true);
+          window.removeEventListener('keydown', unlock, true);
+          if (chosenSound || signal.aborted || closed) return;
+          setMuted(false);
+          if (wantsPlay && video.paused && visible) play();
+        };
+        window.addEventListener('pointerdown', unlock, { capture: true, signal });
+        window.addEventListener('keydown', unlock, { capture: true, signal });
+      },
+    );
   }
 
   return { film, video };

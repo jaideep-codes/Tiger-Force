@@ -1,5 +1,13 @@
 ---
-/* Opening: the film stands full height on the right. The line is set beside it, like a cover. */
+/* Opening: the film stands full height on the right. The line is set beside it, like a cover.
+   The bottom of the picture is a contact plate in the same type as the footer — the film file
+   itself has a caption burned in, and this plate is what the visitor actually reads. */
+import { getSite } from '../lib/store';
+
+const site = await getSite();
+const whatsappPhone = site.phones[0] ?? '';
+const whatsappDigits = whatsappPhone.replace(/\D/g, '');
+const whatsapp = `https://wa.me/${whatsappDigits.length === 10 ? `91${whatsappDigits}` : whatsappDigits}`;
 ---
 
 <section class="film" data-film data-scene aria-labelledby="film-title">
@@ -23,39 +31,64 @@
 
   <figure class="film-frame" data-state="loading">
     <div class="film-screen">
-      <video
-        class="film-video"
-        muted
-        autoplay
-        playsinline
-        preload="metadata"
-        poster="/media/film/poster.jpg"
-        aria-label="Tiger Force Group film: guarding, housekeeping, licences and night supervision"
-      >
-        <source src="/media/film/tiger-force-sd.mp4" type="video/mp4" media="(max-width: 760px)" />
-        <source src="/media/film/tiger-force-hd.mp4" type="video/mp4" />
-      </video>
+      <div class="film-picture">
+        <video
+          class="film-video"
+          muted
+          autoplay
+          playsinline
+          preload="metadata"
+          poster="/media/film/poster.jpg"
+          aria-label="Tiger Force Group film: guarding, housekeeping, licences and night supervision"
+        >
+          <source src="/media/film/tiger-force-sd.mp4" type="video/mp4" media="(max-width: 760px)" />
+          <source src="/media/film/tiger-force-hd.mp4" type="video/mp4" />
+        </video>
 
-      <button class="film-replay" type="button" data-film-replay>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor" /></svg>
-        <span class="film-replay-again">Watch again</span>
-        <span class="film-replay-start">Play the film</span>
-      </button>
-    </div>
+        <button class="film-replay" type="button" data-film-replay>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor" /></svg>
+          <span class="film-replay-again">Watch again</span>
+          <span class="film-replay-start">Play the film</span>
+        </button>
 
-    <div class="film-bar" aria-hidden="true"><span></span></div>
-    <button class="film-sound-cta" type="button" data-film-sound-cta>Sound</button>
+        <div class="film-hud">
+          <button class="film-icon" type="button" data-film-toggle aria-label="Pause film">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+          </button>
+          <span class="film-time" aria-hidden="true">0:00</span>
+          <button class="film-icon" type="button" data-film-mute aria-label="Turn sound on" aria-pressed="false">
+            <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.2-2.2-1.1-1.1-2.2 2.2-2.2-2.2-1.1 1.1 2.2 2.2-2.2 2.2 1.1 1.1 2.2-2.2 2.2 2.2 1.1-1.1z" fill="currentColor" /></svg>
+            <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor" /></svg>
+          </button>
+        </div>
+      </div>
 
-    <div class="film-hud">
-      <button class="film-icon" type="button" data-film-toggle aria-label="Pause film">
-        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
-        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-      </button>
-      <span class="film-time" aria-hidden="true">0:00</span>
-      <button class="film-icon" type="button" data-film-mute aria-label="Turn sound on" aria-pressed="false">
-        <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.2-2.2-1.1-1.1-2.2 2.2-2.2-2.2-1.1 1.1 2.2 2.2-2.2 2.2 1.1 1.1 2.2-2.2 2.2 2.2 1.1-1.1z" fill="currentColor" /></svg>
-        <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor" /></svg>
-      </button>
+      <div class="film-bar" aria-hidden="true"><span></span></div>
+
+      <div class="film-plate">
+        <div class="film-plate-top">
+          <p class="film-plate-kicker">Talk to us</p>
+          <button class="film-sound-cta" type="button" data-film-sound-cta>Sound on</button>
+        </div>
+        <a class="film-plate-call" href="tel:+919818331636">+91 98183 31636</a>
+        <ul class="film-plate-meta">
+          {whatsappPhone && (
+            <li>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <span>WhatsApp</span>
+                {whatsappPhone}
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={`mailto:${site.email}`}>
+              <span>Email</span>
+              {site.email}
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   </figure>
 
