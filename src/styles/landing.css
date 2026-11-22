@@ -58,7 +58,7 @@
   background: var(--field);
 }
 
-/* The file has a contact caption burned into the lower third. Show the top of the picture and let the plate carry the numbers. */
+/* The file has a contact caption burned into the lower third. Show only the top of the picture. */
 .film-picture {
   position: relative;
   container-type: size;
@@ -204,109 +204,6 @@
 }
 
 /* Sound / replay over the picture */
-
-.film-plate {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px 18px 14px;
-  background: var(--field);
-  color: var(--text);
-}
-
-.film-plate-top {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 18px;
-}
-
-.film-plate-kicker {
-  margin: 0;
-  font-family: var(--label);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-ink);
-}
-
-.film-plate-call {
-  font-family: var(--display);
-  font-size: clamp(26px, 2.4vw, 36px);
-  font-weight: 460;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.film-plate-call:hover,
-.film-plate-call:focus-visible {
-  color: var(--gold-ink);
-}
-
-.film-plate-meta {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 8px 22px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.film-plate-meta a {
-  display: grid;
-  gap: 2px;
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 14px;
-  line-height: 1.3;
-}
-
-.film-plate-meta span {
-  font-family: var(--label);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-ink);
-}
-
-.film-plate-meta a:hover,
-.film-plate-meta a:focus-visible {
-  color: var(--gold-ink);
-}
-
-.film-sound-cta {
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid var(--yellow);
-  background: none;
-  color: var(--ink);
-  font-family: var(--label);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.film-sound-cta:hover,
-.film-sound-cta:focus-visible {
-  color: var(--gold-ink);
-}
-
-.film-frame.has-sound .film-sound-cta,
-.film-frame[data-state="ended"] .film-sound-cta,
-.film-frame[data-state="blocked"] .film-sound-cta {
-  display: none;
-}
-
-.film-frame:not(.has-sound) [data-film-mute] {
-  display: none;
-}
 
 .film-replay {
   position: absolute;
@@ -505,7 +402,8 @@
     order: -1;
     align-self: center;
     width: min(100%, 520px);
-    aspect-ratio: 4 / 5;
+    /* Full width, top 65% of the 4:5 shot: clear of the burned-in caption without zooming in. */
+    aspect-ratio: 20 / 13;
     max-width: 100%;
     margin-inline: auto;
     box-shadow: none;
@@ -532,18 +430,6 @@
 @media (max-width: 560px) {
   .film-frame {
     width: 100%;
-  }
-
-  .film-plate {
-    padding: 12px 16px 14px;
-  }
-
-  .film-plate-call {
-    font-size: 28px;
-  }
-
-  .film-plate-meta {
-    grid-template-columns: 1fr;
   }
 
   .film-time {

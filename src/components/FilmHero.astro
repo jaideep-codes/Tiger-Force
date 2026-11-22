@@ -1,13 +1,6 @@
 ---
 /* Opening: the film stands full height on the right. The line is set beside it, like a cover.
-   The bottom of the picture is a contact plate in the same type as the footer — the film file
-   itself has a caption burned in, and this plate is what the visitor actually reads. */
-import { getSite } from '../lib/store';
-
-const site = await getSite();
-const whatsappPhone = site.phones[0] ?? '';
-const whatsappDigits = whatsappPhone.replace(/\D/g, '');
-const whatsapp = `https://wa.me/${whatsappDigits.length === 10 ? `91${whatsappDigits}` : whatsappDigits}`;
+   The film file has a contact caption burned into its lower part; the picture is cropped to the top of the shot. */
 ---
 
 <section class="film" data-film data-scene aria-labelledby="film-title">
@@ -65,30 +58,6 @@ const whatsapp = `https://wa.me/${whatsappDigits.length === 10 ? `91${whatsappDi
       </div>
 
       <div class="film-bar" aria-hidden="true"><span></span></div>
-
-      <div class="film-plate">
-        <div class="film-plate-top">
-          <p class="film-plate-kicker">Talk to us</p>
-          <button class="film-sound-cta" type="button" data-film-sound-cta>Sound on</button>
-        </div>
-        <a class="film-plate-call" href="tel:+919818331636">+91 98183 31636</a>
-        <ul class="film-plate-meta">
-          {whatsappPhone && (
-            <li>
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                <span>WhatsApp</span>
-                {whatsappPhone}
-              </a>
-            </li>
-          )}
-          <li>
-            <a href={`mailto:${site.email}`}>
-              <span>Email</span>
-              {site.email}
-            </a>
-          </li>
-        </ul>
-      </div>
     </div>
   </figure>
 
