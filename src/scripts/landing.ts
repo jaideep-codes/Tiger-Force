@@ -495,13 +495,10 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
   let primed = false;
 
   const setState = (state: string) => (frame.dataset.state = state);
-  /* The file ends on a caption card. Stop on the last real shot. */
-  const SLATE = 63;
   let closed = false;
   const length = () => {
     const d = video.duration;
-    if (!d || !Number.isFinite(d)) return SLATE;
-    return Math.min(d, SLATE);
+    return d && Number.isFinite(d) ? d : 0;
   };
   const closeFilm = () => {
     if (closed) return;
@@ -550,11 +547,8 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
     paint();
   }, { signal });
   video.addEventListener('timeupdate', () => {
-    if (video.currentTime >= SLATE - 0.05) {
-      closeFilm();
-      return;
-    }
     const d = length();
+    if (!d) return;
     bar.style.transform = `scaleX(${Math.min(1, video.currentTime / d)})`;
     time.textContent = `${clock(video.currentTime)} / ${clock(d)}`;
   }, { signal });
