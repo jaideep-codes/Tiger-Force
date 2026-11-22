@@ -603,10 +603,14 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
     glideTo(target);
   }, { signal });
 
+  // Sound starts one second after the page is ready. Until then, stay on the poster.
+  let armed = false;
+
   // Save battery and data: pause while the film is off screen, resume when it returns.
   const observer = new IntersectionObserver(
     ([entry]) => {
       visible = entry.isIntersecting;
+      if (!armed) return;
       if (!visible && !video.paused) video.pause();
       else if (visible && wantsPlay && video.paused && !video.ended) play();
     },
@@ -614,28 +618,25 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
   );
   observer.observe(frame);
 
-  signal.addEventListener('abort', () => {
-    observer.disconnect();
-    cancelAnimationFrame(raf);
-    video.pause();
-  });
-
-  if (reduce()) {
-    wantsPlay = false;
-    video.removeAttribute('autoplay');
-    video.pause();
-    setState('paused');
-  } else {
-    // Try to open with sound. Browsers refuse audible autoplay until the visitor has interacted
-    // with the page, so fall back to muted and turn the sound on at their first click, tap or key.
+  const armSound = window.setTimeout(() => {
+    if (signal.aborted || !wantsPlay || closed) return;
+    armed = true;
+    if (reduce()) {
+      wantsPlay = false;
+      video.pause();
+      setState('paused');
+      return;
+    }
+    // Browsers can refuse audible autoplay until a click or key. Fall back to muted,
+    // then turn the sound on at the first interaction.
     setMuted(false);
+    if (!visible) return;
     video.play().then(
       () => setState('playing'),
       () => {
         setMuted(true);
         play();
         const unlock = (event: Event) => {
-          // The film's own sound buttons handle themselves.
           if ((event.target as Element | null)?.closest?.('[data-film-mute], [data-film-sound-cta]')) return;
           window.removeEventListener('pointerdown', unlock, true);
           window.removeEventListener('keydown', unlock, true);
@@ -647,7 +648,14 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
         window.addEventListener('keydown', unlock, { capture: true, signal });
       },
     );
-  }
+  }, 1000);
+
+  signal.addEventListener('abort', () => {
+    window.clearTimeout(armSound);
+    observer.disconnect();
+    cancelAnimationFrame(raf);
+    video.pause();
+  });
 
   return { film, video };
 }
