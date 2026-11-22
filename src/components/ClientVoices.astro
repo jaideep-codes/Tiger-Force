@@ -60,17 +60,28 @@ const initials = (name: string) =>
             </span>
           </li>
         ))}
-        <li class="voice-pop voice-pop--invite" data-voice-invite>
-          <span class="voice-pop-mark" aria-hidden="true">+</span>
-          <p class="voice-invite-kicker">Your review is next</p>
-          <p>What service should we get ready for your site — the same way these clients did?</p>
-          <div class="voice-invite-picks">
-            <button type="button" data-need-open data-service="Security">Security</button>
-            <button type="button" data-need-open data-service="Housekeeping">Housekeeping</button>
-            <button type="button" data-need-open data-service="Manpower">Manpower</button>
-          </div>
-        </li>
       </ul>
+    </div>
+  </div>
+
+  <div class="voice-invite" data-voice-invite role="dialog" aria-modal="false" aria-labelledby="voice-invite-title" hidden>
+    <div class="voice-invite-scrim" data-voice-invite-close aria-hidden="true"></div>
+    <div class="voice-invite-panel">
+      <button class="voice-invite-close" type="button" data-voice-invite-close aria-label="Close and keep reading reviews">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </button>
+      <span class="voice-invite-mark" aria-hidden="true">“</span>
+      <p class="voice-invite-kicker">Your review is next</p>
+      <h3 id="voice-invite-title" class="voice-invite-title">
+        {clientLetters.length} clients wrote these letters. <em>Yours could be the next one.</em>
+      </h3>
+      <p class="voice-invite-lede">Tell us what your site needs and we will get a team ready, the same way we did for them.</p>
+      <div class="voice-invite-picks">
+        <button type="button" data-need-open data-service="Security">Security</button>
+        <button type="button" data-need-open data-service="Housekeeping">Housekeeping</button>
+        <button type="button" data-need-open data-service="Manpower">Manpower</button>
+      </div>
+      <button class="voice-invite-later" type="button" data-voice-invite-close>Keep reading reviews</button>
     </div>
   </div>
 </section>

@@ -12,6 +12,8 @@ const NEED_AFTER_REVIEWS_MS = 12000; // after the first review pops
 const POP_GAP_MS = 450;
 const HOVER_RATE = 0.3; // cards slow to a reading pace under the mouse instead of stopping
 const IDLE_MS = 5000;
+const INVITE_KEY = 'tf-invite-shown';
+const INVITE_AFTER_MS = 7000; // after the reviews start, once per session
 
 let lastInput = 0;
 for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
@@ -238,10 +240,7 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
   const section = document.querySelector<HTMLElement>('[data-voices]');
   if (!section) return null;
   const flow = section.querySelector<HTMLElement>('[data-voice-flow]')!;
-  const invite = section.querySelector<HTMLElement>('[data-voice-invite]');
-  const sources = Array.from(
-    section.querySelectorAll<HTMLElement>('[data-voice-deck] > li:not([data-voice-invite])'),
-  );
+  const sources = Array.from(section.querySelectorAll<HTMLElement>('[data-voice-deck] > li'));
   const count = section.querySelector<HTMLElement>('[data-voices-count]');
   const animations = new Set<Animation>();
   let live = false;
@@ -252,7 +251,6 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
   let tick = 0;
   let lastLane = -1;
   let lastSpawn = 0;
-  const INVITE_EVERY = 4; // every 4th card is the "your review is next" invite
   type Lane = { card?: HTMLElement; startY: number };
   let lanes: Lane[] = [];
 
@@ -299,18 +297,13 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
 
   /** Sends one card up a lane. `risen` (px) starts it part-way up, already popped, for the opening fill. */
   const launch = (laneIndex: number, risen: number, now: number) => {
-    // Seeded cards stay reviews only; the invite pops in once the stream is running.
-    const showInvite = Boolean(invite) && risen === 0 && next > 0 && next % INVITE_EVERY === 0;
-    const source = showInvite && invite ? invite : sources[next % sources.length];
-    const card = source.cloneNode(true) as HTMLElement;
+    const card = sources[next % sources.length].cloneNode(true) as HTMLElement;
     next += 1;
-    card.removeAttribute('data-voice-invite');
     card.setAttribute('aria-hidden', 'true');
     card.classList.add('is-live');
-    if (showInvite) card.classList.add('is-invite');
     const n = lanes.length;
     const laneWidth = flow.clientWidth / n;
-    card.style.width = `${Math.min(laneWidth - 20, showInvite ? 400 : 380)}px`;
+    card.style.width = `${Math.min(laneWidth - 20, 380)}px`;
     flow.append(card);
 
     const h = card.offsetHeight;
@@ -392,6 +385,71 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
     }
   };
 
+  /* "Your review is next": a big overlay over the stage, once per session. */
+  const invite = (() => {
+    const box = section.querySelector<HTMLElement>('[data-voice-invite]');
+    let timer = 0;
+    let open = false;
+    let returnFocus: HTMLElement | null = null;
+    const done = () => store.get('session', INVITE_KEY) || store.get('local', SENT_KEY);
+
+    const close = (restore = true) => {
+      if (!box || !open) return;
+      open = false;
+      box.classList.remove('is-open');
+      const finish = () => {
+        box.hidden = true;
+        box.classList.remove('is-closing');
+      };
+      if (reduce()) finish();
+      else {
+        box.classList.add('is-closing');
+        window.setTimeout(finish, 300);
+      }
+      if (restore) returnFocus?.focus({ preventScroll: true });
+    };
+
+    const show = () => {
+      if (!box || open || done() || signal.aborted) return;
+      // Only interrupt someone who is actually looking at the reviews.
+      const r = section.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      if (document.hidden || r.top > vh * 0.4 || r.bottom < vh * 0.6) {
+        timer = window.setTimeout(show, 1500);
+        return;
+      }
+      open = true;
+      store.set('session', INVITE_KEY, '1');
+      returnFocus = document.activeElement as HTMLElement | null;
+      box.hidden = false;
+      box.classList.add('is-open');
+      box.querySelector<HTMLElement>('.voice-invite-picks button')?.focus({ preventScroll: true });
+    };
+
+    box?.addEventListener(
+      'click',
+      (event) => {
+        const target = event.target as Element;
+        if (target.closest('[data-voice-invite-close]')) close();
+        else if (target.closest('[data-need-open]')) close(false);
+      },
+      { signal },
+    );
+    document.addEventListener('keydown', (event) => event.key === 'Escape' && close(), { signal });
+    signal.addEventListener('abort', () => window.clearTimeout(timer));
+
+    return {
+      schedule() {
+        if (!box || timer || done()) return;
+        timer = window.setTimeout(show, INVITE_AFTER_MS);
+      },
+      /** True while the overlay is up or has already been shown, so the auto-glide stays out of its way. */
+      get engaged() {
+        return open || Boolean(store.get('session', INVITE_KEY));
+      },
+    };
+  })();
+
   const countUp = () => {
     if (!count || !motion) return;
     const target = Number(count.dataset.target);
@@ -414,6 +472,7 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
       played = true;
       window.setTimeout(() => !signal.aborted && onPlayed(), NEED_AFTER_REVIEWS_MS);
     }
+    invite.schedule();
     setRunning(visible);
   };
 
@@ -482,7 +541,7 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
     animations.forEach((a) => a.cancel());
   });
 
-  return { section, begin };
+  return { section, begin, invite };
 }
 
 /* ---------- Film ---------- */
@@ -718,7 +777,8 @@ function boot() {
   const need = bindNeed(signal);
   const voices = bindVoices(signal, () => {
     const section = document.querySelector<HTMLElement>('[data-voices]');
-    if (section) need?.nudge(section);
+    // The overlay is the invitation; don't also glide the page away from under it.
+    if (section && !voices?.invite.engaged) need?.nudge(section);
   });
   bindFilm(signal, () => {
     // Move on to the reviews only if the visitor is still watching the film.
