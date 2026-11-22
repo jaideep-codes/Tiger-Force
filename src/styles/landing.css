@@ -40,8 +40,8 @@
 .film-frame {
   position: relative;
   justify-self: end;
-  align-self: stretch;
-  width: min(46vw, 720px);
+  align-self: center;
+  width: auto;
   height: auto;
   margin: 0;
   overflow: hidden;
@@ -50,22 +50,22 @@
 }
 
 .film-screen {
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background: var(--field);
 }
 
-/* The file has a contact caption burned into the lower third. Show the top of the picture and let the plate carry the numbers. */
+/* The file is 4:5 portrait. The picture keeps that shape so the whole frame shows, sized to fit the screen height above the plate. */
 .film-picture {
+  --plate-h: 160px;
   position: relative;
-  container-type: size;
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: none;
+  width: min(46vw, 720px, calc((var(--film-h) - var(--plate-h)) * 4 / 5));
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #141a22 url("/media/film/poster.jpg") center top / 100% auto no-repeat;
+  background: #141a22 url("/media/film/poster.jpg") center / cover no-repeat;
 }
 
 .film-picture::after {
@@ -86,16 +86,12 @@
 
 .film-video {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   display: block;
-  width: 100cqw;
-  height: calc(100cqw * 5 / 4);
+  width: 100%;
+  height: 100%;
   max-width: none;
-  object-fit: fill;
-  transform-origin: top center;
-  /* The contact bars sit in the bottom of the file. Scale so only the top of the shot fills the picture. */
-  transform: scale(max(1, calc(100cqh / (100cqw * 0.65))));
+  object-fit: cover;
   background: #141a22;
 }
 
@@ -505,10 +501,13 @@
     order: -1;
     align-self: center;
     width: min(100%, 520px);
-    aspect-ratio: 4 / 5;
     max-width: 100%;
     margin-inline: auto;
     box-shadow: none;
+  }
+
+  .film-picture {
+    width: 100%;
   }
 
   .js .film-frame {
