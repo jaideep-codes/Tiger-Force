@@ -1,15 +1,17 @@
 /* Landing: opening film, client reviews, and the "What do you need from us?" section. */
 
 /* ---------- Film ---------- */
-/* Poster type on the left. The film is a shorter, slightly wider panel on the right. */
+/* Poster type on the left. The opening stays a full screen; the film sits inside it. */
 
 .film {
-  --film-h: calc(100svh - var(--header) - 44px);
+  --film-h: min(calc(100svh - var(--header) - 84px), calc(46vw / 0.8));
   position: relative;
   isolation: isolate;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: stretch;
+  align-items: center;
+  min-height: 100svh;
   column-gap: clamp(24px, 4vw, 72px);
   padding: calc(var(--header) + 36px) 0 48px var(--gutter);
   overflow: hidden;
@@ -41,9 +43,8 @@
   position: relative;
   justify-self: end;
   align-self: center;
-  /* Shorter than the raw 4:5 file, and a little wider. Every pixel stays in the frame. */
-  height: min(56svh, 500px);
-  width: calc(min(56svh, 500px) * 1.28);
+  height: var(--film-h);
+  width: calc(var(--film-h) * 0.8);
   margin: 0;
   overflow: hidden;
   background: #141a22;
@@ -56,7 +57,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--field);
+  background: #141a22;
 }
 
 .film-picture {
@@ -65,7 +66,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
-  background: #141a22 url("/media/film/poster.jpg") center / 100% 100% no-repeat;
+  background: #141a22 url("/media/film/poster.jpg") center / contain no-repeat;
 }
 
 .film-picture::after {
@@ -91,7 +92,7 @@
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: fill;
+  object-fit: contain;
   background: #141a22;
 }
 
@@ -399,11 +400,10 @@
   .film-frame {
     order: -1;
     align-self: center;
-    width: min(92vw, 460px);
+    width: min(100%, 520px);
     height: auto;
-    aspect-ratio: 1.28 / 1;
+    aspect-ratio: 4 / 5;
     max-width: 100%;
-    max-height: none;
     margin-inline: auto;
     box-shadow: none;
   }
