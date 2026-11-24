@@ -14,8 +14,8 @@ const credentials = [
   { mark: '20', suffix: '+', label: 'Years', text: 'In security, housekeeping and manpower', count: 20 },
 ];
 
-const half = Math.ceil(clientLogos.length / 2);
-const logoRows = [clientLogos.slice(0, half), clientLogos.slice(half)];
+const featured = ['Fortis', 'LG Electronics', 'Daikin', 'Jamia Millia Islamia'];
+const logoRows = [featured.map((name) => clientLogos.find((logo) => logo.name === name)!)];
 ---
 
 <Base
@@ -69,7 +69,7 @@ const logoRows = [clientLogos.slice(0, half), clientLogos.slice(half)];
       {logoRows.map((row, rowIndex) => (
         <div class={`logo-row${rowIndex ? ' is-reverse' : ''}`}>
           <ul class="logo-track">
-            {[...row, ...row].map((logo, index) => (
+            {[...row, ...row, ...row, ...row].map((logo, index) => (
               <li class="logo-plaque" aria-hidden={index >= row.length ? 'true' : undefined}>
                 <img src={logo.src} alt={index >= row.length ? '' : logo.name} loading="lazy" title={logo.name} />
               </li>

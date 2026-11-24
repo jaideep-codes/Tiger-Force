@@ -108,9 +108,10 @@
   margin: 0;
   font-family: var(--display);
   font-size: clamp(46px, 5.6vw, 112px);
-  font-weight: 460;
-  line-height: 0.94;
-  letter-spacing: -0.034em;
+  font-weight: 500;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+  line-height: 0.98;
+  letter-spacing: -0.028em;
   color: var(--white);
 }
 
@@ -126,9 +127,10 @@
 
 .film-title em {
   margin-top: 0.22em;
-  font-size: 0.46em;
+  font-size: 0.42em;
   font-style: italic;
-  font-weight: 340;
+  font-weight: 400;
+  font-variation-settings: "opsz" 72, "SOFT" 100;
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--yellow-hi);
@@ -2412,7 +2414,7 @@ a.cred:focus-visible .cred-go {
   margin: 0;
   padding: 6px 0;
   list-style: none;
-  animation: logo-scroll 70s linear infinite;
+  animation: logo-scroll 40s linear infinite;
 }
 
 .logo-row.is-reverse .logo-track {
