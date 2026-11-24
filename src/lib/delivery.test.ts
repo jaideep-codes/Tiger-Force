@@ -62,6 +62,29 @@ test('rejects an enquiry when both storage and email fail', async () => {
   assert.equal(result.ok, false);
 });
 
+test('stores several services in a stable order', async () => {
+  const kv = memoryKv();
+  const result = await acceptEnquiry(
+    { ...enquiry, service: 'Manpower, Security, Housekeeping' },
+    {
+      kv,
+      email: async () => {
+        throw new Error('Email is not configured.');
+      },
+    },
+  );
+  assert.equal(result.ok, true);
+  const stored = JSON.parse((await kv.get('tf:enquiries')) || '[]');
+  assert.equal(stored[0].service, 'Security, Housekeeping, Manpower');
+});
+
+test('rejects an unknown service alongside a real one', async () => {
+  const kv = memoryKv();
+  const result = await acceptEnquiry({ ...enquiry, service: 'Security, Catering' }, { kv, email: async () => {} });
+  assert.equal(result.ok, false);
+  assert.equal(await kv.get('tf:enquiries'), null);
+});
+
 test('rejects an enquiry with no phone', async () => {
   const kv = memoryKv();
   const result = await acceptEnquiry({ ...enquiry, phone: '123' }, { kv, email: async () => {} });

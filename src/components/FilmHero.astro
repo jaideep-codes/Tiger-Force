@@ -17,7 +17,7 @@
     </div>
     <p class="film-trust film-in" style="--d:5">
       <span>Trusted by</span>
-      Apollo Hospitals · Honda · Indian Oil · Fortis · Shoppers Stop
+      Fortis · Escorts Hospital · LG Electronics · Daikin India · Jamia Millia Islamia
     </p>
   </div>
 
@@ -43,14 +43,19 @@
         </button>
 
         <div class="film-hud">
-          <button class="film-icon" type="button" data-film-toggle aria-label="Pause film">
+          <span class="film-time" aria-hidden="true">0:00</span>
+        </div>
+
+        <div class="film-controls">
+          <button class="film-chip film-play" type="button" data-film-toggle aria-label="Pause film">
             <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            <span class="film-play-label" aria-hidden="true"><span class="when-paused">Play</span><span class="when-playing">Pause</span></span>
           </button>
-          <span class="film-time" aria-hidden="true">0:00</span>
-          <button class="film-icon" type="button" data-film-mute aria-label="Turn sound on" aria-pressed="false">
+          <button class="film-chip" type="button" data-film-mute aria-label="Turn sound on" aria-pressed="false">
             <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.2-2.2-1.1-1.1-2.2 2.2-2.2-2.2-1.1 1.1 2.2 2.2-2.2 2.2 1.1 1.1 2.2-2.2 2.2 2.2 1.1-1.1z" fill="currentColor" /></svg>
             <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor" /></svg>
+            <span class="film-mute-label" aria-hidden="true"><span class="when-muted">Unmute</span><span class="when-sound">Mute</span></span>
           </button>
         </div>
       </div>

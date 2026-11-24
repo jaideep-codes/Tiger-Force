@@ -1,6 +1,6 @@
 ---
 /* Client reviews, quoted from the performance certificates in src/data/site.ts.
-   Cards pop out one at a time and flow upward through the stage (see src/scripts/landing.ts). */
+   Cards pop out one at a time and flow left to right through the stage (see src/scripts/landing.ts). */
 import { clientLetters } from '../data/site';
 
 const lead = [
@@ -36,11 +36,9 @@ const initials = (name: string) =>
         <span class="voices-line voices-in" style="--d:1"><span>In their</span></span>
         <span class="voices-line voices-in" style="--d:2"><span><em>own words</em></span></span>
       </h2>
-      <p class="voices-count voices-in" style="--d:3">
-        <b data-voices-count data-target={clientLetters.length}>{clientLetters.length}</b> performance certificates
-      </p>
+      <p class="voices-count voices-in" style="--d:3">Performance certificates</p>
       <p class="voices-note voices-in" style="--d:4">
-        Hospitals, ministries, universities and factories, in the words of the letters they issued us.
+        From Hospitals, ministries, universities and factories, in their own words
       </p>
       <div class="voices-actions voices-in" style="--d:5">
         <button class="btn btn-yellow" type="button" data-need-open>Tell us what you need</button>

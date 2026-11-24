@@ -1,7 +1,7 @@
 ---
 /* "What do you need from us?" — inline, animated enquiry section on the landing page.
-   Step 1 is three photographic "doors" that widen on hover; step 2 pairs the chosen photo with the form.
-   Sends to /api/enquiry like the contact form; behaviour lives in src/scripts/landing.ts. */
+   Step 1 is three photographic doors. The client can add more than one, then continue.
+   Step 2 pairs the chosen photos with the form. Sends to /api/enquiry; behaviour lives in src/scripts/landing.ts. */
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import { getSite } from '../lib/store';
 import { responsive } from '../lib/images';
@@ -38,7 +38,7 @@ const services = [
   },
 ];
 const headcounts = ['1–5', '6–20', '21–50', '50+'];
-const steps = ['Choose a service', 'Leave your details', 'We call you back'];
+const steps = ['Choose services', 'Leave your details', 'We call you back'];
 const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries', 'Hotels', 'Factories', 'Universities'];
 ---
 
@@ -68,7 +68,7 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
       </div>
       <div class="need-head-side">
         <p class="need-lede need-in" style="--d:3">
-          Pick a service and leave a number. The office will call you back to plan a survey of your site.
+          Pick one or more services, then continue. Leave a number and the office will call you back to plan a survey of your site.
         </p>
         <ol class="need-rail need-in" style="--d:4" aria-label="Steps">
           {steps.map((label, index) => (
@@ -81,13 +81,16 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
     <form class="need-stage" data-need-form novalidate data-step="1">
       <div class="need-panel need-pick" data-panel="1">
         <input type="hidden" name="service" value="" />
-        <div class="need-doors">
+        <div class="need-doors" role="group" aria-label="Services, choose one or more">
           {services.map((service, index) => (
-            <button class="need-door" type="button" style={`--i:${index}`} data-need-service-pick={service.value}>
+            <button class="need-door" type="button" style={`--i:${index}`} data-need-service-pick={service.value} aria-pressed="false">
               <span class="need-door-media" aria-hidden="true">
                 <img {...responsive(service.photo, '(max-width: 700px) 92vw, 40vw')} alt="" loading="lazy" />
               </span>
               <span class="need-door-frame" aria-hidden="true"></span>
+              <span class="need-door-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
               <span class="need-door-top">
                 <span class="need-door-num">{String(index + 1).padStart(2, '0')}</span>
                 <img class="need-door-crest" src={service.crest} alt="" width="72" height="64" loading="lazy" />
@@ -99,11 +102,20 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
                   {service.covers.map((item) => <span>{item}</span>)}
                 </span>
                 <span class="need-door-cta">
-                  Choose {service.value.toLowerCase()} <i aria-hidden="true">→</i>
+                  <span data-need-cta>Add {service.value.toLowerCase()}</span> <i aria-hidden="true" data-need-cta-mark>→</i>
                 </span>
               </span>
             </button>
           ))}
+        </div>
+        <div class="need-go" data-need-go hidden>
+          <div class="need-go-bar">
+            <p>
+              <span data-need-count>1 service selected</span>
+              <b data-need-summary></b>
+            </p>
+            <button class="btn btn-yellow" type="button" data-need-continue>Continue</button>
+          </div>
         </div>
         <p class="need-alt">
           Not sure yet? <a href={whatsapp} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
@@ -112,10 +124,12 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
       </div>
 
       <div class="need-panel need-sheet need-form-sheet" data-panel="2" hidden>
-        <figure class="need-chosen" aria-hidden="true">
+        <figure class="need-chosen" data-count="0" aria-hidden="true">
+          <span class="need-chosen-shots">
           {services.map((service) => (
             <img data-for={service.value} {...responsive(service.photo, '(max-width: 700px) 92vw, 40vw')} alt="" />
           ))}
+          </span>
           <figcaption>
             <span>You chose</span>
             <b data-need-service-cap>Security</b>
@@ -123,7 +137,7 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
         </figure>
         <div class="need-form-body">
           <span class="need-sheet-line" aria-hidden="true"></span>
-          <button class="need-back" type="button" data-need-back>← Change service</button>
+          <button class="need-back" type="button" data-need-back>← Change services</button>
           <h3 class="need-h"><span data-need-service>Security</span> for your site</h3>
           <p class="need-sub">Leave a number and the office will call you back.</p>
           <div class="need-fields">

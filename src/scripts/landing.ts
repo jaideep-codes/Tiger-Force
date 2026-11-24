@@ -69,12 +69,19 @@ function bindNeed(signal: AbortSignal) {
   const thanks = section.querySelector<HTMLElement>('[data-need-thanks]')!;
   const serviceInput = form.querySelector<HTMLInputElement>('input[name="service"]')!;
   const tiles = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-need-service-pick]'));
+  // The section clips overflow, which would crop a fixed bar. Park it on the body.
+  const go = section.querySelector<HTMLElement>('[data-need-go]');
+  if (go) {
+    document.body.append(go);
+    signal.addEventListener('abort', () => go.remove());
+  }
   let seen = false;
 
   const step = (n: 1 | 2 | 3, focus = true) => {
     form.dataset.step = String(n);
     section.dataset.step = String(n);
     panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== String(n)));
+    if (go) go.hidden = n !== 1 || !section.classList.contains('has-picks');
     rail.forEach((item) => {
       const i = Number(item.dataset.rail);
       item.classList.toggle('is-done', i < n);
@@ -86,27 +93,68 @@ function bindNeed(signal: AbortSignal) {
   };
   step(1, false);
 
+  const SERVICE_ORDER = ['Security', 'Housekeeping', 'Manpower'];
+
+  const pickedServices = () =>
+    SERVICE_ORDER.filter((value) =>
+      tiles.some((tile) => tile.dataset.needServicePick === value && tile.classList.contains('is-picked')),
+    );
+
+  const servicePhrase = (values: string[]) => {
+    if (values.length <= 1) return values[0] ?? '';
+    if (values.length === 2) return `${values[0]} and ${values[1]}`;
+    return `${values.slice(0, -1).join(', ')} and ${values[values.length - 1]}`;
+  };
+
+  const paintSelection = (advance: boolean) => {
+    const values = pickedServices();
+    for (const tile of tiles) {
+      const on = tile.classList.contains('is-picked');
+      tile.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const label = tile.querySelector<HTMLElement>('[data-need-cta]');
+      const mark = tile.querySelector<HTMLElement>('[data-need-cta-mark]');
+      const name = tile.dataset.needServicePick ?? '';
+      if (label) label.textContent = on ? 'Added' : `Add ${name.toLowerCase()}`;
+      if (mark) mark.textContent = on ? '✓' : '→';
+    }
+    serviceInput.value = values.join(', ');
+    const text = servicePhrase(values);
+    if (text) {
+      serviceLabel.textContent = text;
+      if (serviceCaption) serviceCaption.textContent = text;
+    }
+    section.querySelectorAll<HTMLImageElement>('.need-chosen img').forEach((img) => {
+      img.classList.toggle('is-on', values.includes(img.dataset.for ?? ''));
+    });
+    const figure = section.querySelector<HTMLElement>('.need-chosen');
+    if (figure) figure.dataset.count = String(values.length);
+    const count = go?.querySelector<HTMLElement>('[data-need-count]');
+    const summary = go?.querySelector<HTMLElement>('[data-need-summary]');
+    if (count) count.textContent = values.length === 1 ? '1 service selected' : `${values.length} services selected`;
+    if (summary) summary.textContent = text;
+    section.classList.toggle('has-picks', values.length > 0);
+    if (go) go.hidden = values.length === 0 || form.dataset.step !== '1';
+    if (advance && values.length) step(2);
+  };
+
+  /** A shortcut elsewhere on the page opens the form with that one service already added. */
   const chooseService = (value: string) => {
-    const tile = tiles.find((item) => item.dataset.needServicePick === value);
-    if (!tile) return;
-    serviceInput.value = value;
-    tiles.forEach((item) => item.classList.toggle('is-picked', item === tile));
-    serviceLabel.textContent = value;
-    if (serviceCaption) serviceCaption.textContent = value;
-    form.dataset.service = value;
-    step(2);
+    if (!tiles.some((tile) => tile.dataset.needServicePick === value)) return;
+    for (const tile of tiles) tile.classList.toggle('is-picked', tile.dataset.needServicePick === value);
+    paintSelection(true);
   };
 
   const reset = () => {
     form.reset();
-    serviceInput.value = '';
     error.textContent = '';
     tiles.forEach((item) => item.classList.remove('is-picked'));
+    paintSelection(false);
     step(1, false);
   };
 
   section.querySelector('[data-need-back]')?.addEventListener('click', () => step(1), { signal });
   section.querySelector('[data-need-reset]')?.addEventListener('click', reset, { signal });
+  go?.querySelector('[data-need-continue]')?.addEventListener('click', () => paintSelection(true), { signal });
 
   // Photo drifts a little with the pointer inside each door.
   if (!reduce() && window.matchMedia('(hover: hover)').matches) {
@@ -128,8 +176,8 @@ function bindNeed(signal: AbortSignal) {
     tile.addEventListener(
       'click',
       () => {
-        tile.classList.add('is-picked');
-        window.setTimeout(() => chooseService(tile.dataset.needServicePick!), reduce() ? 0 : 220);
+        tile.classList.toggle('is-picked');
+        paintSelection(false);
       },
       { signal },
     ),
@@ -143,10 +191,14 @@ function bindNeed(signal: AbortSignal) {
       const data = new FormData(form);
       const name = String(data.get('name') || '').trim();
       const phone = String(data.get('phone') || '').trim();
-      const service = String(data.get('service') || '');
+      const service = String(data.get('service') || '').trim();
       const city = String(data.get('city') || '').trim();
       const headcount = String(data.get('headcount') || '').trim();
 
+      if (!service) {
+        step(1);
+        return;
+      }
       if (!name) {
         error.textContent = 'Enter your name.';
         form.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
@@ -158,7 +210,8 @@ function bindNeed(signal: AbortSignal) {
         return;
       }
 
-      const lines = [`${service} enquiry from the home page.`];
+      const readable = servicePhrase(service.split(', '));
+      const lines = [`${readable} enquiry from the home page.`];
       if (city) lines.push(`City or site: ${city}`);
       if (headcount) lines.push(`People needed: ${headcount}`);
 
@@ -181,7 +234,7 @@ function bindNeed(signal: AbortSignal) {
         error.innerHTML = '';
         error.append(`${text} Please call +91 98183 31636 or `);
         const link = document.createElement('a');
-        link.href = `${section.dataset.whatsapp}?text=${encodeURIComponent(`Hello Tiger Force, I need ${service.toLowerCase()} services. ${lines.slice(1).join('. ')}`)}`;
+        link.href = `${section.dataset.whatsapp}?text=${encodeURIComponent(`Hello Tiger Force, I need ${readable.toLowerCase()} services. ${lines.slice(1).join('. ')}`)}`;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = 'send it on WhatsApp';
@@ -234,14 +287,13 @@ function bindNeed(signal: AbortSignal) {
   };
 }
 
-/* ---------- Reviews: cards pop out and flow upward ---------- */
+/* ---------- Reviews: cards pop out and flow left to right ---------- */
 
 function bindVoices(signal: AbortSignal, onPlayed: () => void) {
   const section = document.querySelector<HTMLElement>('[data-voices]');
   if (!section) return null;
   const flow = section.querySelector<HTMLElement>('[data-voice-flow]')!;
   const sources = Array.from(section.querySelectorAll<HTMLElement>('[data-voice-deck] > li'));
-  const count = section.querySelector<HTMLElement>('[data-voices-count]');
   const animations = new Set<Animation>();
   let live = false;
   let visible = false;
@@ -249,31 +301,64 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
   let next = 0;
   let played = false;
   let tick = 0;
-  let lastLane = -1;
+  let lastRow = -1;
   let lastSpawn = 0;
-  type Lane = { card?: HTMLElement; startY: number };
-  let lanes: Lane[] = [];
+  type Row = { card?: HTMLElement; startX: number };
+  let rows: Row[] = [];
 
   const motion = !reduce();
   if (motion) flow.classList.add('is-flowing');
 
-  const laneCount = () => {
+  const cardWidth = () => {
     const w = flow.clientWidth;
-    return w >= 900 ? 3 : w >= 560 ? 2 : 1;
+    // Wider cards wrap less, so two rows fit in the stage and a second card can enter behind the first.
+    if (w < 560) return Math.min(280, Math.max(220, w - 72));
+    if (w < 900) return Math.min(400, Math.max(340, w * 0.56));
+    return Math.min(400, w * 0.4);
   };
-  const speed = () => (flow.clientWidth < 560 ? 96 : 90); // px per second
+  const speed = () => (flow.clientWidth < 560 ? 64 : 78); // px per second
+
+  let measured: { width: number; maxH: number } | null = null;
+  const maxCardHeight = (width: number) => {
+    if (measured && Math.abs(measured.width - width) < 4) return measured.maxH;
+    let maxH = 0;
+    for (const source of sources) {
+      const probe = source.cloneNode(true) as HTMLElement;
+      probe.style.width = `${width}px`;
+      probe.style.position = 'absolute';
+      probe.style.visibility = 'hidden';
+      probe.style.pointerEvents = 'none';
+      probe.setAttribute('aria-hidden', 'true');
+      flow.append(probe);
+      maxH = Math.max(maxH, probe.offsetHeight);
+      probe.remove();
+    }
+    measured = { width, maxH: maxH || 180 };
+    return measured.maxH;
+  };
+
+  let frame = { n: 1, width: 320, maxH: 180, gap: 24 };
 
   const layout = () => {
-    const n = laneCount();
-    if (lanes.length !== n) lanes = Array.from({ length: n }, () => ({ startY: 0 }));
+    const width = cardWidth();
+    const maxH = maxCardHeight(width);
+    const H = flow.clientHeight;
+    // 20px keeps the quote mark, which hangs above each card, inside the stage.
+    const mark = 20;
+    const minGap = 28;
+    let n = 1;
+    if (mark + maxH * 2 + minGap <= H) n = 2;
+    if (mark + maxH * 3 + minGap * 2 <= H) n = 3;
+    if (rows.length !== n) rows = Array.from({ length: n }, () => ({ startX: 0 }));
+    frame = { n, width, maxH, gap: n === 1 ? 0 : minGap };
   };
 
-  // Measure where the lane's lowest card really is, so pauses, hover slow-downs and
-  // throttled background tabs never leave a lane waiting on a stale timer.
-  const laneFree = (lane: Lane) => {
-    if (!lane.card || !lane.card.isConnected) return true;
-    const bottom = lane.card.getBoundingClientRect().bottom - flow.getBoundingClientRect().top;
-    return bottom < lane.startY - 24;
+  // Measure where the row's newest card really is, so pauses, hover slow-downs and
+  // throttled background tabs never leave a row waiting on a stale timer.
+  const rowFree = (row: Row) => {
+    if (!row.card || !row.card.isConnected) return true;
+    const left = row.card.getBoundingClientRect().left - flow.getBoundingClientRect().left;
+    return left > row.startX + row.card.offsetWidth + 28;
   };
 
   const spawn = () => {
@@ -281,12 +366,12 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
     layout();
     const now = performance.now();
     if (now - lastSpawn < POP_GAP_MS) return;
-    const free = lanes.map((lane, i) => (laneFree(lane) ? i : -1)).filter((i) => i >= 0);
+    const free = rows.map((row, i) => (rowFree(row) ? i : -1)).filter((i) => i >= 0);
     if (!free.length) return;
-    const choices = free.length > 1 ? free.filter((i) => i !== lastLane) : free;
-    const laneIndex = choices[Math.floor(Math.random() * choices.length)];
-    lastLane = laneIndex;
-    launch(laneIndex, 0, now);
+    const choices = free.length > 1 ? free.filter((i) => i !== lastRow) : free;
+    const rowIndex = choices[Math.floor(Math.random() * choices.length)];
+    lastRow = rowIndex;
+    launch(rowIndex, 0);
     lastSpawn = now;
 
     if (!played) {
@@ -295,76 +380,80 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
     }
   };
 
-  /** Sends one card up a lane. `risen` (px) starts it part-way up, already popped, for the opening fill. */
-  const launch = (laneIndex: number, risen: number, now: number) => {
+  /** Sends one card along a row. `traveled` (px) starts it part-way across, already popped, for the opening fill. */
+  const launch = (rowIndex: number, traveled: number) => {
     const card = sources[next % sources.length].cloneNode(true) as HTMLElement;
     next += 1;
     card.setAttribute('aria-hidden', 'true');
     card.classList.add('is-live');
-    const n = lanes.length;
-    const laneWidth = flow.clientWidth / n;
-    card.style.width = `${Math.min(laneWidth - 20, 380)}px`;
+    const { n, width, maxH, gap } = frame;
+    card.style.width = `${width}px`;
     flow.append(card);
 
     const h = card.offsetHeight;
     const w = card.offsetWidth;
+    const W = flow.clientWidth;
     const H = flow.clientHeight;
-    const jitter = n === 1 ? 0 : (Math.random() - 0.5) * Math.max(0, laneWidth - w - 20);
-    const x = laneIndex * laneWidth + (laneWidth - w) / 2 + jitter;
-    const startY = H - h - (n === 1 ? H * 0.14 : 24) - (n > 1 ? (laneIndex % 2) * 40 : 0);
-    const endY = -h - 40;
-    const tilt = (Math.random() - 0.5) * 6;
-    const sway = (Math.random() - 0.5) * 26;
-    const duration = ((startY - endY) / speed()) * 1000;
-    const t = (px: number, y: number, s: number, r: number) =>
-      `translate3d(${px}px, ${y}px, 0) scale(${s}) rotate(${r}deg)`;
+    const stack = n * maxH + Math.max(0, n - 1) * gap;
+    const topInset = Math.max(22, (H - stack) / 2);
+    const y = topInset + rowIndex * (maxH + gap) + Math.max(0, (maxH - h) / 2);
+    const startX = 0;
+    const endX = W + 20;
+    const tilt = (Math.random() - 0.5) * 4;
+    const sway = (Math.random() - 0.5) * (n === 1 ? 14 : 8);
+    const travel = Math.max(1, endX - startX);
+    const duration = (travel / speed()) * 1000;
+    const t = (x: number, py: number, s: number, r: number) =>
+      `translate3d(${x}px, ${py}px, 0) scale(${s}) rotate(${r}deg)`;
     const popShare = Math.min(0.09, 900 / duration);
+    const midX = startX + travel * 0.5;
 
-    const head = (risen / speed()) * 1000;
-    // The lowest card in a lane decides when the lane is free again; seeding launches the lowest first.
-    if (risen === 0 || !lanes[laneIndex].card) lanes[laneIndex] = { card, startY };
+    const head = (traveled / speed()) * 1000;
+    // The leftmost card in a row decides when the row is free again; seeding launches that one first.
+    if (traveled === 0 || !rows[rowIndex].card) rows[rowIndex] = { card, startX };
 
     const anim = card.animate(
       [
-        { transform: t(x, startY + 30, 0.35, tilt * 3), opacity: 0, offset: 0, easing: 'cubic-bezier(.2,1.4,.4,1)' },
-        { transform: t(x, startY, 1.06, tilt), opacity: 1, offset: popShare * 0.6 },
-        { transform: t(x, startY - 6, 1, tilt), opacity: 1, offset: popShare, easing: 'linear' },
-        { transform: t(x + sway, startY - (startY - endY) * 0.5, 1, -tilt * 0.6), opacity: 1, offset: 0.55, easing: 'linear' },
-        { transform: t(x, endY + h * 0.6, 0.96, tilt * 0.4), opacity: 1, offset: 0.9 },
-        { transform: t(x - sway * 0.5, endY, 0.9, tilt), opacity: 0, offset: 1 },
+        { transform: t(startX - 28, y, 0.35, tilt * 3), opacity: 0, offset: 0, easing: 'cubic-bezier(.2,1.4,.4,1)' },
+        { transform: t(startX, y, 1.06, tilt), opacity: 1, offset: popShare * 0.6 },
+        { transform: t(startX + 8, y, 1, tilt), opacity: 1, offset: popShare, easing: 'linear' },
+        { transform: t(midX, y + sway, 1, -tilt * 0.6), opacity: 1, offset: 0.55, easing: 'linear' },
+        { transform: t(endX - w * 0.45, y, 0.96, tilt * 0.4), opacity: 1, offset: 0.9 },
+        { transform: t(endX, y - sway * 0.4, 0.9, tilt), opacity: 0, offset: 1 },
       ],
       { duration, fill: 'both' },
     );
-    if (risen > 0) anim.currentTime = popShare * duration + head;
+    if (traveled > 0) anim.currentTime = Math.min(Math.max(0, duration - 1), popShare * duration + head);
     if (hovering) anim.playbackRate = HOVER_RATE;
     animations.add(anim);
     anim.finished
       .then(() => {
         animations.delete(anim);
         card.remove();
-        if (lanes[laneIndex]?.card === card) lanes[laneIndex] = { startY: 0 };
+        if (rows[rowIndex]?.card === card) rows[rowIndex] = { startX: 0 };
       })
       .catch(() => {
         animations.delete(anim);
         card.remove();
       });
-    return { h, startY, endY };
+    return { w, startX, endX };
   };
 
-  /** Fill every lane at once so the stage never opens on an empty box. */
+  /** Fill every row at once so the stage never opens on an empty box. */
   let seeded = false;
   const seed = () => {
     if (seeded || !motion) return;
     seeded = true;
     layout();
     const now = performance.now();
-    lanes.forEach((_, laneIndex) => {
-      // Start cards part-way up so the stage looks busy the moment it appears.
-      let risen = 100 + laneIndex * 70;
+    const travel = flow.clientWidth + 20;
+    rows.forEach((_, rowIndex) => {
+      // Start cards part-way across so the stage looks busy the moment it appears.
+      let traveled = 28 + rowIndex * frame.width * 0.42;
       for (let guard = 0; guard < 8; guard += 1) {
-        const { h, startY, endY } = launch(laneIndex, risen, now);
-        risen += h + 20;
-        if (startY - risen < endY + h) break;
+        if (traveled > travel - frame.width * 0.45) break;
+        launch(rowIndex, traveled);
+        traveled += frame.width + 32;
       }
     });
     lastSpawn = now;
@@ -450,23 +539,10 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
     };
   })();
 
-  const countUp = () => {
-    if (!count || !motion) return;
-    const target = Number(count.dataset.target);
-    const start = performance.now();
-    const step = (now: number) => {
-      const p = Math.min(1, (now - start) / 1400);
-      count.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1 && !signal.aborted) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-
   const begin = () => {
     if (live) return;
     live = true;
     section.classList.add('is-live');
-    countUp();
     seed();
     if (!played) {
       played = true;
@@ -732,15 +808,16 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
 
 function countUp(el: HTMLElement) {
   const target = Number(el.dataset.count);
+  const suffix = el.dataset.suffix ?? '';
   if (!target || reduce()) return;
   const start = performance.now();
   const duration = 1600;
   const tick = (now: number) => {
     const t = Math.min(1, (now - start) / duration);
-    el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+    el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3)))) + suffix;
     if (t < 1) requestAnimationFrame(tick);
   };
-  el.textContent = '0';
+  el.textContent = '0' + suffix;
   requestAnimationFrame(tick);
 }
 
