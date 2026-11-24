@@ -38,7 +38,7 @@ const initials = (name: string) =>
       </h2>
       <p class="voices-count voices-in" style="--d:3">Performance certificates</p>
       <p class="voices-note voices-in" style="--d:4">
-        From Hospitals, ministries, universities and factories, in their own words
+        Performance Letters from Hospitals, Ministries, Universities and Factories, in their own words.
       </p>
       <div class="voices-actions voices-in" style="--d:5">
         <button class="btn btn-yellow" type="button" data-need-open>Tell us what you need</button>
@@ -69,16 +69,17 @@ const initials = (name: string) =>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
       </button>
       <span class="voice-invite-mark" aria-hidden="true">“</span>
-      <p class="voice-invite-kicker">Your review is next</p>
+      <p class="voice-invite-kicker">You can be next</p>
       <h3 id="voice-invite-title" class="voice-invite-title">
-        {clientLetters.length} clients wrote these letters. <em>Yours could be the next one.</em>
+        Clients wrote these letters. <em>Yours can be the next one.</em>
       </h3>
-      <p class="voice-invite-lede">Tell us what your site needs and we will get a team ready, the same way we did for them.</p>
-      <div class="voice-invite-picks">
-        <button type="button" data-need-open data-service="Security">Security</button>
-        <button type="button" data-need-open data-service="Housekeeping">Housekeeping</button>
-        <button type="button" data-need-open data-service="Manpower">Manpower</button>
+      <p class="voice-invite-lede">Pick one or more services — Security, Housekeeping, Manpower — and we will get a team ready, the same way we did for them.</p>
+      <div class="voice-invite-picks" role="group" aria-label="Choose one or more services">
+        <button type="button" data-voice-pick="Security" aria-pressed="false">Security</button>
+        <button type="button" data-voice-pick="Housekeeping" aria-pressed="false">Housekeeping</button>
+        <button type="button" data-voice-pick="Manpower" aria-pressed="false">Manpower</button>
       </div>
+      <button class="btn btn-yellow voice-invite-go" type="button" data-voice-invite-go disabled>Continue with selection</button>
       <button class="voice-invite-later" type="button" data-voice-invite-close>Keep reading reviews</button>
     </div>
   </div>

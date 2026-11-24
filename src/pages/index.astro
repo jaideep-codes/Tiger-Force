@@ -14,8 +14,8 @@ const credentials = [
   { mark: '20', suffix: '+', label: 'Years', text: 'In security, housekeeping and manpower', count: 20 },
 ];
 
-const featured = ['Fortis', 'LG Electronics', 'Daikin', 'Jamia Millia Islamia'];
-const logoRows = [featured.map((name) => clientLogos.find((logo) => logo.name === name)!)];
+const half = Math.ceil(clientLogos.length / 2);
+const logoRows = [clientLogos.slice(0, half), clientLogos.slice(half)];
 ---
 
 <Base
@@ -56,7 +56,7 @@ const logoRows = [featured.map((name) => clientLogos.find((logo) => logo.name ==
       </div>
       <p class="clients-count" data-reveal>
         <b data-count="100" data-suffix="+">100+</b>
-        <span>organisations we have served, from ministries to factories</span>
+        <span>Securing more than 100 organisations, from ministries to factories.</span>
       </p>
     </div>
     <div class="wrap">
@@ -102,11 +102,18 @@ const logoRows = [featured.map((name) => clientLogos.find((logo) => logo.name ==
             strength.
           </p>
         </blockquote>
+        <p class="leader-note" data-reveal>
+          Their welfare is part of the work. Personnel are paid on time, and many of the officers come from an army
+          background. Dedicated people cover operations, administration and HR, and a site team is trained before it is
+          deployed.
+        </p>
         <ul class="leader-facts">
           <li data-reveal><b>32 years</b> in the Indian Army</li>
           <li data-reveal><b>Instructor</b> at the National Defence Academy</li>
           <li data-reveal><b>Commanded</b> an infantry battalion</li>
           <li data-reveal><b>Organised</b> security for Mr Bill Gates</li>
+          <li data-reveal><b>Paid on time</b> Welfare is part of the posting, not a promise</li>
+          <li data-reveal><b>Army officers</b> Many on the team come from the services</li>
         </ul>
         <div class="leader-links" data-reveal>
           <a class="btn btn-navy" href="/mds-profile">MD’s profile</a>

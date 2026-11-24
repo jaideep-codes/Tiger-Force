@@ -187,13 +187,13 @@ export const showcasePages = [
     href: '/gallery',
     title: 'Gallery',
     lede: 'Tiger Force teams on duty: training, events, warehouses and front desks.',
-    image: '/media/gallery/training-parade.jpg',
+    image: '/media/gallery/lobby-formation.jpg',
   },
   {
     href: '/clients',
     title: 'Clients',
     lede: 'Government organisations, universities, hospitals, hotels, manufacturers and logistics companies.',
-    image: '/media/hero/salute.jpg',
+    image: '/media/hero/team-salute.jpg',
   },
   {
     href: '/documents',
@@ -627,8 +627,8 @@ export const articles: Article[] = [
     lede: 'Uniformed guarding, event security, audit, VIP cover, investigations and night patrol, headed by Col K. K. Nanda (Retd).',
     description:
       'Tiger Force Security Services: guarding, event security, audit, VIP cover, investigations, and night patrol. DGR registered.',
-    image: '/media/gallery/picture-19.jpg',
-    imageAlt: 'Guards posted at an exhibition stand.',
+    image: '/media/gallery/lobby-inspection.jpg',
+    imageAlt: 'Tiger Force guards on inspection in a corporate lobby.',
     sections: [
       {
         blocks: [
@@ -1192,6 +1192,12 @@ export const articles: Article[] = [
               'Tiger Force Housekeeping Services offers integrated and customised services to clients seeking increased business value. It brings innovative mechanised technology and the highest degree of capability, competence, and commitment, at a price the site can sustain.',
               'It is committed to quality service for a large customer base and firmly believes in good hygiene. The workspace is kept safe and healthy, so that employees, customers, and visitors have a hygienic environment, and machines are used for proper and speedier cleaning. Chemicals used in building maintenance can harm building systems and finishes, and different surfaces need specific chemicals. The wrong chemical can damage an expensive surface, so green housekeeping techniques are used.',
             ],
+          },
+          {
+            kind: 'figure',
+            src: '/media/housekeeping-hospital.jpg',
+            alt: 'Housekeeping staff mopping a hospital corridor.',
+            wide: true,
           },
         ],
       },

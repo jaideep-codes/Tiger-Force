@@ -12,8 +12,11 @@ const NEED_AFTER_REVIEWS_MS = 12000; // after the first review pops
 const POP_GAP_MS = 450;
 const HOVER_RATE = 0.3; // cards slow to a reading pace under the mouse instead of stopping
 const IDLE_MS = 5000;
-const INVITE_KEY = 'tf-invite-shown';
-const INVITE_AFTER_MS = 7000; // after the reviews start, once per session
+const INVITE_AFTER_MS = 1600; // after the reviews start, once per page load
+let inviteShownThisLoad = false;
+
+const viewportH = () =>
+  Math.max(window.innerHeight || 0, document.documentElement?.clientHeight || 0, window.visualViewport?.height || 0, 1);
 
 let lastInput = 0;
 for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
@@ -137,12 +140,14 @@ function bindNeed(signal: AbortSignal) {
     if (advance && values.length) step(2);
   };
 
-  /** A shortcut elsewhere on the page opens the form with that one service already added. */
-  const chooseService = (value: string) => {
-    if (!tiles.some((tile) => tile.dataset.needServicePick === value)) return;
-    for (const tile of tiles) tile.classList.toggle('is-picked', tile.dataset.needServicePick === value);
+  /** A shortcut elsewhere on the page opens the form with one or more services already added. */
+  const chooseServices = (values: string[]) => {
+    const wanted = new Set(SERVICE_ORDER.filter((value) => values.includes(value)));
+    if (!wanted.size) return;
+    for (const tile of tiles) tile.classList.toggle('is-picked', wanted.has(tile.dataset.needServicePick ?? ''));
     paintSelection(true);
   };
+  const chooseService = (value: string) => chooseServices([value]);
 
   const reset = () => {
     form.reset();
@@ -247,16 +252,53 @@ function bindNeed(signal: AbortSignal) {
     { signal },
   );
 
-  // Any "Tell us what you need" button glides here (and can preselect a service).
+  /**
+   * Open the enquiry.
+   * With services already chosen (popup / deep link): skip the doors, open the details form, scroll to it.
+   * Without: scroll to the section so the visitor can pick on the doors.
+   */
+  const openServices = (values: string[] = []) => {
+    section.classList.add('is-live');
+    seen = true;
+    store.set('session', SHOWN_KEY, '1');
+
+    if (values.length) {
+      chooseServices(values);
+      // Form sheet is below the heading — scroll to that, not the section title.
+      const sheet = section.querySelector<HTMLElement>('[data-panel="2"]') ?? section;
+      window.setTimeout(() => {
+        glideTo(sheet);
+        form.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true });
+      }, 120);
+      return;
+    }
+
+    step(1, false);
+    window.setTimeout(() => glideTo(section), 0);
+  };
+
+  // Any "Tell us what you need" button glides here (and can preselect one or more services).
   document.addEventListener(
     'click',
     (event) => {
       const trigger = (event.target as Element | null)?.closest<HTMLElement>('[data-need-open]');
       if (!trigger) return;
       event.preventDefault();
-      glideTo(section);
-      if (trigger.dataset.service) window.setTimeout(() => chooseService(trigger.dataset.service!), 600);
+      const listed = (trigger.dataset.services || trigger.dataset.service || '')
+        .split(',')
+        .map((value) => value.trim())
+        .filter(Boolean);
+      openServices(listed);
     },
+    { signal },
+  );
+
+  // Invite popup (and any other caller) can open the form without relying on a click proxy.
+  document.addEventListener(
+    'tiger:need-open',
+    ((event: CustomEvent<{ services?: string[] }>) => {
+      openServices(event.detail?.services ?? []);
+    }) as EventListener,
     { signal },
   );
 
@@ -276,11 +318,13 @@ function bindNeed(signal: AbortSignal) {
 
   return {
     section,
+    openServices,
     /** After the reviews have played, move on to this section if the visitor is idle on the reviews. */
     nudge(voices: HTMLElement) {
       if (seen || store.get('session', SHOWN_KEY) || store.get('local', SENT_KEY)) return;
       const box = voices.getBoundingClientRect();
-      const onReviews = box.top < window.innerHeight * 0.5 && box.bottom > window.innerHeight * 0.5;
+      const vh = viewportH();
+      const onReviews = box.top < vh * 0.5 && box.bottom > vh * 0.5;
       if (!onReviews || Date.now() - lastInput < IDLE_MS) return;
       glideTo(section);
     },
@@ -289,7 +333,11 @@ function bindNeed(signal: AbortSignal) {
 
 /* ---------- Reviews: cards pop out and flow left to right ---------- */
 
-function bindVoices(signal: AbortSignal, onPlayed: () => void) {
+function bindVoices(
+  signal: AbortSignal,
+  onPlayed: () => void,
+  openNeed?: (services: string[]) => void,
+) {
   const section = document.querySelector<HTMLElement>('[data-voices]');
   if (!section) return null;
   const flow = section.querySelector<HTMLElement>('[data-voice-flow]')!;
@@ -474,13 +522,14 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
     }
   };
 
-  /* "Your review is next": a big overlay over the stage, once per session. */
+  /* "You can be next": fixed overlay with service picks, once per page load on the reviews. */
   const invite = (() => {
     const box = section.querySelector<HTMLElement>('[data-voice-invite]');
+    const home = box?.parentElement;
     let timer = 0;
     let open = false;
     let returnFocus: HTMLElement | null = null;
-    const done = () => store.get('session', INVITE_KEY) || store.get('local', SENT_KEY);
+    const done = () => inviteShownThisLoad;
 
     const close = (restore = true) => {
       if (!box || !open) return;
@@ -489,6 +538,8 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
       const finish = () => {
         box.hidden = true;
         box.classList.remove('is-closing');
+        // Park it back in the section so a later boot can find it again.
+        if (home && box.parentElement !== home) home.append(box);
       };
       if (reduce()) finish();
       else {
@@ -499,42 +550,99 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
     };
 
     const show = () => {
-      if (!box || open || done() || signal.aborted) return;
-      // Only interrupt someone who is actually looking at the reviews.
-      const r = section.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      if (document.hidden || r.top > vh * 0.4 || r.bottom < vh * 0.6) {
-        timer = window.setTimeout(show, 1500);
+      if (!box || open || done() || signal.aborted || document.hidden) {
+        if (!signal.aborted && !done() && document.hidden) timer = window.setTimeout(show, 800);
         return;
       }
       open = true;
-      store.set('session', INVITE_KEY, '1');
+      inviteShownThisLoad = true;
+      // Lift out of .voices (overflow:hidden) so the dialog covers the viewport.
+      document.body.append(box);
       returnFocus = document.activeElement as HTMLElement | null;
+      box.querySelectorAll<HTMLButtonElement>('[data-voice-pick]').forEach((button) => {
+        button.classList.remove('is-on');
+        button.setAttribute('aria-pressed', 'false');
+      });
+      const go = box.querySelector<HTMLButtonElement>('[data-voice-invite-go]');
+      if (go) {
+        go.disabled = true;
+        go.textContent = 'Choose a service';
+      }
       box.hidden = false;
       box.classList.add('is-open');
-      box.querySelector<HTMLElement>('.voice-invite-picks button')?.focus({ preventScroll: true });
+      box.setAttribute('aria-modal', 'true');
+      box.querySelector<HTMLElement>('[data-voice-pick]')?.focus({ preventScroll: true });
+    };
+
+    const picks = () =>
+      Array.from(box?.querySelectorAll<HTMLButtonElement>('[data-voice-pick].is-on') ?? [])
+        .map((button) => button.dataset.voicePick ?? '')
+        .filter(Boolean);
+
+    const syncPicks = () => {
+      if (!box) return;
+      const go = box.querySelector<HTMLButtonElement>('[data-voice-invite-go]');
+      const selected = picks();
+      if (go) {
+        go.disabled = selected.length === 0;
+        go.textContent =
+          selected.length === 0
+            ? 'Choose a service'
+            : selected.length === 1
+              ? `Continue with ${selected[0]}`
+              : `Continue with ${selected.length} services`;
+      }
     };
 
     box?.addEventListener(
       'click',
       (event) => {
         const target = event.target as Element;
+        const pick = target.closest<HTMLButtonElement>('[data-voice-pick]');
+        if (pick) {
+          pick.classList.toggle('is-on');
+          pick.setAttribute('aria-pressed', String(pick.classList.contains('is-on')));
+          syncPicks();
+          return;
+        }
         if (target.closest('[data-voice-invite-close]')) close();
-        else if (target.closest('[data-need-open]')) close(false);
+        else if (target.closest('[data-voice-invite-go]')) {
+          const selected = picks();
+          if (!selected.length) return;
+          close(false);
+          // Skip the "choose services" doors — they already picked. Open the details form.
+          document.dispatchEvent(
+            new CustomEvent('tiger:need-open', { detail: { services: selected } }),
+          );
+        } else if (target.closest('[data-need-open]')) close(false);
       },
       { signal },
     );
     document.addEventListener('keydown', (event) => event.key === 'Escape' && close(), { signal });
-    signal.addEventListener('abort', () => window.clearTimeout(timer));
+    signal.addEventListener('abort', () => {
+      window.clearTimeout(timer);
+      if (box && open) {
+        open = false;
+        box.hidden = true;
+        box.classList.remove('is-open', 'is-closing');
+        box.setAttribute('aria-modal', 'false');
+        if (home && box.parentElement !== home) home.append(box);
+      }
+    });
 
     return {
       schedule() {
         if (!box || timer || done()) return;
+        try {
+          sessionStorage.removeItem('tf-invite-shown');
+        } catch {
+          /* ignore */
+        }
         timer = window.setTimeout(show, INVITE_AFTER_MS);
       },
       /** True while the overlay is up or has already been shown, so the auto-glide stays out of its way. */
       get engaged() {
-        return open || Boolean(store.get('session', INVITE_KEY));
+        return open || inviteShownThisLoad;
       },
     };
   })();
@@ -567,7 +675,7 @@ function bindVoices(signal: AbortSignal, onPlayed: () => void) {
   /** True once the section has entered the lower part of the viewport (leaving the film). */
   const inView = () => {
     const box = section.getBoundingClientRect();
-    const vh = window.innerHeight || 1;
+    const vh = viewportH();
     // Start as soon as the top of Client Letters crosses ~88% down the screen —
     // i.e. the moment you swipe/scroll out of the hero, not after a deep threshold.
     return box.top < vh * 0.88 && box.bottom > vh * 0.12;
@@ -847,16 +955,21 @@ let controller: AbortController | undefined;
 function boot() {
   controller?.abort();
   if (!document.querySelector('[data-film], [data-voices], [data-need], [data-live]')) return;
+  inviteShownThisLoad = false;
   controller = new AbortController();
   const { signal } = controller;
 
   bindLive(signal);
   const need = bindNeed(signal);
-  const voices = bindVoices(signal, () => {
-    const section = document.querySelector<HTMLElement>('[data-voices]');
-    // The overlay is the invitation; don't also glide the page away from under it.
-    if (section && !voices?.invite.engaged) need?.nudge(section);
-  });
+  const voices = bindVoices(
+    signal,
+    () => {
+      const section = document.querySelector<HTMLElement>('[data-voices]');
+      // The overlay is the invitation; don't also glide the page away from under it.
+      if (section && !voices?.invite.engaged) need?.nudge(section);
+    },
+    (services) => need?.openServices(services),
+  );
   bindFilm(signal, () => {
     // Move on to the reviews only if the visitor is still watching the film.
     const film = document.querySelector<HTMLElement>('[data-film]');
