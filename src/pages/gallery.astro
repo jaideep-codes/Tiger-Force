@@ -4,49 +4,36 @@ import PageBanner from '../components/PageBanner.astro';
 import PageCoda from '../components/PageCoda.astro';
 import { showcasePages } from '../data/site';
 import Lightbox from '../components/Lightbox.astro';
+import { applyDocumentShowcase } from '../lib/documents';
+import { applyGalleryShowcase } from '../lib/gallery';
 import { fullSize, responsive } from '../lib/images';
+import { getDocuments, getGallery } from '../lib/store';
 
-const shots = [
-  { src: '/media/gallery/lobby-formation.jpg', alt: 'Tiger Force guards standing at attention in a corporate lobby.', label: 'Lobby formation' },
-  { src: '/media/gallery/lobby-inspection.jpg', alt: 'Tiger Force guards on inspection in a glass-walled corridor.', label: 'Site inspection' },
-  { src: '/media/gallery/team-outdoor.jpg', alt: 'Tiger Force security team lined up outdoors in black uniform.', label: 'Security team' },
-  { src: '/media/gallery/team-salute.jpg', alt: 'Tiger Force guards saluting during an outdoor parade.', label: 'Parade salute' },
-  { src: '/media/gallery/training-fire-briefing.jpg', alt: 'Fire-safety briefing around a conference table with an extinguisher.', label: 'Fire-safety briefing' },
-  { src: '/media/gallery/picture-1.jpg', alt: 'Tiger Force guards assembled for parade.', label: 'Morning parade' },
-  { src: '/media/gallery/wa.jpg', alt: 'A briefing at a logistics yard.', label: 'Warehouse briefing' },
-  { src: '/media/gallery/picture-12.jpg', alt: 'A firefighting drill during training.', label: 'Fire drill' },
-  { src: '/media/gallery/picture-19.jpg', alt: 'Guards posted at an exhibition stand.', label: 'Exhibition duty' },
-  { src: '/media/gallery/picture-212.jpg', alt: 'Event security escorting guests.', label: 'Event security' },
-  { src: '/media/gallery/picture-20.jpg', alt: 'Tiger Force staff at a reception desk.', label: 'Control desk' },
-  { src: '/media/hero.jpg', alt: 'Tiger Force guards in uniform.', label: 'Uniformed guards' },
-  { src: '/media/housekeeping-hospital.jpg', alt: 'Housekeeping staff mopping a hospital corridor.', label: 'Hospital housekeeping' },
-  { src: '/media/manpower-patient-support.jpg', alt: 'Staff assisting a patient in a wheelchair.', label: 'Patient support' },
-  { src: '/media/gallery/training-parade.jpg', alt: 'Security personnel drilling outdoors under an instructor.', label: 'Training of security personnel' },
-  { src: '/media/gallery/training-fire-class.jpg', alt: 'A firefighting class with an extinguisher demonstration.', label: 'Firefighting class' },
-  { src: '/media/gallery/training-fire-drill-1.jpg', alt: 'A guard putting out a fire with an extinguisher during a drill.', label: 'Fire drill' },
-  { src: '/media/gallery/training-fire-drill-2.jpg', alt: 'An extinguisher drill watched by trainees.', label: 'Extinguisher drill' },
-  { src: '/media/gallery/training-casualty-carry.jpg', alt: 'Tiger Force guards practising a casualty carry.', label: 'First aid drill' },
-  { src: '/media/gallery/training-session.jpg', alt: 'Guards writing a test in a training session.', label: 'Training session' },
-  { src: '/media/gallery/housekeeping-team.jpg', alt: 'The Tiger Force housekeeping team in uniform at a hospital.', label: 'Housekeeping team' },
-];
+const gallery = await getGallery();
+const documents = await getDocuments();
+const pages = applyGalleryShowcase(applyDocumentShowcase(showcasePages, documents), gallery);
 ---
 
-<Base title="Gallery" description="Photographs of Tiger Force Group teams on duty.">
-  <PageBanner title="Gallery" lede="Tiger Force teams on duty: training, events, warehouses and front desks." current="Gallery" />
+<Base title={gallery.title} description={gallery.lede}>
+  <PageBanner title={gallery.title} lede={gallery.lede} current="Gallery" />
   <div class="page-wide">
-    <div class="photo-grid">
-      {shots.map((shot, index) => (
-        <button type="button" class="photo" data-full={fullSize(shot.src)} data-alt={shot.alt} data-reveal="wipe" style={`--d:${index % 3}`}>
-          <img
-            {...responsive(shot.src, '(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw')}
-            alt={shot.alt}
-            loading="lazy"
-          />
-          <span>{shot.label}</span>
-        </button>
-      ))}
-    </div>
+    {gallery.photos.length === 0 ? (
+      <p class="photo-empty">No photographs yet.</p>
+    ) : (
+      <div class="photo-grid">
+        {gallery.photos.map((shot, index) => (
+          <button type="button" class="photo" data-full={fullSize(shot.src)} data-alt={shot.alt} data-reveal="wipe" style={`--d:${index % 3}`}>
+            <img
+              {...responsive(shot.src, '(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw')}
+              alt={shot.alt}
+              loading="lazy"
+            />
+            <span>{shot.label}</span>
+          </button>
+        ))}
+      </div>
+    )}
   </div>
   <Lightbox />
-  <PageCoda current="/gallery" pages={showcasePages} group="Our work" />
+  <PageCoda current="/gallery" pages={pages} group="Our work" />
 </Base>

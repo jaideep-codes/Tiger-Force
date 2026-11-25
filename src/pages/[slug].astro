@@ -5,12 +5,20 @@ import ArticleBlocks from '../components/ArticleBlocks.astro';
 import SecurityDossier from '../components/SecurityDossier.astro';
 import PageCoda from '../components/PageCoda.astro';
 import { aboutLinks, getArticle, serviceLinks } from '../data/site';
-import { getSite } from '../lib/store';
+import { getClients, getSite } from '../lib/store';
 import { responsive } from '../lib/images';
 
 const article = getArticle(Astro.params.slug ?? '');
 if (!article) return Astro.rewrite('/404');
 const site = await getSite();
+const clients = article.slug === 'mds-profile' ? await getClients() : null;
+const sections = article.sections.map((section) => {
+  if (!clients || section.heading !== 'Security surveys') return section;
+  return {
+    ...section,
+    blocks: section.blocks.map((block) => (block.kind === 'list' ? { ...block, items: clients.surveys } : block)),
+  };
+});
 const href = `/${article.slug}`;
 const isService = serviceLinks.some((link) => link.href === href);
 const siblings = isService ? serviceLinks : aboutLinks;
@@ -40,7 +48,7 @@ const tone = isService ? article.slug : 'group';
               />
             </figure>
           )}
-          {article.sections.map((section) => (
+          {sections.map((section) => (
             <section>
               {section.heading && <h2 data-reveal>{section.heading}</h2>}
               <div data-reveal>

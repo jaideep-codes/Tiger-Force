@@ -1,7 +1,9 @@
 ---
-/* Client reviews, quoted from the performance certificates in src/data/site.ts.
+/* Client reviews, quoted from the performance certificates edited on the desk.
    Cards pop out one at a time and flow left to right through the stage (see src/scripts/landing.ts). */
-import { clientLetters } from '../data/site';
+import { getClients } from '../lib/store';
+
+const { letters: clientLetters } = await getClients();
 
 const lead = [
   'Paras Hospitals, Gurgaon',
@@ -71,7 +73,15 @@ const initials = (name: string) =>
       <span class="voice-invite-mark" aria-hidden="true">“</span>
       <p class="voice-invite-kicker">You can be next</p>
       <h3 id="voice-invite-title" class="voice-invite-title">
-        Clients wrote these letters. <em>Yours can be the next one.</em>
+        {clientLetters.length > 0 ? (
+          <>
+            A glimpse of the trust we've earned. <em>Yours could be the next one.</em>
+          </>
+        ) : (
+          <>
+            Tell us what your site needs. <em>Yours could be the next letter.</em>
+          </>
+        )}
       </h3>
       <p class="voice-invite-lede">Pick one or more services — Security, Housekeeping, Manpower — and we will get a team ready, the same way we did for them.</p>
       <div class="voice-invite-picks" role="group" aria-label="Choose one or more services">

@@ -2,54 +2,67 @@
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import PageCoda from '../components/PageCoda.astro';
-import { showcasePages, clientLetters, clientLogos, surveyAssignments } from '../data/site';
+import { showcasePages } from '../data/site';
+import { applyDocumentShowcase } from '../lib/documents';
+import { applyGalleryShowcase } from '../lib/gallery';
+import { getClients, getDocuments, getGallery } from '../lib/store';
 
-const organisationsServed = 102;
-
-const run = clientLogos.slice(0, 18);
+const clients = await getClients();
+const documents = await getDocuments();
+const gallery = await getGallery();
+const run = clients.logos.slice(0, 18);
+const pages = applyGalleryShowcase(applyDocumentShowcase(showcasePages, documents), gallery).map((page) =>
+  page.href === '/clients' ? { ...page, lede: clients.lede } : page,
+);
 ---
 
 <Base
   title="Clients"
   description="Organisations served by Tiger Force Group across government, healthcare, hospitality, retail and industry."
 >
-  <PageBanner
-    title="Our clients"
-    lede="Government organisations, universities, hospitals, hotels, manufacturers and logistics companies."
-    current="Clients"
-  />
+  <PageBanner title={clients.title} lede={clients.lede} current="Clients" />
   <div class="page-wide clients-page">
-    <p class="clients-count"><span data-count={organisationsServed}>{organisationsServed}</span>+ organisations served</p>
-    <div class="logo-run" aria-hidden="true">
-      <div class="logo-run-track">
-        {[...run, ...run].map((logo) => <img src={logo.src} alt="" />)}
+    <p class="clients-count"><span data-count={clients.count}>{clients.count}</span>+ organisations served</p>
+    {run.length > 0 && (
+      <div class="logo-run" aria-hidden="true">
+        <div class="logo-run-track">
+          {[...run, ...run].map((logo) => <img src={logo.src} alt="" />)}
+        </div>
       </div>
-    </div>
+    )}
     <div class="logo-grid">
-      {clientLogos.map((logo, index) => (
+      {clients.logos.map((logo, index) => (
         <div class="logo-cell" style={`--d:${index % 6}`}>
           <img src={logo.src} alt={logo.name} title={logo.name} loading="lazy" />
         </div>
       ))}
     </div>
-    <h2 class="page-subhead" data-reveal>In their words</h2>
-    <p class="letters-intro" data-reveal>
-      Quoted from performance certificates issued to Tiger Force by our clients.
-    </p>
-    <ul class="letters">
-      {clientLetters.map((letter) => (
-        <li class="letter" data-reveal>
-          <blockquote>
-            <p>“{letter.quote}”</p>
-          </blockquote>
-          <p class="letter-client">{letter.client}</p>
-        </li>
-      ))}
-    </ul>
-    <h2 class="page-subhead" data-reveal>Security survey assignments by Col K. K. Nanda (Retd)</h2>
-    <ul class="name-columns">
-      {surveyAssignments.map((name) => <li>{name}</li>)}
-    </ul>
+    {clients.letters.length > 0 && (
+      <>
+        <h2 class="page-subhead" data-reveal>In their words</h2>
+        <p class="letters-intro" data-reveal>
+          Quoted from performance certificates issued to Tiger Force by our clients.
+        </p>
+        <ul class="letters">
+          {clients.letters.map((letter) => (
+            <li class="letter" data-reveal>
+              <blockquote>
+                <p>“{letter.quote}”</p>
+              </blockquote>
+              <p class="letter-client">{letter.client}</p>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    {clients.surveys.length > 0 && (
+      <>
+        <h2 class="page-subhead" data-reveal>Security survey assignments by Col K. K. Nanda (Retd)</h2>
+        <ul class="name-columns">
+          {clients.surveys.map((name) => <li>{name}</li>)}
+        </ul>
+      </>
+    )}
   </div>
-  <PageCoda current="/clients" pages={showcasePages} group="Our work" />
+  <PageCoda current="/clients" pages={pages} group="Our work" />
 </Base>

@@ -430,6 +430,7 @@ function bindVoices(
 
   /** Sends one card along a row. `traveled` (px) starts it part-way across, already popped, for the opening fill. */
   const launch = (rowIndex: number, traveled: number) => {
+    if (!sources.length) return;
     const card = sources[next % sources.length].cloneNode(true) as HTMLElement;
     next += 1;
     card.setAttribute('aria-hidden', 'true');

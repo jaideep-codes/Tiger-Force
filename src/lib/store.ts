@@ -1,7 +1,10 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import shipped from '../data/cms.json';
-import { neonKv, type KeyValue } from './kv';
+import { defaultClients, parseClients, type ClientsContent } from './clients';
+import { defaultDocuments, parseDocuments, type DocumentsContent } from './documents';
+import { defaultGallery, parseGallery, type GalleryContent } from './gallery';
+import { remoteKv, type KeyValue } from './kv';
 import type { Enquiry } from './enquiry';
 
 export type { Enquiry, EnquiryStatus } from './enquiry';
@@ -18,27 +21,29 @@ export type Cms = {
     offices: Office[];
   };
   posts: Post[];
+  clients?: ClientsContent;
+  documents?: DocumentsContent;
+  gallery?: GalleryContent;
 };
 
 const fallback = shipped as Cms;
 
 function complete(data: Partial<Cms> | null): Cms | null {
   if (!data?.site || !Array.isArray(data.posts)) return null;
-  return {
+  const cms: Cms = {
     site: data.site,
     posts: data.posts,
   };
+  if (data.clients && typeof data.clients === 'object') cms.clients = data.clients;
+  if (data.documents && typeof data.documents === 'object' && !Array.isArray(data.documents)) cms.documents = data.documents;
+  if (data.gallery && typeof data.gallery === 'object' && !Array.isArray(data.gallery)) cms.gallery = data.gallery;
+  return cms;
 }
 
 const cmsPath = join(process.cwd(), 'src/data/cms.json');
 const enquiryPath = join(process.cwd(), 'data/enquiries.json');
 export const CMS_KEY = 'tf:cms';
 export const ENQUIRY_KEY = 'tf:enquiries';
-
-export function remoteKv(): KeyValue | null {
-  const url = process.env.DATABASE_URL;
-  return url ? neonKv(url) : null;
-}
 
 function fileValue(path: string): KeyValue {
   return {
@@ -109,6 +114,27 @@ export async function getCms({ fresh = false } = {}): Promise<Cms> {
 export async function saveCms(data: Cms) {
   await cmsStore().set(CMS_KEY, JSON.stringify(data));
   cached = { at: Date.now(), value: Promise.resolve(data) };
+}
+
+export async function getClients(cms?: Cms): Promise<ClientsContent> {
+  const data = cms ?? (await getCms());
+  if (!data.clients) return defaultClients();
+  const parsed = parseClients(data.clients);
+  return typeof parsed === 'string' ? defaultClients() : parsed;
+}
+
+export async function getDocuments(cms?: Cms): Promise<DocumentsContent> {
+  const data = cms ?? (await getCms());
+  if (!data.documents) return defaultDocuments();
+  const parsed = parseDocuments(data.documents);
+  return typeof parsed === 'string' ? defaultDocuments() : parsed;
+}
+
+export async function getGallery(cms?: Cms): Promise<GalleryContent> {
+  const data = cms ?? (await getCms());
+  if (!data.gallery) return defaultGallery();
+  const parsed = parseGallery(data.gallery);
+  return typeof parsed === 'string' ? defaultGallery() : parsed;
 }
 
 export async function getSite() {

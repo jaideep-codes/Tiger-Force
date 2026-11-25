@@ -1,13 +1,22 @@
 ---
 import Admin from '../../layouts/Admin.astro';
 import { isAuthed } from '../../lib/auth';
-import { getCms, getEnquiries } from '../../lib/store';
+import { CLIENT_LIMITS } from '../../lib/clients';
+import { COVER_LIMIT, COVER_SIZE_ERROR, PDF_LIMIT, PDF_SIZE_ERROR } from '../../lib/doc-files';
+import { DOCUMENT_LIMITS } from '../../lib/documents';
+import { GALLERY_LIMITS } from '../../lib/gallery';
+import { PHOTO_LIMIT, PHOTO_SIZE_ERROR } from '../../lib/gallery-files';
+import { LOGO_LIMIT } from '../../lib/logos';
+import { getClients, getCms, getDocuments, getEnquiries, getGallery } from '../../lib/store';
 
 export const prerender = false;
 
 if (!isAuthed(Astro.request)) return Astro.redirect('/admin/login');
 
 const cms = await getCms({ fresh: true });
+const clients = await getClients(cms);
+const documents = await getDocuments(cms);
+const gallery = await getGallery(cms);
 const enquiries = await getEnquiries();
 const waiting = enquiries.filter((item) => item.status === 'new').length;
 const formatter = new Intl.DateTimeFormat('en-IN', {
@@ -33,7 +42,9 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
       <nav class="desk-nav" aria-label="Desk">
         <button type="button" aria-selected="true" data-tab="enquiries">Enquiries</button>
         <button type="button" aria-selected="false" data-tab="contact">Contact details</button>
-        <button type="button" aria-selected="false" data-tab="posts">Posts on duty</button>
+        <button type="button" aria-selected="false" data-tab="clients">Our clients</button>
+        <button type="button" aria-selected="false" data-tab="documents">Documents</button>
+        <button type="button" aria-selected="false" data-tab="gallery">Gallery</button>
       </nav>
 
       <section id="enquiries" data-panel>
@@ -95,45 +106,417 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
         </form>
       </section>
 
-      <section id="posts" data-panel hidden>
+      <section id="clients" data-panel hidden>
         <div class="desk-head">
-          <div class="desk-head-row">
-            <h1>Posts on duty</h1>
-            <button class="btn btn-yellow" type="button" data-save-posts>Save posts</button>
-          </div>
-          <p>Change a number, then press Save posts. Refreshing the page before that brings the old number back.</p>
-          <p class="desk-error" role="alert" data-posts-error></p>
-          <p class="desk-ok" data-posts-ok hidden>Posts saved. The home page now shows this list.</p>
+          <h1>Our clients</h1>
+          <p>
+            Edit the clients page.
+            <a href="/clients" target="_blank" rel="noopener">Open the page</a>
+          </p>
         </div>
-        <div id="post-list">
-          {cms.posts.map((post) => (
-            <div class="post-edit" data-row>
-              <label>People <input name="count" type="number" min="0" value={post.count} required /></label>
-              <label>Site <input name="name" value={post.name} required /></label>
-              <label>Work <input name="role" value={post.role} required /></label>
-              <label>Place <input name="place" value={post.place} required /></label>
+        <form class="desk-form clients-form" id="clients-form" autocomplete="off" data-logo-limit={LOGO_LIMIT}>
+          <label>
+            Page title
+            <input name="title" required maxlength={CLIENT_LIMITS.title} value={clients.title} />
+          </label>
+          <label>
+            Organisations served
+            <input name="count" type="number" inputmode="numeric" min="0" max={CLIENT_LIMITS.count} step="1" required value={clients.count} />
+          </label>
+          <label class="span-2">
+            Introduction
+            <textarea name="lede" rows="3" required maxlength={CLIENT_LIMITS.lede}>{clients.lede}</textarea>
+          </label>
+
+          <div class="clients-save">
+            <button class="btn btn-yellow" type="submit">Save clients page</button>
+            <p class="desk-error" role="alert" data-error></p>
+            <p class="desk-ok" data-ok hidden>Clients page saved.</p>
+          </div>
+
+          <div class="desk-block">
+            <div class="desk-subhead">
+              <h2>Logos</h2>
+              <button class="desk-add" type="button" data-add="logo" data-target="logos" data-max={CLIENT_LIMITS.logos}>Add logo</button>
+            </div>
+            <p class="desk-note">
+              Shown in this order. The first 18 also scroll along the top of the page. The home page highlights Fortis,
+              LG Electronics, Daikin and Jamia Millia Islamia when those names are here. JPEG, PNG or WebP, under {Math.round(LOGO_LIMIT / 1024)} KB.
+            </p>
+            <ul class="client-list" data-list="logos">
+              {clients.logos.map((logo) => (
+                <li class="client-row logo-row" data-row="logo">
+                  <div class="logo-fallback">
+                    <img src={logo.src} alt="" />
+                  </div>
+                  <div class="row-main">
+                    <label>
+                      Name
+                      <input name="logoName" required maxlength={CLIENT_LIMITS.logoName} value={logo.name} />
+                    </label>
+                    <input type="hidden" name="logoSrc" value={logo.src} />
+                    <label>
+                      Replace image
+                      <input name="logoFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+                    </label>
+                    <div class="row-actions">
+                      <button type="button" data-move="up">Move up</button>
+                      <button type="button" data-move="down">Move down</button>
+                      <button type="button" data-remove>Remove</button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="desk-block">
+            <div class="desk-subhead">
+              <h2>Letters</h2>
+              <button class="desk-add" type="button" data-add="letter" data-target="letters" data-max={CLIENT_LIMITS.letters}>Add letter</button>
+            </div>
+            <p class="desk-note">Shown on the clients page and on the home page.</p>
+            <ul class="client-list" data-list="letters">
+              {clients.letters.map((letter) => (
+                <li class="client-row letter-row" data-row="letter">
+                  <label>
+                    Client
+                    <input name="letterClient" required maxlength={CLIENT_LIMITS.client} value={letter.client} />
+                  </label>
+                  <label>
+                    Quote
+                    <textarea name="letterQuote" rows="3" required maxlength={CLIENT_LIMITS.quote}>{letter.quote}</textarea>
+                  </label>
+                  <div class="row-actions">
+                    <button type="button" data-move="up">Move up</button>
+                    <button type="button" data-move="down">Move down</button>
+                    <button type="button" data-remove>Remove</button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="desk-block">
+            <div class="desk-subhead">
+              <h2>Survey assignments</h2>
+              <button class="desk-add" type="button" data-add="survey" data-target="surveys" data-max={CLIENT_LIMITS.surveys}>Add assignment</button>
+            </div>
+            <p class="desk-note">Shown on the clients page and under Security surveys on the MD’s profile.</p>
+            <ul class="client-list" data-list="surveys">
+              {clients.surveys.map((assignment) => (
+                <li class="client-row survey-row" data-row="survey">
+                  <label>
+                    Assignment
+                    <input name="survey" required maxlength={CLIENT_LIMITS.survey} value={assignment} />
+                  </label>
+                  <div class="row-actions">
+                    <button type="button" data-move="up">Move up</button>
+                    <button type="button" data-move="down">Move down</button>
+                    <button type="button" data-remove>Remove</button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="clients-save is-end">
+            <button class="btn btn-yellow" type="submit">Save clients page</button>
+          </div>
+        </form>
+
+        <template id="tpl-logo">
+          <li class="client-row logo-row" data-row="logo">
+            <div class="logo-fallback">
+              <img alt="" hidden />
+            </div>
+            <div class="row-main">
+              <label>
+                Name
+                <input name="logoName" required maxlength={CLIENT_LIMITS.logoName} />
+              </label>
+              <input type="hidden" name="logoSrc" value="" />
+              <label>
+                Image
+                <input name="logoFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+              </label>
+              <div class="row-actions">
+                <button type="button" data-move="up">Move up</button>
+                <button type="button" data-move="down">Move down</button>
+                <button type="button" data-remove>Remove</button>
+              </div>
+            </div>
+          </li>
+        </template>
+        <template id="tpl-letter">
+          <li class="client-row letter-row" data-row="letter">
+            <label>
+              Client
+              <input name="letterClient" required maxlength={CLIENT_LIMITS.client} />
+            </label>
+            <label>
+              Quote
+              <textarea name="letterQuote" rows="3" required maxlength={CLIENT_LIMITS.quote}></textarea>
+            </label>
+            <div class="row-actions">
+              <button type="button" data-move="up">Move up</button>
+              <button type="button" data-move="down">Move down</button>
               <button type="button" data-remove>Remove</button>
             </div>
-          ))}
+          </li>
+        </template>
+        <template id="tpl-survey">
+          <li class="client-row survey-row" data-row="survey">
+            <label>
+              Assignment
+              <input name="survey" required maxlength={CLIENT_LIMITS.survey} />
+            </label>
+            <div class="row-actions">
+              <button type="button" data-move="up">Move up</button>
+              <button type="button" data-move="down">Move down</button>
+              <button type="button" data-remove>Remove</button>
+            </div>
+          </li>
+        </template>
+      </section>
+
+      <section id="documents" data-panel hidden>
+        <div class="desk-head">
+          <h1>Documents</h1>
+          <p>
+            Edit the documents page.
+            <a href="/documents" target="_blank" rel="noopener">Open the page</a>
+          </p>
         </div>
-        <div class="desk-row-actions">
-          <button type="button" id="add-post">Add a post</button>
-          <button class="btn btn-yellow" type="button" data-save-posts>Save posts</button>
+        <form
+          class="desk-form documents-form"
+          id="documents-form"
+          autocomplete="off"
+          data-pdf-limit={PDF_LIMIT}
+          data-cover-limit={COVER_LIMIT}
+          data-pdf-error={PDF_SIZE_ERROR}
+          data-cover-error={COVER_SIZE_ERROR}
+        >
+          <label class="span-2">
+            Page title
+            <input name="title" required maxlength={DOCUMENT_LIMITS.title} value={documents.title} />
+          </label>
+          <label class="span-2">
+            Introduction
+            <textarea name="lede" rows="3" required maxlength={DOCUMENT_LIMITS.lede}>{documents.lede}</textarea>
+          </label>
+
+          <div class="documents-save">
+            <button class="btn btn-yellow" type="submit">Save documents page</button>
+            <p class="desk-error" role="alert" data-error></p>
+            <p class="desk-ok" data-ok hidden>Documents page saved.</p>
+          </div>
+
+          <div class="desk-block">
+            <div class="desk-subhead">
+              <h2>Files</h2>
+              <button class="desk-add" type="button" data-add="document" data-target="documents" data-max={DOCUMENT_LIMITS.items}>Add document</button>
+            </div>
+            <p class="desk-note">
+              Shown in this order. Details is the short line under the description, such as 18 pages · PDF · 360 KB.
+              Covers are JPEG, PNG or WebP, under {COVER_LIMIT / (1024 * 1024)} MB. PDFs are under {PDF_LIMIT / (1024 * 1024)} MB.
+            </p>
+            <ul class="client-list" data-list="documents">
+              {documents.items.map((doc) => (
+                <li class="client-row doc-row" data-row="document">
+                  <div class="doc-cover-preview">
+                    <img src={doc.cover} alt="" />
+                  </div>
+                  <div class="row-main doc-fields">
+                    <label>
+                      Title
+                      <input name="itemTitle" required maxlength={DOCUMENT_LIMITS.itemTitle} value={doc.title} />
+                    </label>
+                    <label>
+                      Details
+                      <input name="itemMeta" required maxlength={DOCUMENT_LIMITS.meta} value={doc.meta} />
+                    </label>
+                    <label class="span-2">
+                      Description
+                      <textarea name="itemText" rows="3" required maxlength={DOCUMENT_LIMITS.text}>{doc.text}</textarea>
+                    </label>
+                    <label class="span-2">
+                      Cover description
+                      <input name="itemAlt" required maxlength={DOCUMENT_LIMITS.alt} value={doc.alt} />
+                    </label>
+                    <input type="hidden" name="itemCover" value={doc.cover} />
+                    <input type="hidden" name="itemHref" value={doc.href} />
+                    <label>
+                      Replace cover
+                      <input name="itemCoverFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+                    </label>
+                    <label>
+                      Replace PDF
+                      <input name="itemPdfFile" type="file" accept="application/pdf,.pdf" />
+                    </label>
+                    <p class="doc-file-name span-2" data-pdf-label>
+                      <a href={doc.href} target="_blank" rel="noopener">Current PDF</a>
+                    </p>
+                    <div class="row-actions span-2">
+                      <button type="button" data-move="up">Move up</button>
+                      <button type="button" data-move="down">Move down</button>
+                      <button type="button" data-remove>Remove</button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="documents-save is-end">
+            <button class="btn btn-yellow" type="submit">Save documents page</button>
+          </div>
+        </form>
+
+        <template id="tpl-document">
+          <li class="client-row doc-row" data-row="document">
+            <div class="doc-cover-preview">
+              <img alt="" hidden />
+            </div>
+            <div class="row-main doc-fields">
+              <label>
+                Title
+                <input name="itemTitle" required maxlength={DOCUMENT_LIMITS.itemTitle} />
+              </label>
+              <label>
+                Details
+                <input name="itemMeta" required maxlength={DOCUMENT_LIMITS.meta} />
+              </label>
+              <label class="span-2">
+                Description
+                <textarea name="itemText" rows="3" required maxlength={DOCUMENT_LIMITS.text}></textarea>
+              </label>
+              <label class="span-2">
+                Cover description
+                <input name="itemAlt" required maxlength={DOCUMENT_LIMITS.alt} />
+              </label>
+              <input type="hidden" name="itemCover" value="" />
+              <input type="hidden" name="itemHref" value="" />
+              <label>
+                Cover
+                <input name="itemCoverFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+              </label>
+              <label>
+                PDF
+                <input name="itemPdfFile" type="file" accept="application/pdf,.pdf" />
+              </label>
+              <p class="doc-file-name span-2" data-pdf-label hidden></p>
+              <div class="row-actions span-2">
+                <button type="button" data-move="up">Move up</button>
+                <button type="button" data-move="down">Move down</button>
+                <button type="button" data-remove>Remove</button>
+              </div>
+            </div>
+          </li>
+        </template>
+      </section>
+
+      <section id="gallery" data-panel hidden>
+        <div class="desk-head">
+          <h1>Gallery</h1>
+          <p>
+            Edit the gallery page.
+            <a href="/gallery" target="_blank" rel="noopener">Open the page</a>
+          </p>
         </div>
+        <form class="desk-form gallery-form" id="gallery-form" autocomplete="off" data-photo-limit={PHOTO_LIMIT} data-photo-error={PHOTO_SIZE_ERROR}>
+          <label class="span-2">
+            Page title
+            <input name="title" required maxlength={GALLERY_LIMITS.title} value={gallery.title} />
+          </label>
+          <label class="span-2">
+            Introduction
+            <textarea name="lede" rows="3" required maxlength={GALLERY_LIMITS.lede}>{gallery.lede}</textarea>
+          </label>
+
+          <div class="gallery-save">
+            <button class="btn btn-yellow" type="submit">Save gallery page</button>
+            <p class="desk-error" role="alert" data-error></p>
+            <p class="desk-ok" data-ok hidden>Gallery page saved.</p>
+          </div>
+
+          <div class="desk-block">
+            <div class="desk-subhead">
+              <h2>Photographs</h2>
+              <button class="desk-add" type="button" data-add="shot" data-target="shots" data-max={GALLERY_LIMITS.photos}>Add photograph</button>
+            </div>
+            <p class="desk-note">
+              Shown in this order. The caption sits on the photograph. The description is for people using a screen reader.
+              The first photograph is also used on the links between Gallery, Clients and Documents.
+              JPEG, PNG or WebP, under {PHOTO_LIMIT / (1024 * 1024)} MB.
+            </p>
+            <ul class="client-list" data-list="shots">
+              {gallery.photos.map((photo) => (
+                <li class="client-row shot-row" data-row="shot">
+                  <div class="shot-preview">
+                    <img src={photo.src} alt="" />
+                  </div>
+                  <div class="row-main">
+                    <label>
+                      Caption
+                      <input name="shotLabel" required maxlength={GALLERY_LIMITS.label} value={photo.label} />
+                    </label>
+                    <label>
+                      Description
+                      <textarea name="shotAlt" rows="2" required maxlength={GALLERY_LIMITS.alt}>{photo.alt}</textarea>
+                    </label>
+                    <input type="hidden" name="shotSrc" value={photo.src} />
+                    <label>
+                      Replace image
+                      <input name="shotFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+                    </label>
+                    <div class="row-actions">
+                      <button type="button" data-move="up">Move up</button>
+                      <button type="button" data-move="down">Move down</button>
+                      <button type="button" data-remove>Remove</button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="gallery-save is-end">
+            <button class="btn btn-yellow" type="submit">Save gallery page</button>
+          </div>
+        </form>
+
+        <template id="tpl-shot">
+          <li class="client-row shot-row" data-row="shot">
+            <div class="shot-preview">
+              <img alt="" hidden />
+            </div>
+            <div class="row-main">
+              <label>
+                Caption
+                <input name="shotLabel" required maxlength={GALLERY_LIMITS.label} />
+              </label>
+              <label>
+                Description
+                <textarea name="shotAlt" rows="2" required maxlength={GALLERY_LIMITS.alt}></textarea>
+              </label>
+              <input type="hidden" name="shotSrc" value="" />
+              <label>
+                Image
+                <input name="shotFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+              </label>
+              <div class="row-actions">
+                <button type="button" data-move="up">Move up</button>
+                <button type="button" data-move="down">Move down</button>
+                <button type="button" data-remove>Remove</button>
+              </div>
+            </div>
+          </li>
+        </template>
       </section>
     </div>
   </div>
 </Admin>
-
-<template id="post-template">
-  <div class="post-edit" data-row>
-    <label>People <input name="count" type="number" min="0" value="0" required /></label>
-    <label>Site <input name="name" required /></label>
-    <label>Work <input name="role" required /></label>
-    <label>Place <input name="place" required /></label>
-    <button type="button" data-remove>Remove</button>
-  </div>
-</template>
 
 <script>
   const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
@@ -189,33 +572,534 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
     }
   });
 
-  const list = document.querySelector('#post-list')!;
-  const template = document.querySelector<HTMLTemplateElement>('#post-template')!;
-  document.querySelector('#add-post')?.addEventListener('click', () => {
-    list.append(template.content.cloneNode(true));
-  });
-  list.addEventListener('click', (event) => {
-    const target = event.target as HTMLElement;
-    if (target.matches('[data-remove]')) target.closest('[data-row]')?.remove();
-  });
-  document.querySelectorAll('[data-save-posts]').forEach((button) => button.addEventListener('click', async () => {
-    const error = document.querySelector<HTMLElement>('[data-posts-error]')!;
-    const ok = document.querySelector<HTMLElement>('[data-posts-ok]')!;
-    error.textContent = '';
-    ok.hidden = true;
-    const posts = [...list.querySelectorAll<HTMLElement>('[data-row]')].map((row) => ({
-      count: Number((row.querySelector<HTMLInputElement>('[name="count"]')!).value),
-      name: row.querySelector<HTMLInputElement>('[name="name"]')!.value,
-      role: row.querySelector<HTMLInputElement>('[name="role"]')!.value,
-      place: row.querySelector<HTMLInputElement>('[name="place"]')!.value,
-    }));
-    try {
-      await send('/api/admin/posts', { posts });
-      ok.hidden = false;
-    } catch (reason) {
-      error.textContent = reason instanceof Error ? reason.message : 'Save failed.';
-    }
-  }));
+  const clientsForm = document.querySelector<HTMLFormElement>('#clients-form');
+  if (clientsForm) {
+    const clientsError = clientsForm.querySelector<HTMLElement>('[data-error]')!;
+    const clientsOk = clientsForm.querySelector<HTMLElement>('[data-ok]')!;
+    const logoLimit = Number(clientsForm.dataset.logoLimit || 0);
+    let saving = false;
+
+    const resetClientsStatus = () => {
+      clientsError.textContent = '';
+      clientsOk.hidden = true;
+    };
+
+    const fieldValue = (row: ParentNode, name: string) =>
+      row.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)?.value ?? '';
+
+    clientsForm.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const add = target.closest<HTMLButtonElement>('[data-add]');
+      if (add) {
+        resetClientsStatus();
+        const kind = add.dataset.add;
+        const list = clientsForm.querySelector<HTMLElement>(`[data-list="${add.dataset.target}"]`);
+        const template = document.querySelector<HTMLTemplateElement>(`#tpl-${kind}`);
+        const source = template?.content.querySelector('li');
+        if (!list || !source) return;
+        const max = Number(add.dataset.max || 0);
+        if (max && list.children.length >= max) {
+          clientsError.textContent = `Keep that list to ${max}.`;
+          return;
+        }
+        const row = source.cloneNode(true);
+        list.append(row);
+        if (row instanceof HTMLElement) {
+          row.querySelector<HTMLInputElement>('input:not([type="hidden"])')?.focus();
+          row.scrollIntoView({ block: 'nearest' });
+        }
+        return;
+      }
+
+      const button = target.closest<HTMLButtonElement>('button');
+      const row = button?.closest<HTMLElement>('[data-row]');
+      if (!button || !row) return;
+      resetClientsStatus();
+      if (button.hasAttribute('data-remove')) {
+        const list = row.parentElement;
+        if (row.dataset.row === 'logo' && list && list.children.length <= 1) {
+          clientsError.textContent = 'Keep at least one logo.';
+          return;
+        }
+        const preview = row.querySelector('img');
+        if (preview instanceof HTMLImageElement && preview.dataset.blob) URL.revokeObjectURL(preview.dataset.blob);
+        row.remove();
+        return;
+      }
+      if (button.dataset.move === 'up' && row.previousElementSibling) {
+        row.parentElement?.insertBefore(row, row.previousElementSibling);
+      }
+      if (button.dataset.move === 'down' && row.nextElementSibling) {
+        row.parentElement?.insertBefore(row.nextElementSibling, row);
+      }
+    });
+
+    clientsForm.addEventListener('change', (event) => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement) || input.type !== 'file') return;
+      const row = input.closest<HTMLElement>('[data-row]');
+      const img = row?.querySelector('img');
+      if (!row || !(img instanceof HTMLImageElement)) return;
+      if (img.dataset.blob) URL.revokeObjectURL(img.dataset.blob);
+      delete img.dataset.blob;
+      const file = input.files?.[0];
+      if (!file) {
+        const src = fieldValue(row, 'logoSrc');
+        if (src) {
+          img.src = src;
+          img.hidden = false;
+        } else {
+          img.hidden = true;
+          img.removeAttribute('src');
+        }
+        return;
+      }
+      const blob = URL.createObjectURL(file);
+      img.dataset.blob = blob;
+      img.src = blob;
+      img.hidden = false;
+    });
+
+    clientsForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (saving) return;
+      saving = true;
+      resetClientsStatus();
+      const buttons = [...clientsForm.querySelectorAll<HTMLButtonElement>('button[type="submit"]')];
+      const labels = buttons.map((button) => button.textContent);
+      buttons.forEach((button) => {
+        button.disabled = true;
+        button.textContent = 'Saving…';
+      });
+      try {
+        const logos: { name: string; src: string }[] = [];
+        for (const row of clientsForm.querySelectorAll<HTMLElement>('[data-row="logo"]')) {
+          const fileInput = row.querySelector<HTMLInputElement>('input[type="file"]');
+          const hidden = row.querySelector<HTMLInputElement>('[name="logoSrc"]');
+          const img = row.querySelector('img');
+          let src = hidden?.value.trim() || '';
+          const file = fileInput?.files?.[0];
+          if (file) {
+            if (logoLimit && file.size > logoLimit) throw new Error(`Use an image under ${Math.round(logoLimit / 1024)} KB.`);
+            const body = new FormData();
+            body.append('file', file);
+            const response = await fetch('/api/admin/client-logo', { method: 'POST', body });
+            const data = await response.json().catch(() => ({}));
+            if (response.status === 401) {
+              window.location.href = '/admin/login';
+              throw new Error('Sign in again.');
+            }
+            if (!response.ok || typeof data.src !== 'string') throw new Error(data.error || 'That image could not be saved.');
+            src = data.src;
+            if (hidden) hidden.value = src;
+            if (fileInput) fileInput.value = '';
+            if (img instanceof HTMLImageElement) {
+              if (img.dataset.blob) URL.revokeObjectURL(img.dataset.blob);
+              delete img.dataset.blob;
+              img.src = src;
+              img.hidden = false;
+            }
+          }
+          if (!src) throw new Error('Each logo needs an image.');
+          logos.push({ name: fieldValue(row, 'logoName'), src });
+        }
+        const letters = [...clientsForm.querySelectorAll<HTMLElement>('[data-row="letter"]')].map((row) => ({
+          client: fieldValue(row, 'letterClient'),
+          quote: fieldValue(row, 'letterQuote'),
+        }));
+        const surveys = [...clientsForm.querySelectorAll<HTMLElement>('[data-row="survey"]')].map((row) =>
+          fieldValue(row, 'survey'),
+        );
+        await send('/api/admin/clients', {
+          title: fieldValue(clientsForm, 'title'),
+          lede: fieldValue(clientsForm, 'lede'),
+          count: Number(fieldValue(clientsForm, 'count')),
+          logos,
+          letters,
+          surveys,
+        });
+        clientsOk.hidden = false;
+      } catch (reason) {
+        clientsError.textContent = reason instanceof Error ? reason.message : 'Save failed.';
+      } finally {
+        saving = false;
+        buttons.forEach((button, index) => {
+          button.disabled = false;
+          button.textContent = labels[index] ?? 'Save clients page';
+        });
+      }
+    });
+  }
+
+  const documentsForm = document.querySelector<HTMLFormElement>('#documents-form');
+  if (documentsForm) {
+    const documentsError = documentsForm.querySelector<HTMLElement>('[data-error]')!;
+    const documentsOk = documentsForm.querySelector<HTMLElement>('[data-ok]')!;
+    const pdfLimit = Number(documentsForm.dataset.pdfLimit || 0);
+    const coverLimit = Number(documentsForm.dataset.coverLimit || 0);
+    const pdfError = documentsForm.dataset.pdfError || 'Use a smaller PDF.';
+    const coverError = documentsForm.dataset.coverError || 'Use a smaller image.';
+    let savingDocuments = false;
+
+    const resetDocumentsStatus = () => {
+      documentsError.textContent = '';
+      documentsOk.hidden = true;
+    };
+
+    const showDocumentsError = (message: string) => {
+      documentsError.textContent = message;
+      documentsOk.hidden = true;
+      documentsError.scrollIntoView({ block: 'nearest' });
+    };
+
+    const documentsField = (row: ParentNode, name: string) =>
+      row.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)?.value ?? '';
+
+    const sameSitePath = (value: string) => value.startsWith('/') && !value.startsWith('//') && !value.includes('\\');
+
+    const setPdfLabel = (row: HTMLElement, href: string, name?: string) => {
+      const label = row.querySelector<HTMLElement>('[data-pdf-label]');
+      if (!label) return;
+      label.replaceChildren();
+      if (sameSitePath(href)) {
+        label.hidden = false;
+        const link = document.createElement('a');
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Current PDF';
+        label.append(link);
+        return;
+      }
+      if (name) {
+        label.hidden = false;
+        label.textContent = name;
+        return;
+      }
+      label.hidden = true;
+    };
+
+    documentsForm.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const add = target.closest<HTMLButtonElement>('[data-add]');
+      if (add) {
+        resetDocumentsStatus();
+        const list = documentsForm.querySelector<HTMLElement>(`[data-list="${add.dataset.target}"]`);
+        const template = document.querySelector<HTMLTemplateElement>(`#tpl-${add.dataset.add}`);
+        const source = template?.content.querySelector('li');
+        if (!list || !source) return;
+        const max = Number(add.dataset.max || 0);
+        if (max && list.children.length >= max) {
+          showDocumentsError(`Keep that list to ${max}.`);
+          return;
+        }
+        const row = source.cloneNode(true);
+        list.append(row);
+        if (row instanceof HTMLElement) {
+          row.querySelector<HTMLInputElement>('[name="itemTitle"]')?.focus();
+          row.scrollIntoView({ block: 'nearest' });
+        }
+        return;
+      }
+
+      const button = target.closest<HTMLButtonElement>('button');
+      const row = button?.closest<HTMLElement>('[data-row]');
+      if (!button || !row) return;
+      resetDocumentsStatus();
+      if (button.hasAttribute('data-remove')) {
+        const preview = row.querySelector('img');
+        if (preview instanceof HTMLImageElement && preview.dataset.blob) URL.revokeObjectURL(preview.dataset.blob);
+        row.remove();
+        return;
+      }
+      if (button.dataset.move === 'up' && row.previousElementSibling) {
+        row.parentElement?.insertBefore(row, row.previousElementSibling);
+      }
+      if (button.dataset.move === 'down' && row.nextElementSibling) {
+        row.parentElement?.insertBefore(row.nextElementSibling, row);
+      }
+    });
+
+    documentsForm.addEventListener('change', (event) => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement) || input.type !== 'file') return;
+      const row = input.closest<HTMLElement>('[data-row]');
+      if (!row) return;
+      resetDocumentsStatus();
+      if (input.name === 'itemPdfFile') {
+        const file = input.files?.[0];
+        setPdfLabel(row, file ? '' : documentsField(row, 'itemHref'), file?.name);
+        return;
+      }
+      if (input.name !== 'itemCoverFile') return;
+      const img = row.querySelector('img');
+      if (!(img instanceof HTMLImageElement)) return;
+      if (img.dataset.blob) URL.revokeObjectURL(img.dataset.blob);
+      delete img.dataset.blob;
+      const file = input.files?.[0];
+      if (!file) {
+        const src = documentsField(row, 'itemCover');
+        if (src) {
+          img.src = src;
+          img.hidden = false;
+        } else {
+          img.hidden = true;
+          img.removeAttribute('src');
+        }
+        return;
+      }
+      const blob = URL.createObjectURL(file);
+      img.dataset.blob = blob;
+      img.src = blob;
+      img.hidden = false;
+    });
+
+    const uploadDocument = async (kind: 'pdf' | 'cover', file: File) => {
+      const body = new FormData();
+      body.append('kind', kind);
+      body.append('file', file);
+      const response = await fetch('/api/admin/document-file', { method: 'POST', body });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401) {
+        window.location.href = '/admin/login';
+        throw new Error('Sign in again.');
+      }
+      if (!response.ok || typeof data.src !== 'string') throw new Error(data.error || 'That file could not be saved.');
+      return data.src;
+    };
+
+    documentsForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (savingDocuments) return;
+      savingDocuments = true;
+      resetDocumentsStatus();
+      const buttons = [...documentsForm.querySelectorAll<HTMLButtonElement>('button[type="submit"]')];
+      const labels = buttons.map((button) => button.textContent);
+      buttons.forEach((button) => {
+        button.disabled = true;
+        button.textContent = 'Saving…';
+      });
+      try {
+        const items: { title: string; text: string; meta: string; href: string; cover: string; alt: string }[] = [];
+        for (const row of documentsForm.querySelectorAll<HTMLElement>('[data-row="document"]')) {
+          const title = documentsField(row, 'itemTitle').trim();
+          const coverInput = row.querySelector<HTMLInputElement>('[name="itemCoverFile"]');
+          const pdfInput = row.querySelector<HTMLInputElement>('[name="itemPdfFile"]');
+          const coverHidden = row.querySelector<HTMLInputElement>('[name="itemCover"]');
+          const hrefHidden = row.querySelector<HTMLInputElement>('[name="itemHref"]');
+          const img = row.querySelector('img');
+          let cover = coverHidden?.value.trim() || '';
+          let href = hrefHidden?.value.trim() || '';
+          const coverFile = coverInput?.files?.[0];
+          const pdfFile = pdfInput?.files?.[0];
+          if (coverFile && coverLimit && coverFile.size > coverLimit) throw new Error(coverError);
+          if (pdfFile && pdfLimit && pdfFile.size > pdfLimit) throw new Error(pdfError);
+          if (!cover && !coverFile) throw new Error(title ? `Add a cover image for ${title}.` : 'Each document needs a cover image.');
+          if (!href && !pdfFile) throw new Error(title ? `Add a PDF for ${title}.` : 'Each document needs a PDF.');
+          if (coverFile) {
+            cover = await uploadDocument('cover', coverFile);
+            if (coverHidden) coverHidden.value = cover;
+            if (coverInput) coverInput.value = '';
+            if (img instanceof HTMLImageElement) {
+              if (img.dataset.blob) URL.revokeObjectURL(img.dataset.blob);
+              delete img.dataset.blob;
+              img.src = cover;
+              img.hidden = false;
+            }
+          }
+          if (pdfFile) {
+            href = await uploadDocument('pdf', pdfFile);
+            if (hrefHidden) hrefHidden.value = href;
+            if (pdfInput) pdfInput.value = '';
+            setPdfLabel(row, href);
+          }
+          items.push({
+            title: documentsField(row, 'itemTitle'),
+            text: documentsField(row, 'itemText'),
+            meta: documentsField(row, 'itemMeta'),
+            alt: documentsField(row, 'itemAlt'),
+            href,
+            cover,
+          });
+        }
+        await send('/api/admin/documents', {
+          title: documentsField(documentsForm, 'title'),
+          lede: documentsField(documentsForm, 'lede'),
+          items,
+        });
+        documentsOk.hidden = false;
+        documentsOk.scrollIntoView({ block: 'nearest' });
+      } catch (reason) {
+        showDocumentsError(reason instanceof Error ? reason.message : 'Save failed.');
+      } finally {
+        savingDocuments = false;
+        buttons.forEach((button, index) => {
+          button.disabled = false;
+          button.textContent = labels[index] ?? 'Save documents page';
+        });
+      }
+    });
+  }
+
+  const galleryForm = document.querySelector<HTMLFormElement>('#gallery-form');
+  if (galleryForm) {
+    const galleryError = galleryForm.querySelector<HTMLElement>('[data-error]')!;
+    const galleryOk = galleryForm.querySelector<HTMLElement>('[data-ok]')!;
+    const photoLimit = Number(galleryForm.dataset.photoLimit || 0);
+    const photoError = galleryForm.dataset.photoError || 'Use a smaller image.';
+    let savingGallery = false;
+
+    const resetGalleryStatus = () => {
+      galleryError.textContent = '';
+      galleryOk.hidden = true;
+    };
+
+    const showGalleryError = (message: string) => {
+      galleryError.textContent = message;
+      galleryOk.hidden = true;
+      galleryError.scrollIntoView({ block: 'nearest' });
+    };
+
+    const galleryField = (row: ParentNode, name: string) =>
+      row.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)?.value ?? '';
+
+    galleryForm.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const add = target.closest<HTMLButtonElement>('[data-add]');
+      if (add) {
+        resetGalleryStatus();
+        const list = galleryForm.querySelector<HTMLElement>(`[data-list="${add.dataset.target}"]`);
+        const template = document.querySelector<HTMLTemplateElement>(`#tpl-${add.dataset.add}`);
+        const source = template?.content.querySelector('li');
+        if (!list || !source) return;
+        const max = Number(add.dataset.max || 0);
+        if (max && list.children.length >= max) {
+          showGalleryError(`Keep the photographs to ${max}.`);
+          return;
+        }
+        const row = source.cloneNode(true);
+        list.append(row);
+        if (row instanceof HTMLElement) {
+          row.querySelector<HTMLInputElement>('[name="shotLabel"]')?.focus();
+          row.scrollIntoView({ block: 'nearest' });
+        }
+        return;
+      }
+
+      const button = target.closest<HTMLButtonElement>('button');
+      const row = button?.closest<HTMLElement>('[data-row]');
+      if (!button || !row) return;
+      resetGalleryStatus();
+      if (button.hasAttribute('data-remove')) {
+        const preview = row.querySelector('img');
+        if (preview instanceof HTMLImageElement && preview.dataset.blob) URL.revokeObjectURL(preview.dataset.blob);
+        row.remove();
+        return;
+      }
+      if (button.dataset.move === 'up' && row.previousElementSibling) {
+        row.parentElement?.insertBefore(row, row.previousElementSibling);
+      }
+      if (button.dataset.move === 'down' && row.nextElementSibling) {
+        row.parentElement?.insertBefore(row.nextElementSibling, row);
+      }
+    });
+
+    galleryForm.addEventListener('change', (event) => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement) || input.name !== 'shotFile') return;
+      const row = input.closest<HTMLElement>('[data-row]');
+      const img = row?.querySelector('img');
+      if (!row || !(img instanceof HTMLImageElement)) return;
+      resetGalleryStatus();
+      if (img.dataset.blob) URL.revokeObjectURL(img.dataset.blob);
+      delete img.dataset.blob;
+      const file = input.files?.[0];
+      if (!file) {
+        const src = galleryField(row, 'shotSrc');
+        if (src) {
+          img.src = src;
+          img.hidden = false;
+        } else {
+          img.hidden = true;
+          img.removeAttribute('src');
+        }
+        return;
+      }
+      const blob = URL.createObjectURL(file);
+      img.dataset.blob = blob;
+      img.src = blob;
+      img.hidden = false;
+    });
+
+    galleryForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (savingGallery) return;
+      savingGallery = true;
+      resetGalleryStatus();
+      const buttons = [...galleryForm.querySelectorAll<HTMLButtonElement>('button[type="submit"]')];
+      const labels = buttons.map((button) => button.textContent);
+      buttons.forEach((button) => {
+        button.disabled = true;
+        button.textContent = 'Saving…';
+      });
+      try {
+        const photos: { src: string; alt: string; label: string }[] = [];
+        for (const row of galleryForm.querySelectorAll<HTMLElement>('[data-row="shot"]')) {
+          const caption = galleryField(row, 'shotLabel').trim();
+          const fileInput = row.querySelector<HTMLInputElement>('[name="shotFile"]');
+          const hidden = row.querySelector<HTMLInputElement>('[name="shotSrc"]');
+          const img = row.querySelector('img');
+          let src = hidden?.value.trim() || '';
+          const file = fileInput?.files?.[0];
+          if (file && photoLimit && file.size > photoLimit) throw new Error(photoError);
+          if (!src && !file) throw new Error(caption ? `Add an image for ${caption}.` : 'Each photograph needs an image.');
+          if (file) {
+            const body = new FormData();
+            body.append('file', file);
+            const response = await fetch('/api/admin/gallery-photo', { method: 'POST', body });
+            const data = await response.json().catch(() => ({}));
+            if (response.status === 401) {
+              window.location.href = '/admin/login';
+              throw new Error('Sign in again.');
+            }
+            if (!response.ok || typeof data.src !== 'string') throw new Error(data.error || 'That image could not be saved.');
+            src = data.src;
+            if (hidden) hidden.value = src;
+            if (fileInput) fileInput.value = '';
+            if (img instanceof HTMLImageElement) {
+              if (img.dataset.blob) URL.revokeObjectURL(img.dataset.blob);
+              delete img.dataset.blob;
+              img.src = src;
+              img.hidden = false;
+            }
+          }
+          photos.push({
+            label: galleryField(row, 'shotLabel'),
+            alt: galleryField(row, 'shotAlt'),
+            src,
+          });
+        }
+        await send('/api/admin/gallery', {
+          title: galleryField(galleryForm, 'title'),
+          lede: galleryField(galleryForm, 'lede'),
+          photos,
+        });
+        galleryOk.hidden = false;
+        galleryOk.scrollIntoView({ block: 'nearest' });
+      } catch (reason) {
+        showGalleryError(reason instanceof Error ? reason.message : 'Save failed.');
+      } finally {
+        savingGallery = false;
+        buttons.forEach((button, index) => {
+          button.disabled = false;
+          button.textContent = labels[index] ?? 'Save gallery page';
+        });
+      }
+    });
+  }
 
   document.querySelector('#enquiries')?.addEventListener('click', async (event) => {
     const target = event.target as HTMLElement;

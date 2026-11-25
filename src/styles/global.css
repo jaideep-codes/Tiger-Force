@@ -2557,6 +2557,13 @@ html:not(.js) .dossier-panel[hidden] {
   gap: clamp(20px, 3vw, 36px);
 }
 
+.doc-empty,
+.photo-empty {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+}
+
 .doc-card {
   display: flex;
   flex-direction: column;

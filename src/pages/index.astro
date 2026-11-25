@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { sectors, clientLogos } from '../data/site';
+import { sectors } from '../data/site';
+import { getClients } from '../lib/store';
 import { responsive } from '../lib/images';
 import FilmHero from '../components/FilmHero.astro';
 import ClientVoices from '../components/ClientVoices.astro';
@@ -14,8 +15,13 @@ const credentials = [
   { mark: '20', suffix: '+', label: 'Years', text: 'In security, housekeeping and manpower', count: 20 },
 ];
 
-const half = Math.ceil(clientLogos.length / 2);
-const logoRows = [clientLogos.slice(0, half), clientLogos.slice(half)];
+const { logos } = await getClients();
+const featured = ['Fortis', 'LG Electronics', 'Daikin', 'Jamia Millia Islamia'];
+const featuredLogos = featured.flatMap((name) => {
+  const logo = logos.find((item) => item.name === name);
+  return logo ? [logo] : [];
+});
+const logoRows = featuredLogos.length ? [featuredLogos] : [];
 ---
 
 <Base
@@ -65,6 +71,7 @@ const logoRows = [clientLogos.slice(0, half), clientLogos.slice(half)];
       </ul>
     </div>
 
+    {logoRows.length > 0 && (
     <div class="logo-marquee">
       {logoRows.map((row, rowIndex) => (
         <div class={`logo-row${rowIndex ? ' is-reverse' : ''}`}>
@@ -78,6 +85,7 @@ const logoRows = [clientLogos.slice(0, half), clientLogos.slice(half)];
         </div>
       ))}
     </div>
+    )}
 
     <p class="center"><a class="link-arrow" href="/clients">See the full client list</a></p>
   </section>

@@ -39,3 +39,8 @@ export function neonKv(url: string): KeyValue {
     },
   };
 }
+
+export function remoteKv(): KeyValue | null {
+  const url = process.env.DATABASE_URL;
+  return url ? neonKv(url) : null;
+}
