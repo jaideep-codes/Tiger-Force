@@ -8,11 +8,15 @@ function bindForm() {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = new FormData(form);
+    const services = data
+      .getAll('service')
+      .map((value) => String(value).trim())
+      .filter(Boolean);
     const payload = {
       name: String(data.get('name') || '').trim(),
       phone: String(data.get('phone') || '').trim(),
       email: String(data.get('email') || '').trim(),
-      service: String(data.get('service') || ''),
+      service: services.join(', '),
       message: String(data.get('message') || '').trim(),
     };
     const city = String(data.get('city') || '').trim();
@@ -22,6 +26,11 @@ function bindForm() {
 
     if (!payload.name || payload.phone.replace(/\D/g, '').length < 8 || !payload.message) {
       error.textContent = 'Enter your name, a phone number with at least 8 digits, and a message.';
+      status.hidden = true;
+      return;
+    }
+    if (!services.length) {
+      error.textContent = 'Choose at least one service.';
       status.hidden = true;
       return;
     }

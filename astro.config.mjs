@@ -5,9 +5,9 @@ export default defineConfig({
   site: 'https://www.tigerforcegroup.com',
   output: 'server',
   adapter: vercel(),
+  // Case-only legacy paths (/MDs-Profile → /mds-profile) live in middleware —
+  // Astro/Vercel matching is case-insensitive, so those redirects would loop.
   redirects: {
-    '/MDs-Profile': '/mds-profile',
-    '/MDs-Message': '/mds-message',
     '/EDs-profile': '/aditya-nanda',
     '/security-services': '/security',
     '/housekeeping-services': '/housekeeping',
