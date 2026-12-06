@@ -202,7 +202,7 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
               <h2>Survey assignments</h2>
               <button class="desk-add" type="button" data-add="survey" data-target="surveys" data-max={CLIENT_LIMITS.surveys}>Add assignment</button>
             </div>
-            <p class="desk-note">Shown on the clients page and under Security surveys on the MD’s profile.</p>
+            <p class="desk-note">Kept in the office records. Not shown on the site.</p>
             <ul class="client-list" data-list="surveys">
               {clients.surveys.map((assignment) => (
                 <li class="client-row survey-row" data-row="survey">

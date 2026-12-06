@@ -55,14 +55,6 @@ const pages = applyGalleryShowcase(applyDocumentShowcase(showcasePages, document
         </ul>
       </>
     )}
-    {clients.surveys.length > 0 && (
-      <>
-        <h2 class="page-subhead" data-reveal>Security survey assignments by Col K. K. Nanda (Retd)</h2>
-        <ul class="name-columns">
-          {clients.surveys.map((name) => <li>{name}</li>)}
-        </ul>
-      </>
-    )}
   </div>
   <PageCoda current="/clients" pages={pages} group="Our work" />
 </Base>

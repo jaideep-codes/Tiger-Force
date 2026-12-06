@@ -462,19 +462,6 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Security Surveys',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: ['Security survey assignments done by Col K. K. Nanda (Retd):'],
-          },
-          {
-            kind: 'list',
-            items: surveyAssignments,
-          },
-        ],
-      },
-      {
         heading: 'Newspaper Clippings',
         blocks: [
           {
