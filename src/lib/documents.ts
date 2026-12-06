@@ -40,11 +40,11 @@ function text(value: unknown) {
 }
 
 function pdfSrcOk(src: string) {
-  return src === SHIPPED_PDF || /^\/doc-pdfs\/[a-f0-9]{16}$/.test(src);
+  return src === SHIPPED_PDF || /^\/media\/docs\/[a-z0-9-]+\.pdf$/.test(src) || /^\/doc-pdfs\/[a-f0-9]{16}$/.test(src);
 }
 
 function coverSrcOk(src: string) {
-  return src === SHIPPED_COVER || /^\/doc-covers\/[a-f0-9]{16}$/.test(src);
+  return src === SHIPPED_COVER || /^\/media\/docs\/[a-z0-9-]+\.jpe?g$/.test(src) || /^\/doc-covers\/[a-f0-9]{16}$/.test(src);
 }
 
 export function defaultDocuments(): DocumentsContent {

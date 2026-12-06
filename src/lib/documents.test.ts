@@ -75,6 +75,20 @@ test('accepts uploaded files and trims text', () => {
   });
 });
 
+test('accepts certificates stored with the site files', () => {
+  const parsed = parseDocuments({
+    ...sample(),
+    items: [
+      {
+        ...sample().items[0],
+        href: '/media/docs/iso-9001-2015.pdf',
+        cover: '/media/docs/iso-9001-2015-cover.jpg',
+      },
+    ],
+  });
+  assert.equal(typeof parsed, 'object');
+});
+
 test('rejects files that are not site PDFs or covers', () => {
   const item = sample().items[0];
   for (const href of [
