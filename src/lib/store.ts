@@ -124,6 +124,12 @@ export async function getClients(cms?: Cms): Promise<ClientsContent> {
 }
 
 export async function getDocuments(cms?: Cms): Promise<DocumentsContent> {
+  // The public page follows the documents committed with the site. The database
+  // copy is only for the admin editor, which passes that copy in.
+  if (!cms && fallback.documents) {
+    const shippedDocs = parseDocuments(fallback.documents);
+    if (typeof shippedDocs !== 'string') return shippedDocs;
+  }
   const data = cms ?? (await getCms());
   if (!data.documents) return defaultDocuments();
   const parsed = parseDocuments(data.documents);
