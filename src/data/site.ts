@@ -5,11 +5,11 @@ export const site = {
   phones: ['9266972224', '01146091507', '9811165954', '01146241507'],
   phoneDisplay: '9266972224 · 01146091507',
   offices: [
-    { label: 'Registered and Delhi office', line: 'K-316, Lado Sarai, New Delhi 110 030' },
-    { label: 'Head office', line: 'C-1/2796, Sushant Lok-I, Gurgaon, Haryana' },
-    { label: 'Gurgaon office', line: 'GF, Deepak Complex, opposite PNB Bank, Sukhrali, Gurgaon' },
-    { label: 'Noida office', line: 'Lane 2, near Chhalera, Sector 44, Noida' },
-    { label: 'Rajasthan office', line: '104, Savera Estate, Sunrise Colony, Molaria, Neemrana, Alwar' },
+    { label: 'Registered And Delhi Office', line: 'K-316, Lado Sarai, New Delhi 110 030' },
+    { label: 'Head Office', line: 'C-1/2796, Sushant Lok-I, Gurgaon, Haryana' },
+    { label: 'Gurgaon Office', line: 'GF, Deepak Complex, opposite PNB Bank, Sukhrali, Gurgaon' },
+    { label: 'Noida Office', line: 'Lane 2, near Chhalera, Sector 44, Noida' },
+    { label: 'Rajasthan Office', line: '104, Savera Estate, Sunrise Colony, Molaria, Neemrana, Alwar' },
   ],
   websites: ['www.tigerforcegroup.com', 'www.tigerforcesecurity.co'],
 };
@@ -69,11 +69,13 @@ const clientLogoSectors: [string, Sector[]][] = [
   ['NSIC', ['Government institutes']],
 ];
 
-export const clientLogos = clientLogoSectors.map(([name, sectors], index) => ({
-  name,
-  sectors,
-  src: `/media/clients/client-${String(index + 1).padStart(2, '0')}.jpg`,
-}));
+export const clientLogos = clientLogoSectors
+  .map(([name, sectors], index) => ({
+    name,
+    sectors,
+    src: `/media/clients/client-${String(index + 1).padStart(2, '0')}.jpg`,
+  }))
+  .filter((logo) => !/sheraton/i.test(logo.name));
 
 export const surveyAssignments = [
   'Dabur India Ltd (corporate office and factory at Sahibabad)',
@@ -152,13 +154,13 @@ export const clientLetters = [
 ];
 
 export const aboutLinks = [
-  { href: '/brief-profile', label: 'Brief profile' },
+  { href: '/brief-profile', label: 'Brief Profile' },
   { href: '/vision', label: 'Vision' },
   { href: '/mission', label: 'Mission' },
   { href: '/values', label: 'Values' },
   { href: '/ethos', label: 'Ethos' },
-  { href: '/mds-profile', label: 'MD’s profile' },
-  { href: '/mds-message', label: 'MD’s message' },
+  { href: '/mds-profile', label: 'MD’S Profile' },
+  { href: '/mds-message', label: 'MD’S Message' },
   { href: '/aditya-nanda', label: 'Executive Director' },
   { href: '/why-tiger-force', label: 'Why Tiger Force' },
 ];
@@ -182,7 +184,7 @@ export const showcasePages = [
   {
     href: '/gallery',
     title: 'Gallery',
-    lede: 'Tiger Force teams on duty: training, events, warehouses and front desks.',
+    lede: 'Tiger Force Guards In Uniform.',
     image: '/media/gallery/lobby-formation.jpg',
   },
   {
@@ -227,7 +229,7 @@ export const articles: Article[] = [
   {
     slug: 'brief-profile',
     title: 'About Tiger Force Group',
-    kicker: 'Brief profile',
+    kicker: 'Brief Profile',
     lede: 'Tiger Force Group places trained people into security, housekeeping, and manpower, and stays on the site after they arrive.',
     description:
       'Tiger Force Group is a licensed security, housekeeping, and manpower company registered with the Directorate General Resettlement.',
@@ -241,14 +243,14 @@ export const articles: Article[] = [
             paragraphs: [
               'Tiger Force Group supplies highly motivated, alert, and responsible people, trained for the post they will actually hold. The company is licensed and registered, and is registered with the Directorate General Resettlement, Ministry of Defence, New Delhi.',
               'The work runs across government and semi-government offices, corporates, and multinational organisations. PSARA licences cover various states.',
-              'Clients include Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling, and Aditi Mahavidyalaya. Private clients include LG Electronics India, Videocon, Honda, Shoppers Stop, Paras Hospital, Sheraton New Delhi Hotel, Stellar Gymkhana, Linfox Logistics, and Daikin Air-Conditioning.',
+              'Clients include Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling, and Aditi Mahavidyalaya. Private clients include LG Electronics India, Videocon, Honda, Shoppers Stop, Paras Hospital, Stellar Gymkhana, Linfox Logistics, and Daikin Air-Conditioning.',
               'The same standard covers industrial houses, five-star hotels, hospitals, corporate offices, educational institutes, and residential complexes.',
             ],
           },
         ],
       },
       {
-        heading: 'Three divisions',
+        heading: 'Three Divisions',
         blocks: [
           {
             kind: 'list',
@@ -287,10 +289,10 @@ export const articles: Article[] = [
   },
   {
     slug: 'vision',
-    title: 'Our vision',
+    title: 'Our Vision',
     kicker: 'Vision',
-    lede: 'Touching lives across the globe by providing quality manpower solutions — on the sites where a missed post is felt immediately.',
-    description: 'Tiger Force Group’s vision: quality manpower solutions that hold up where people depend on them.',
+    lede: 'One Standard At Every Post.',
+    description: 'Tiger Force Group’s vision: one standard at every post, in security, housekeeping and manpower.',
     image: '/media/gallery/wa.jpg',
     imageAlt: 'A briefing beside trucks at a logistics yard.',
     sections: [
@@ -299,8 +301,8 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'Our vision is to touch lives across the globe by providing quality manpower solutions. In practice that means the guard at a hospital entrance, the housekeeping team on a hotel floor, and the desk that a visitor actually meets.',
-              'The highest standard in security, housekeeping, and manpower is the work. Clients are treated as partners. Demand is taken as it is, then met with trained people, timely delivery, and constant monitoring.',
+              'Security, Housekeeping And Manpower Are Held To One Standard. It Is Felt At The Guard On A Hospital Entrance, The Housekeeping Team On A Hotel Floor, And The Desk A Visitor Actually Meets.',
+              'Clients Are Partners. The Requirement Is Met With Trained People, Timely Delivery, And Constant Monitoring.',
             ],
           },
         ],
@@ -309,7 +311,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'mission',
-    title: 'Our mission',
+    title: 'Our Mission',
     kicker: 'Mission',
     lede: 'Tiger Force Group aims to lead in security, housekeeping, and manpower by exceeding what the client expected, and by keeping a workforce worth deploying.',
     description:
@@ -332,7 +334,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'values',
-    title: 'Our values',
+    title: 'Our Values',
     kicker: 'Values',
     lede: 'The principles behind how Tiger Force treats its clients, its staff, and every post it covers.',
     description: 'Tiger Force values: teamwork, response, passion, discipline, trust, value, integrity, research, and custom work.',
@@ -349,7 +351,7 @@ export const articles: Article[] = [
                 text: 'Ideas move. People cooperate. Internal teams and clients are treated as mates on the same job.',
               },
               {
-                title: 'Response and care',
+                title: 'Response And Care',
                 text: 'Clients get a fast answer, with respect and attention to what the site actually needs.',
               },
               {
@@ -377,7 +379,7 @@ export const articles: Article[] = [
                 text: 'Procedures are revised against what is changing in security, housekeeping, and manpower.',
               },
               {
-                title: 'Custom work',
+                title: 'Custom Work',
                 text: 'A hospital, a warehouse, and a hotel do not get the same written order. The solution is built for the site.',
               },
             ],
@@ -388,7 +390,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'ethos',
-    title: 'Our ethos',
+    title: 'Our Ethos',
     kicker: 'Ethos',
     lede: 'Understand the requirement first. Survey the site. Then place people — and keep senior staff close while the routine settles.',
     description: 'The Tiger Force ethos: operational support, custom demand, and supervision that continues after deployment.',
@@ -422,7 +424,7 @@ export const articles: Article[] = [
   {
     slug: 'mds-profile',
     title: 'Col K. K. Nanda (Retd)',
-    kicker: 'MD’s profile',
+    kicker: 'MD’S Profile',
     lede: 'Managing Director. Thirty-two years in the Indian Army, then two decades building Tiger Force.',
     description:
       'Profile of Col K. K. Nanda (Retd), Managing Director of Tiger Force Security Services.',
@@ -460,7 +462,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Security surveys',
+        heading: 'Security Surveys',
         blocks: [
           {
             kind: 'prose',
@@ -473,7 +475,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Newspaper clippings',
+        heading: 'Newspaper Clippings',
         blocks: [
           {
             kind: 'defs',
@@ -506,8 +508,8 @@ export const articles: Article[] = [
   },
   {
     slug: 'mds-message',
-    title: 'Managing Director’s message',
-    kicker: 'MD’s message',
+    title: 'Managing Director’S Message',
+    kicker: 'MD’S Message',
     lede: 'Col K. K. Nanda (Retd) on two decades of Tiger Force Group.',
     description: 'Message from Col K. K. Nanda (Retd), Managing Director of Tiger Force Group.',
     image: '/media/team/kk-nanda.jpg',
@@ -521,7 +523,7 @@ export const articles: Article[] = [
             paragraphs: [
               'It is a privilege to present Tiger Force Group, and to thank the clients who have stayed with the company through more than two decades of continuous work.',
               'The endeavour has been the highest standard in security, housekeeping, and manpower. Clients are partners. The requirement is understood first, then met in the form the site actually needs.',
-              'The client list crosses sectors: LG Electronics India, Videocon, Honda, Shoppers Stop, Paras Hospital, Sheraton New Delhi Hotel, Stellar Gymkhana, Linfox Logistics, and Daikin Air-Conditioning, alongside government and semi-government organisations including Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling, and Aditi Mahavidyalaya.',
+              'The client list crosses sectors: LG Electronics India, Videocon, Honda, Shoppers Stop, Paras Hospital, Stellar Gymkhana, Linfox Logistics, and Daikin Air-Conditioning, alongside government and semi-government organisations including Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling, and Aditi Mahavidyalaya.',
               'Dedicated people cover operations, administration, and HR. Delivery is on time. The service is monitored. A professional survey comes before personnel are placed, and senior operational staff stay at the client’s location in the early days so the environment and the procedures settle.',
               'The approach with clients and with staff has been an honest one. That is what has distinguished the company. Personnel are paid on time. Their welfare is part of the work. Many of the officers come from an army background. The security personnel are the strength of the company.',
               'We look forward to you as a client.',
@@ -570,7 +572,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'A total service solution',
+        heading: 'A Total Service Solution',
         blocks: [
           {
             kind: 'list',
@@ -593,13 +595,13 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Deployment, in three stages',
+        heading: 'Deployment, In Three Stages',
         blocks: [
           {
             kind: 'defs',
             items: [
               {
-                title: 'Pre-deployment',
+                title: 'Pre-Deployment',
                 text: 'Survey the premises. Write the requirement. Train for the specific post. Verify people before they are sent.',
               },
               {
@@ -607,7 +609,7 @@ export const articles: Article[] = [
                 text: 'Place people against written duties. Put senior operational staff on the location while the routine settles.',
               },
               {
-                title: 'Post-deployment',
+                title: 'Post-Deployment',
                 text: 'A team stays for the first 24 days to settle the system: briefings, on-the-job training, day supervision, night checks, and a written update to the client.',
               },
             ],
@@ -619,7 +621,7 @@ export const articles: Article[] = [
   {
     slug: 'security',
     title: 'Security Services',
-    kicker: 'Security services',
+    kicker: 'Security Services',
     lede: 'Uniformed guarding, event security, audit, VIP cover, investigations and night patrol, headed by Col K. K. Nanda (Retd).',
     description:
       'Tiger Force Security Services: guarding, event security, audit, VIP cover, investigations, and night patrol. DGR registered.',
@@ -632,14 +634,14 @@ export const articles: Article[] = [
             kind: 'prose',
             paragraphs: [
               'Tiger Force Security Services fields guarding personnel who are motivated, alert, and trained for the requirement in front of them. The company is registered with the Directorate General Resettlement, Ministry of Defence, New Delhi.',
-              'Security has been provided to government organisations including Doordarshan, All India Radio, Indian Oil Corporation, and MTNL, and to companies including LG Electronics, Shoppers Stop, Ambience Facilities, JM Morgan Financial Services, Paras Hospital, DLF Services, Videocon, Fortis Escorts Hospital in Jaipur, Stellar Gymkhana, Honda Logistics, C&C Constructions, Daikin, ILJIN Electronics, Army College of Medical Sciences, ITC Sheraton New Delhi, Moserbaer, Hindustan Times, the Indian Coast Guard, Ambedkar University, the Institute of Chartered Accountants of India, and Jamia Millia Islamia.',
+              'Security has been provided to government organisations including Doordarshan, All India Radio, Indian Oil Corporation, and MTNL, and to companies including LG Electronics, Shoppers Stop, Ambience Facilities, JM Morgan Financial Services, Paras Hospital, DLF Services, Videocon, Fortis Escorts Hospital in Jaipur, Stellar Gymkhana, Honda Logistics, C&C Constructions, Daikin, ILJIN Electronics, Army College of Medical Sciences, Moserbaer, Hindustan Times, the Indian Coast Guard, Ambedkar University, the Institute of Chartered Accountants of India, and Jamia Millia Islamia.',
               'The division is headed by Col K. K. Nanda (Retd), a security auditor and consultant whose work has been called on by multinational companies. Industrial houses, five-star hotels, hospitals, corporate offices, and residential complexes are covered by experienced, trained staff.',
             ],
           },
         ],
       },
       {
-        heading: 'Uniformed guarding',
+        heading: 'Uniformed Guarding',
         blocks: [
           {
             kind: 'prose',
@@ -656,14 +658,14 @@ export const articles: Article[] = [
               },
               {
                 title: 'Hotels',
-                text: 'Five-star work includes the Sheraton, part of the ITC group. Guards are trained for the porch, vehicle checks, baggage scanning, the time office, and for greeting and guiding guests.',
+                text: 'Five-star hotels are covered at the porch, with vehicle checks, baggage scanning, the time office, and greeting and guiding guests.',
               },
               {
                 title: 'Manufacturing',
                 text: 'Gate registers, visitor and employee checks, and material in and out. Sites include Daikin Air-Conditioning, LG Electronics, and Dixon Technologies.',
               },
               {
-                title: 'Logistics and warehouses',
+                title: 'Logistics And Warehouses',
                 text: 'Incoming material, storage, and distribution, with guards trained not to let material be stacked or released against the procedure. Sites include LG warehouses, Agility Logistics, SD Loditrade, Honda Logistics, and Linfox Logistics.',
               },
             ],
@@ -688,7 +690,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Our deployment system',
+        heading: 'Our Deployment System',
         blocks: [
           {
             kind: 'prose',
@@ -700,7 +702,7 @@ export const articles: Article[] = [
             kind: 'defs',
             items: [
               {
-                title: 'Pre-deployment',
+                title: 'Pre-Deployment',
                 text: 'Selection of security personnel, verification, submission of documents, and training: indoor and on-the-job training, then outdoor training.',
               },
               {
@@ -708,7 +710,7 @@ export const articles: Article[] = [
                 text: 'Acclimatisation to the client facility, the unit taking-over procedure, post-wise instructions (copies to the client, the guards, and at the posts), gate house handling, an operation manual, the record-keeping system of registers, and a checklist.',
               },
               {
-                title: 'Post-deployment',
+                title: 'Post-Deployment',
                 text: 'Night checks, day supervision, a control mechanism, and monthly reports submitted to the client.',
               },
             ],
@@ -716,7 +718,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Post-deployment: the first 24 days',
+        heading: 'Post-Deployment: The First 24 Days',
         blocks: [
           {
             kind: 'prose',
@@ -756,7 +758,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Training and supervision',
+        heading: 'Training And Supervision',
         blocks: [
           {
             kind: 'prose',
@@ -777,7 +779,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Events, audit, and special cover',
+        heading: 'Events, Audit, And Special Cover',
         blocks: [
           {
             kind: 'prose',
@@ -789,7 +791,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Security equipment',
+        heading: 'Security Equipment',
         blocks: [
           {
             kind: 'prose',
@@ -809,13 +811,13 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Security consultancy and investigations',
+        heading: 'Security Consultancy And Investigations',
         blocks: [
           {
             kind: 'defs',
             items: [
               {
-                title: 'Security consultancy',
+                title: 'Security Consultancy',
                 text: 'Security audits and security surveys: an in-depth reading of the premises, and recommendations that reduce risk and cost.',
               },
               {
@@ -827,7 +829,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Comprehensive security solutions through technology',
+        heading: 'Comprehensive Security Solutions Through Technology',
         blocks: [
           {
             kind: 'prose',
@@ -838,7 +840,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Face attendance kiosk',
+        heading: 'Face Attendance Kiosk',
         blocks: [
           { kind: 'figure', src: '/media/tech/face-kiosk.jpg', alt: 'A face-attendance kiosk recognising a person wearing a mask.' },
           {
@@ -863,7 +865,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Mobile attendance system',
+        heading: 'Mobile Attendance System',
         blocks: [
           { kind: 'figure', src: '/media/tech/mobile-attendance.jpg', alt: 'Guards marking attendance with selfies on their phones.' },
           {
@@ -883,7 +885,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Guard patrol system',
+        heading: 'Guard Patrol System',
         blocks: [
           {
             kind: 'figure',
@@ -900,38 +902,38 @@ export const articles: Article[] = [
           {
             kind: 'defs',
             items: [
-              { title: '1. Identity verification', text: 'The guard confirms who is on the round.' },
-              { title: '2. Geofencing check', text: 'The check-in is accepted only from the checkpoint location.' },
-              { title: '3. Proof collection', text: 'A photo or record is captured at each point as proof of the round.' },
+              { title: '1. Identity Verification', text: 'The guard confirms who is on the round.' },
+              { title: '2. Geofencing Check', text: 'The check-in is accepted only from the checkpoint location.' },
+              { title: '3. Proof Collection', text: 'A photo or record is captured at each point as proof of the round.' },
             ],
           },
         ],
       },
       {
-        heading: 'Anti-sleep alarm system',
+        heading: 'Anti-Sleep Alarm System',
         blocks: [
           { kind: 'figure', src: '/media/tech/anti-sleep.jpg', alt: 'A guard on a night shift at a desk, with a phone beside him.' },
           {
             kind: 'defs',
             items: [
               {
-                title: 'Automated wake-up alerts',
+                title: 'Automated Wake-Up Alerts',
                 text: 'Scheduled alarms (for example, every 40 minutes) on the guard’s mobile prevent drowsiness and keep the guard alert during long or night shifts.',
               },
               {
-                title: 'Face-recognition check',
+                title: 'Face-Recognition Check',
                 text: 'When the alarm rings, the guard verifies identity by face recognition or a selfie, proving the guard is present and awake.',
               },
               {
-                title: 'QR location check',
+                title: 'QR Location Check',
                 text: 'The guard then scans QR codes at checkpoints, confirming the right location and active patrolling.',
               },
               {
-                title: 'Activity proof',
+                title: 'Activity Proof',
                 text: 'The system asks for checkpoint tasks or checklists, with a real-time photo as proof that duties are being done.',
               },
               {
-                title: 'Instant reporting',
+                title: 'Instant Reporting',
                 text: 'Verification data, photos, checklist answers, and timestamps sync at once to the command centre, for real-time visibility, accountability, and incident prevention.',
               },
             ],
@@ -939,7 +941,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Visitor management system',
+        heading: 'Visitor Management System',
         blocks: [
           {
             kind: 'prose',
@@ -966,7 +968,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Material movement system',
+        heading: 'Material Movement System',
         blocks: [
           {
             kind: 'figure',
@@ -983,7 +985,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'QR-based vehicle entry and exit system',
+        heading: 'QR-Based Vehicle Entry And Exit System',
         blocks: [
           { kind: 'figure', src: '/media/tech/qr-vehicle.jpg', alt: 'A guard scanning the QR code on a car windscreen at a barrier.' },
           {
@@ -999,7 +1001,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Shift supervisors’ training: firefighting, first aid, and disaster management',
+        heading: 'Shift Supervisors’ Training: Firefighting, First Aid, And Disaster Management',
         blocks: [
           {
             kind: 'prose',
@@ -1012,7 +1014,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Training of security personnel',
+        heading: 'Training Of Security Personnel',
         blocks: [
           {
             kind: 'prose',
@@ -1051,7 +1053,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'First aid',
+        heading: 'First Aid',
         blocks: [
           {
             kind: 'list',
@@ -1073,7 +1075,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Disaster management',
+        heading: 'Disaster Management',
         blocks: [
           {
             kind: 'list',
@@ -1086,7 +1088,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Other training topics',
+        heading: 'Other Training Topics',
         blocks: [
           {
             kind: 'prose',
@@ -1112,7 +1114,6 @@ export const articles: Article[] = [
               'Evacuation system',
               'Use of electronic security equipment: HHMD, DFMD, VSM, CCTV cameras, smart cards, and more',
               'Record maintenance system',
-              'Statutory compliances: ESI, PF, leave, and more',
               'Cash management services',
               'Vehicle checking and personnel frisking',
             ],
@@ -1120,13 +1121,13 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Other value added services',
+        heading: 'Other Value Added Services',
         blocks: [
           {
             kind: 'defs',
             items: [
               {
-                title: 'Post instructions',
+                title: 'Post Instructions',
                 text: 'These are written for each post, laying down the specific duties of each security person.',
               },
               {
@@ -1134,19 +1135,19 @@ export const articles: Article[] = [
                 text: 'Regular supervision of the security services at your location, including night checks by our operational staff. Senior staff also visit your location regularly, at least once a week.',
               },
               {
-                title: 'Occurrence / incident report',
+                title: 'Occurrence / Incident Report',
                 text: 'An occurrence book is kept at your location to record all important incidents.',
               },
               {
-                title: 'Intelligence and investigation services',
+                title: 'Intelligence And Investigation Services',
                 text: 'A dedicated investigations team provides its services to you at concession rates as and when required.',
               },
               {
-                title: 'Provision of extra manpower',
+                title: 'Provision Of Extra Manpower',
                 text: 'Provided at short notice for an emergency or any other requirement of the client.',
               },
               {
-                title: 'Liaison with police and civil authorities',
+                title: 'Liaison With Police And Civil Authorities',
                 text: 'Regular liaison with police and civil authorities is maintained. All possible assistance is given to your company, including lodging of an FIR and the follow-up. We act in the spirit of teammates with you.',
               },
             ],
@@ -1170,12 +1171,12 @@ export const articles: Article[] = [
   {
     slug: 'housekeeping',
     title: 'Housekeeping Services',
-    kicker: 'Housekeeping services',
+    kicker: 'Housekeeping Services',
     lede: 'Custom housekeeping for offices, hospitals, hotels, industrial units, warehouses and public areas, with the right chemical for every surface.',
     description:
       'Tiger Force Housekeeping: offices, hospitals, hotels, public areas, industrial units, malls, IT parks, and warehouses.',
     image: '/media/gallery/housekeeping-team.jpg',
-    imageAlt: 'The Tiger Force housekeeping team in uniform at a hospital.',
+    imageAlt: 'The Tiger Force housekeeping team in uniform, on a blank background.',
     sections: [
       {
         blocks: [
@@ -1195,7 +1196,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'How the service is held',
+        heading: 'How The Service Is Held',
         blocks: [
           {
             kind: 'list',
@@ -1210,7 +1211,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Sectors we cater to',
+        heading: 'Sectors We Cater To',
         blocks: [
           {
             kind: 'list',
@@ -1228,7 +1229,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Our approach',
+        heading: 'Our Approach',
         blocks: [
           {
             kind: 'list',
@@ -1241,7 +1242,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Our services',
+        heading: 'Our Services',
         blocks: [
           {
             kind: 'defs',
@@ -1267,7 +1268,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Key services portfolio',
+        heading: 'Key Services Portfolio',
         blocks: [
           {
             kind: 'list',
@@ -1288,26 +1289,25 @@ export const articles: Article[] = [
   {
     slug: 'manpower',
     title: 'Manpower Solutions',
-    kicker: 'Manpower solutions',
-    lede: 'Front-office, hospitality and back-office staff, headed by Mr Aditya Nanda under the guidance of Col K. K. Nanda (Retd).',
+    kicker: 'Manpower Solutions',
+    lede: 'Front-Office, Hospitality And Back-Office Staff, Matched To The Organisation.',
     description:
       'Tiger Force Manpower Solutions: food and beverage, reception, IT desk, back office, accounts, and call centre staff.',
-    image: '/media/gallery/picture-20.jpg',
-    imageAlt: 'Tiger Force staff at a reception desk.',
+    image: '/media/manpower-front.jpg',
+    imageAlt: 'Front-office staff for the manpower service.',
     sections: [
       {
         blocks: [
           {
             kind: 'prose',
             paragraphs: [
-              'Tiger Force Manpower Services wing is headed by Mr Aditya Nanda, who specialises in the hospitality industry, under the guidance of Col K. K. Nanda (Retd).',
               'Tiger Force Manpower Solutions provides talent-driven outsourcing of sales and operations for your organisation. The aim is to enhance productivity while reducing the cost in an ever-demanding business world.',
             ],
           },
         ],
       },
       {
-        heading: 'We specialise in manpower for',
+        heading: 'We Specialise In Manpower For',
         blocks: [
           {
             kind: 'list',
@@ -1330,11 +1330,12 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'About the leadership',
+        heading: 'About The Leadership',
         blocks: [
           {
             kind: 'prose',
             paragraphs: [
+              'Mr Aditya Nanda leads Tiger Force Manpower Services. He specialises in the hospitality industry, and the wing works under the guidance of Col K. K. Nanda (Retd).',
               'Mr Nanda has held managerial roles in sales and operations at 32 Mile Stone, DLF, and ITC. He is a B.Com graduate of Delhi University, with an MBA in marketing from NIILM, New Delhi, and a three-year diploma in hotel management from the Institute of Hotel Management, Jaipur.',
             ],
           },

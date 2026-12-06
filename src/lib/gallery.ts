@@ -15,32 +15,32 @@ export type GalleryContent = {
 };
 
 const DEFAULT_PHOTOS: GalleryPhoto[] = [
-  { src: '/media/gallery/lobby-formation.jpg', alt: 'Tiger Force guards standing at attention in a corporate lobby.', label: 'Lobby formation' },
-  { src: '/media/gallery/lobby-inspection.jpg', alt: 'Tiger Force guards on inspection in a glass-walled corridor.', label: 'Site inspection' },
-  { src: '/media/gallery/team-outdoor.jpg', alt: 'Tiger Force security team lined up outdoors in black uniform.', label: 'Security team' },
-  { src: '/media/gallery/team-salute.jpg', alt: 'Tiger Force guards saluting during an outdoor parade.', label: 'Parade salute' },
-  { src: '/media/gallery/training-fire-briefing.jpg', alt: 'Fire-safety briefing around a conference table with an extinguisher.', label: 'Fire-safety briefing' },
-  { src: '/media/gallery/picture-1.jpg', alt: 'Tiger Force guards assembled for parade.', label: 'Morning parade' },
-  { src: '/media/gallery/wa.jpg', alt: 'A briefing at a logistics yard.', label: 'Warehouse briefing' },
-  { src: '/media/gallery/picture-12.jpg', alt: 'A firefighting drill during training.', label: 'Fire drill' },
-  { src: '/media/gallery/picture-19.jpg', alt: 'Guards posted at an exhibition stand.', label: 'Exhibition duty' },
-  { src: '/media/gallery/picture-212.jpg', alt: 'Event security escorting guests.', label: 'Event security' },
-  { src: '/media/gallery/picture-20.jpg', alt: 'Tiger Force staff at a reception desk.', label: 'Control desk' },
-  { src: '/media/hero.jpg', alt: 'Tiger Force guards in uniform.', label: 'Uniformed guards' },
-  { src: '/media/housekeeping-hospital.jpg', alt: 'Housekeeping staff mopping a hospital corridor.', label: 'Hospital housekeeping' },
-  { src: '/media/manpower-patient-support.jpg', alt: 'Staff assisting a patient in a wheelchair.', label: 'Patient support' },
-  { src: '/media/gallery/training-parade.jpg', alt: 'Security personnel drilling outdoors under an instructor.', label: 'Training of security personnel' },
-  { src: '/media/gallery/training-fire-class.jpg', alt: 'A firefighting class with an extinguisher demonstration.', label: 'Firefighting class' },
-  { src: '/media/gallery/training-fire-drill-1.jpg', alt: 'A guard putting out a fire with an extinguisher during a drill.', label: 'Fire drill' },
-  { src: '/media/gallery/training-fire-drill-2.jpg', alt: 'An extinguisher drill watched by trainees.', label: 'Extinguisher drill' },
-  { src: '/media/gallery/training-casualty-carry.jpg', alt: 'Tiger Force guards practising a casualty carry.', label: 'First aid drill' },
-  { src: '/media/gallery/training-session.jpg', alt: 'Guards writing a test in a training session.', label: 'Training session' },
-  { src: '/media/gallery/housekeeping-team.jpg', alt: 'The Tiger Force housekeeping team in uniform at a hospital.', label: 'Housekeeping team' },
+  { src: '/media/gallery/studio-salute.jpg', alt: 'A Tiger Force guard saluting against a white background.', label: 'Salute' },
+  { src: '/media/gallery/studio-pair.jpg', alt: 'Two Tiger Force guards saluting against a white background.', label: 'Salute, pair' },
+  { src: '/media/gallery/studio-attention-1.jpg', alt: 'A Tiger Force guard standing at attention.', label: 'At attention' },
+  { src: '/media/gallery/studio-attention-2.jpg', alt: 'A Tiger Force guard standing at attention.', label: 'At attention' },
+  { src: '/media/gallery/studio-attention-3.jpg', alt: 'A Tiger Force guard standing at attention.', label: 'At attention' },
+  { src: '/media/gallery/studio-radio.jpg', alt: 'A Tiger Force guard on the radio.', label: 'On the radio' },
+  { src: '/media/gallery/studio-baton-1.jpg', alt: 'A Tiger Force guard with a baton.', label: 'Baton' },
+  { src: '/media/gallery/studio-baton-2.jpg', alt: 'A Tiger Force guard with a baton.', label: 'Baton' },
+  { src: '/media/gallery/studio-detector.jpg', alt: 'A Tiger Force guard holding a metal detector.', label: 'Metal detector' },
+  { src: '/media/gallery/studio-ceremonial-1.jpg', alt: 'A Tiger Force guard in ceremonial uniform.', label: 'Ceremonial uniform' },
+  { src: '/media/gallery/studio-ceremonial-2.jpg', alt: 'A Tiger Force guard in ceremonial uniform.', label: 'Ceremonial uniform' },
+  { src: '/media/gallery/studio-squad.jpg', alt: 'Six Tiger Force guards posed against a white background.', label: 'The squad' },
 ];
 
 const shippedSrcs = new Set([
   ...DEFAULT_PHOTOS.map((photo) => photo.src),
+  '/media/manpower-front.jpg',
   '/media/housekeeping-2.jpg',
+  '/media/housekeeping-hospital.jpg',
+  '/media/manpower-patient-support.jpg',
+  '/media/hero.jpg',
+  '/media/gallery/lobby-formation.jpg',
+  '/media/gallery/training-parade.jpg',
+  '/media/gallery/housekeeping-team.jpg',
+  '/media/gallery/picture-1.jpg',
+  '/media/gallery/picture-20.jpg',
 ]);
 
 function text(value: unknown) {
@@ -55,7 +55,7 @@ function photoSrcOk(src: string) {
 export function defaultGallery(): GalleryContent {
   return {
     title: 'Gallery',
-    lede: 'Tiger Force teams on duty: training, events, warehouses and front desks.',
+    lede: 'Tiger Force Guards In Uniform.',
     photos: DEFAULT_PHOTOS.map((photo) => ({ ...photo })),
   };
 }

@@ -22,7 +22,7 @@ const inGroup = (links: { href: string }[]) => links.some((link) => link.href ==
     <ul class="nav-list">
       <li><a href="/" aria-current={current('/')}>Home</a></li>
       <li class="has-menu" data-active={inGroup(aboutLinks) || undefined}>
-        <button type="button" class="nav-parent" aria-expanded="false">About us</button>
+        <button type="button" class="nav-parent" aria-expanded="false">About Us</button>
         <ul class="submenu">
           {aboutLinks.map((link) => (
             <li><a href={link.href} aria-current={current(link.href)}>{link.label}</a></li>

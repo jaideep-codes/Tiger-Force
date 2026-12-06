@@ -12,26 +12,44 @@ import { getDocuments, getGallery } from '../lib/store';
 const gallery = await getGallery();
 const documents = await getDocuments();
 const pages = applyGalleryShowcase(applyDocumentShowcase(showcasePages, documents), gallery);
+
+const albumOf = (src: string) => {
+  const file = src.toLowerCase();
+  if (file.includes('/studio-')) return 'Uniform';
+  if (file.includes('housekeep')) return 'Housekeeping';
+  if (file.includes('manpower') || file.endsWith('picture-20.jpg')) return 'Manpower';
+  if (file.includes('training') || file.endsWith('picture-12.jpg')) return 'Training';
+  return 'Security';
+};
+const albums = ['Uniform', 'Security', 'Housekeeping', 'Manpower', 'Training'].flatMap((title) => {
+  const photos = gallery.photos.filter((shot) => albumOf(shot.src) === title);
+  return photos.length ? [{ title, photos }] : [];
+});
 ---
 
 <Base title={gallery.title} description={gallery.lede}>
   <PageBanner title={gallery.title} lede={gallery.lede} current="Gallery" />
   <div class="page-wide">
-    {gallery.photos.length === 0 ? (
+    {albums.length === 0 ? (
       <p class="photo-empty">No photographs yet.</p>
     ) : (
-      <div class="photo-grid">
-        {gallery.photos.map((shot, index) => (
-          <button type="button" class="photo" data-full={fullSize(shot.src)} data-alt={shot.alt} data-reveal="wipe" style={`--d:${index % 3}`}>
-            <img
-              {...responsive(shot.src, '(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw')}
-              alt={shot.alt}
-              loading="lazy"
-            />
-            <span>{shot.label}</span>
-          </button>
-        ))}
-      </div>
+      albums.map((album) => (
+        <section class="gallery-set" aria-labelledby={`gallery-${album.title.toLowerCase()}`}>
+          <h2 id={`gallery-${album.title.toLowerCase()}`}>{album.title}</h2>
+          <div class="photo-grid">
+            {album.photos.map((shot, index) => (
+              <button type="button" class="photo" data-full={fullSize(shot.src)} data-alt={shot.alt} data-reveal="wipe" style={`--d:${index % 3}`}>
+                <img
+                  {...responsive(shot.src, '(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw')}
+                  alt={shot.alt}
+                  loading="lazy"
+                />
+                <span>{shot.label}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ))
     )}
   </div>
   <Lightbox />

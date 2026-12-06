@@ -24,21 +24,21 @@ const services = [
     value: 'Housekeeping',
     crest: '/media/crest/housekeeping.webp',
     photo: '/media/gallery/housekeeping-team.jpg',
-    alt: 'Tiger Force housekeeping team on site at a hospital',
+    alt: 'Tiger Force housekeeping team on a blank background',
     note: 'Hotels, hospitals, offices, industrial units and warehouses',
     covers: ['Offices and hospitals', 'Hotels and public areas', 'Mechanised, green cleaning'],
   },
   {
     value: 'Manpower',
     crest: '/media/crest/manpower.webp',
-    photo: '/media/gallery/picture-20.jpg',
-    alt: 'Tiger Force manpower and security staff at a client desk',
+    photo: '/media/manpower-front.jpg',
+    alt: 'Front-office staff for the manpower service',
     note: 'Front office, hospitality and back office',
     covers: ['Reception and front office', 'Food and beverage', 'Back office and accounts'],
   },
 ];
 const headcounts = ['1–5', '6–20', '21–50', '50+'];
-const steps = ['Choose services', 'Leave your details', 'We call you back'];
+const steps = ['Choose Services', 'Leave Your Details', 'We Call You Back'];
 const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries', 'Hotels', 'Industrial units', 'Warehouses', 'Universities'];
 ---
 
@@ -62,13 +62,13 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
       <div class="need-head-main">
         <p class="eyebrow need-in" style="--d:0">Quick enquiry · 30 seconds</p>
         <h2 id="need-title" class="need-title">
-          <span class="need-line need-in" style="--d:1"><span>Tell us about</span></span>
-          <span class="need-line need-in" style="--d:2"><span><em>your requirement</em></span></span>
+          <span class="need-line need-in" style="--d:1"><span>Tell Us About</span></span>
+          <span class="need-line need-in" style="--d:2"><span><em>Your Requirement</em></span></span>
         </h2>
       </div>
       <div class="need-head-side">
         <p class="need-lede need-in" style="--d:3">
-          Pick one or more services and leave a number. The office will call you back to plan a survey of your site.
+          Pick One Or More Services And Leave A Number. The Office Will Call You Back.
         </p>
         <ol class="need-rail need-in" style="--d:4" aria-label="Steps">
           {steps.map((label, index) => (

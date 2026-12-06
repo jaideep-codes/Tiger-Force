@@ -13,14 +13,14 @@ const sample = () => ({
 test('defaults match the shipped gallery page and stay valid', () => {
   const gallery = defaultGallery();
   assert.equal(gallery.title, 'Gallery');
-  assert.equal(gallery.lede, 'Tiger Force teams on duty: training, events, warehouses and front desks.');
-  assert.equal(gallery.photos.length, 21);
+  assert.equal(gallery.lede, 'Tiger Force Guards In Uniform.');
+  assert.equal(gallery.photos.length, 12);
   assert.deepEqual(gallery.photos[0], {
-    src: '/media/gallery/lobby-formation.jpg',
-    alt: 'Tiger Force guards standing at attention in a corporate lobby.',
-    label: 'Lobby formation',
+    src: '/media/gallery/studio-salute.jpg',
+    alt: 'A Tiger Force guard saluting against a white background.',
+    label: 'Salute',
   });
-  assert.equal(gallery.photos.at(-1)?.src, '/media/gallery/housekeeping-team.jpg');
+  assert.equal(gallery.photos.at(-1)?.src, '/media/gallery/studio-squad.jpg');
   assert.equal(typeof parseGallery(gallery), 'object');
 });
 

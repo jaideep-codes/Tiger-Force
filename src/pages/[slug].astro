@@ -29,7 +29,7 @@ const tone = isService ? article.slug : 'group';
   <PageBanner
     title={article.title}
     lede={article.lede}
-    trail={isService ? 'Services' : 'About us'}
+    trail={isService ? 'Services' : 'About Us'}
     current={article.kicker}
     tone={tone}
   />
@@ -61,8 +61,8 @@ const tone = isService ? article.slug : 'group';
     </article>
 
     <aside class="page-aside">
-      <nav class="aside-nav" aria-label={isService ? 'Services' : 'About us'}>
-        <h2>{isService ? 'Services' : 'About us'}</h2>
+      <nav class="aside-nav" aria-label={isService ? 'Services' : 'About Us'}>
+        <h2>{isService ? 'Services' : 'About Us'}</h2>
         <ul>
           {siblings.map((link) => (
             <li><a href={link.href} aria-current={link.href === href ? 'page' : undefined}>{link.label}</a></li>
@@ -70,8 +70,8 @@ const tone = isService ? article.slug : 'group';
         </ul>
       </nav>
       <div class="aside-card">
-        <h2>Reach to us</h2>
-        <p>We survey your premises before we deploy anyone.</p>
+        <h2>Reach To Us</h2>
+        <p>Leave A Number. The Office Will Call You Back.</p>
         <a class="aside-phone" href={`tel:+91${site.phones[0]}`}>{site.phones[0]}</a>
         <a class="btn btn-navy" href="/contact">Send an enquiry</a>
       </div>
@@ -84,6 +84,6 @@ const tone = isService ? article.slug : 'group';
       const page = getArticle(link.href.slice(1));
       return page ? [{ href: link.href, title: page.kicker, lede: page.lede, image: page.image, portrait: page.portrait }] : [];
     })}
-    group={isService ? 'Services' : 'About us'}
+    group={isService ? 'Services' : 'About Us'}
   />
 </Base>

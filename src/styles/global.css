@@ -2339,6 +2339,15 @@ html:not(.js) .dossier-panel[hidden] {
 
 /* Gallery, clients, documents */
 
+.gallery-set + .gallery-set {
+  margin-top: 56px;
+}
+
+.gallery-set h2 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 3vw, 40px);
+}
+
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
