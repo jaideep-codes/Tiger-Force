@@ -32,15 +32,15 @@ function byHeading(heading: string) {
   return section;
 }
 
-const systemsIntro = byHeading('Comprehensive security solutions through technology');
+const systemsIntro = byHeading('Comprehensive Security Solutions Through Technology');
 const systemLeaves: Leaf[] = [
-  ['Face attendance kiosk', 'Face kiosk'],
-  ['Mobile attendance system', 'Mobile attendance'],
-  ['Guard patrol system', 'Guard patrol'],
-  ['Anti-sleep alarm system', 'Anti-sleep'],
-  ['Visitor management system', 'Visitors'],
-  ['Material movement system', 'Material'],
-  ['QR-based vehicle entry and exit system', 'Vehicle QR'],
+  ['Face Attendance Kiosk', 'Face kiosk'],
+  ['Mobile Attendance System', 'Mobile attendance'],
+  ['Guard Patrol System', 'Guard patrol'],
+  ['Anti-Sleep Alarm System', 'Anti-sleep'],
+  ['Visitor Management System', 'Visitors'],
+  ['Material Movement System', 'Material'],
+  ['QR-Based Vehicle Entry And Exit System', 'Vehicle QR'],
 ].map(([heading, label]) => ({
   id: heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
   label,
@@ -49,13 +49,13 @@ const systemLeaves: Leaf[] = [
 }));
 
 const trainingLeaves: Leaf[] = [
-  ['Training and supervision', 'Supervision'],
-  ['Shift supervisors’ training: firefighting, first aid, and disaster management', 'Programme'],
-  ['Training of security personnel', 'Duties'],
+  ['Training And Supervision', 'Supervision'],
+  ['Shift Supervisors’ Training: Firefighting, First Aid, And Disaster Management', 'Programme'],
+  ['Training Of Security Personnel', 'Duties'],
   ['Firefighting', 'Firefighting'],
-  ['First aid', 'First aid'],
-  ['Disaster management', 'Disaster'],
-  ['Other training topics', 'Other topics'],
+  ['First Aid', 'First aid'],
+  ['Disaster Management', 'Disaster'],
+  ['Other Training Topics', 'Other topics'],
 ].map(([heading, label]) => ({
   id: heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
   label,
@@ -76,7 +76,7 @@ const chapters: Chapter[] = [
     label: 'Guarding',
     image: '/media/home/radio.jpg',
     imageAlt: 'A uniformed Tiger Force guard on the radio.',
-    sections: [byHeading('Uniformed guarding')],
+    sections: [byHeading('Uniformed Guarding')],
   },
   {
     id: 'deployment',
@@ -85,8 +85,8 @@ const chapters: Chapter[] = [
     imageAlt: 'A briefing beside trucks at a logistics yard.',
     sections: [],
     leaves: [
-      { id: 'stages', label: 'Three stages', section: byHeading('Our deployment system'), showHeading: true },
-      { id: 'first-days', label: 'First 24 days', section: byHeading('Post-deployment: the first 24 days'), showHeading: true },
+      { id: 'stages', label: 'Three stages', section: byHeading('Our Deployment System'), showHeading: true },
+      { id: 'first-days', label: 'First 24 days', section: byHeading('Post-Deployment: The First 24 Days'), showHeading: true },
     ],
   },
   {
@@ -96,9 +96,9 @@ const chapters: Chapter[] = [
     imageAlt: 'Tiger Force guards standing at attention in a corporate lobby.',
     sections: [],
     leaves: [
-      { id: 'cover', label: 'Events', section: byHeading('Events, audit, and special cover'), showHeading: true },
-      { id: 'equipment', label: 'Equipment', section: byHeading('Security equipment'), showHeading: true },
-      { id: 'consultancy', label: 'Consultancy', section: byHeading('Security consultancy and investigations'), showHeading: true },
+      { id: 'cover', label: 'Events', section: byHeading('Events, Audit, And Special Cover'), showHeading: true },
+      { id: 'equipment', label: 'Equipment', section: byHeading('Security Equipment'), showHeading: true },
+      { id: 'consultancy', label: 'Consultancy', section: byHeading('Security Consultancy And Investigations'), showHeading: true },
     ],
   },
   {
@@ -123,7 +123,7 @@ const chapters: Chapter[] = [
     label: 'On post',
     image: '/media/gallery/picture-212.jpg',
     imageAlt: 'Tiger Force guards on duty among visitors at an event.',
-    sections: [byHeading('Other value added services')],
+    sections: [byHeading('Other Value Added Services')],
   },
 ];
 ---
