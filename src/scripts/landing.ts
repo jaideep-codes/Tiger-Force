@@ -1,6 +1,6 @@
 /*
  * Landing sequence: the film plays on arrival, the page then glides to the client reviews,
- * and once the reviews have played it glides on to "What do you need from us?" (once per session,
+ * and once the reviews have played it glides on to "Tell us about your requirement" (once per session,
  * and only if the visitor is not scrolling on their own).
  */
 
@@ -57,7 +57,7 @@ const clock = (seconds: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 
-/* ---------- "What do you need from us?" section ---------- */
+/* ---------- "Tell us about your requirement" section ---------- */
 
 function bindNeed(signal: AbortSignal) {
   const section = document.querySelector<HTMLElement>('[data-need]');
@@ -277,7 +277,7 @@ function bindNeed(signal: AbortSignal) {
     window.setTimeout(() => glideTo(section), 0);
   };
 
-  // Any "Tell us what you need" button glides here (and can preselect one or more services).
+  // Any "Raise your requirement" button glides here (and can preselect one or more services).
   document.addEventListener(
     'click',
     (event) => {
@@ -677,7 +677,7 @@ function bindVoices(
   const inView = () => {
     const box = section.getBoundingClientRect();
     const vh = viewportH();
-    // Start as soon as the top of Client Letters crosses ~88% down the screen —
+    // Start as soon as the top of Appreciation Letters crosses ~88% down the screen —
     // i.e. the moment you swipe/scroll out of the hero, not after a deep threshold.
     return box.top < vh * 0.88 && box.bottom > vh * 0.12;
   };

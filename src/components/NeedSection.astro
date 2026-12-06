@@ -1,5 +1,5 @@
 ---
-/* "What do you need from us?" — inline, animated enquiry section on the landing page.
+/* "Tell us about your requirement" — inline, animated enquiry section on the landing page.
    Step 1 is three photographic doors. The client can add more than one, then continue.
    Step 2 pairs the chosen photos with the form. Sends to /api/enquiry; behaviour lives in src/scripts/landing.ts. */
 import WhatsAppIcon from './WhatsAppIcon.astro';
@@ -25,7 +25,7 @@ const services = [
     crest: '/media/crest/housekeeping.webp',
     photo: '/media/gallery/housekeeping-team.jpg',
     alt: 'Tiger Force housekeeping team on site at a hospital',
-    note: 'Hotels, hospitals, offices and factories',
+    note: 'Hotels, hospitals, offices, industrial units and warehouses',
     covers: ['Offices and hospitals', 'Hotels and public areas', 'Mechanised, green cleaning'],
   },
   {
@@ -39,7 +39,7 @@ const services = [
 ];
 const headcounts = ['1–5', '6–20', '21–50', '50+'];
 const steps = ['Choose services', 'Leave your details', 'We call you back'];
-const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries', 'Hotels', 'Factories', 'Universities'];
+const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries', 'Hotels', 'Industrial units', 'Warehouses', 'Universities'];
 ---
 
 <section class="need" id="need" data-need data-whatsapp={whatsapp} aria-labelledby="need-title">
@@ -62,8 +62,8 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
       <div class="need-head-main">
         <p class="eyebrow need-in" style="--d:0">Quick enquiry · 30 seconds</p>
         <h2 id="need-title" class="need-title">
-          <span class="need-line need-in" style="--d:1"><span>What do you need</span></span>
-          <span class="need-line need-in" style="--d:2"><span><em>from us?</em></span></span>
+          <span class="need-line need-in" style="--d:1"><span>Tell us about</span></span>
+          <span class="need-line need-in" style="--d:2"><span><em>your requirement</em></span></span>
         </h2>
       </div>
       <div class="need-head-side">

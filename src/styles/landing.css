@@ -1,4 +1,4 @@
-/* Landing: opening film, client reviews, and the "What do you need from us?" section. */
+/* Landing: opening film, client reviews, and the "Tell us about your requirement" section. */
 
 /* ---------- Film ---------- */
 /* Poster type on the left. The opening stays a full screen; the film sits inside it. */
@@ -160,7 +160,7 @@
 .film-title em {
   display: block;
   margin-top: 0.28em;
-  max-width: 22ch;
+  max-width: 36ch;
   padding-top: 0.2em;
   border-top: 1px solid rgba(227, 201, 143, 0.28);
   font-size: 0.42em;
@@ -1071,7 +1071,7 @@
   }
 }
 
-/* ---------- "What do you need from us?" ---------- */
+/* ---------- "Tell us about your requirement" ---------- */
 
 .need {
   position: relative;

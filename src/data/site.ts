@@ -149,10 +149,6 @@ export const clientLetters = [
     client: 'National Institute of Open Schooling',
     quote: 'During the period the firm had provided satisfactory services as per our institution requirements.',
   },
-  {
-    client: 'Sheraton New Delhi',
-    quote: 'M/S. Tiger Force Security Services … has been providing Security services September 01, 2015 to till date.',
-  },
 ];
 
 export const aboutLinks = [
@@ -680,7 +676,8 @@ export const articles: Article[] = [
             kind: 'list',
             items: [
               'Industries and manufacturing units',
-              'Factories',
+              'Industrial units',
+              'Warehouses',
               'Corporates',
               'Residential complexes',
               'The hospitality industry',
@@ -1152,10 +1149,6 @@ export const articles: Article[] = [
                 title: 'Liaison with police and civil authorities',
                 text: 'Regular liaison with police and civil authorities is maintained. All possible assistance is given to your company, including lodging of an FIR and the follow-up. We act in the spirit of teammates with you.',
               },
-              {
-                title: 'PF and ESIC',
-                text: 'Challan copies are provided to you every month.',
-              },
             ],
           },
           {
@@ -1178,9 +1171,9 @@ export const articles: Article[] = [
     slug: 'housekeeping',
     title: 'Housekeeping Services',
     kicker: 'Housekeeping services',
-    lede: 'Custom housekeeping for offices, hospitals, hotels, factories and public areas, with the right chemical for every surface.',
+    lede: 'Custom housekeeping for offices, hospitals, hotels, industrial units, warehouses and public areas, with the right chemical for every surface.',
     description:
-      'Tiger Force Housekeeping: offices, hospitals, hotels, public areas, factories, malls, IT parks, and warehouses.',
+      'Tiger Force Housekeeping: offices, hospitals, hotels, public areas, industrial units, malls, IT parks, and warehouses.',
     image: '/media/gallery/housekeeping-team.jpg',
     imageAlt: 'The Tiger Force housekeeping team in uniform at a hospital.',
     sections: [
@@ -1226,7 +1219,7 @@ export const articles: Article[] = [
               'Hospitals',
               'Hotels',
               'Public areas',
-              'Factories',
+              'Industrial units',
               'Shopping malls',
               'IT parks',
               'Warehouses',
@@ -1337,7 +1330,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Who leads the wing',
+        heading: 'About the leadership',
         blocks: [
           {
             kind: 'prose',
