@@ -423,13 +423,13 @@ export const articles: Article[] = [
   },
   {
     slug: 'mds-profile',
-    title: 'Col K. K. Nanda (Retd)',
+    title: 'Col K. K. Nanda (Retd.)',
     kicker: 'MD’S Profile',
-    lede: 'Managing Director. Thirty-two years in the Indian Army, then two decades building Tiger Force.',
+    lede: 'Managing Director of Tiger Force Group. Thirty-two years in the Indian Army, then private security leadership and two decades building the group.',
     description:
-      'Profile of Col K. K. Nanda (Retd), Managing Director of Tiger Force Security Services.',
+      'Profile of Col K. K. Nanda (Retd.), Managing Director of Tiger Force Group.',
     image: '/media/team/kk-nanda.jpg',
-    imageAlt: 'Col K. K. Nanda (Retd), Managing Director of Tiger Force Group.',
+    imageAlt: 'Col K. K. Nanda (Retd.), Managing Director of Tiger Force Group.',
     portrait: true,
     sections: [
       {
@@ -437,26 +437,60 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'Tiger Force Security Services is headed by Col K. K. Nanda (Retd), a known name in the security industry. He served in the Army for 32 years, during which he commanded an infantry battalion. He was an instructor at the National Defence Academy, Khadakwasla, Pune, and Chief Instructor at the NCC Women Officer Training School, Gwalior.',
-              'Col Nanda works as a security consultant and auditor for multinational companies. He has organised security for major events in the country, including provision of security to Mr Bill Gates, and he specialises in event security. He has written security manuals, trained senior executives from the industry, and set down standard operating procedures across the field. A keen golfer and a good sportsman, he takes an active interest in the development of security in the country.',
-              'Before Tiger Force, he was Regional Director of Tops Security for six and a half years and sat on its board. He has handled security for industrial houses, five-star hotels, and LG Electronics, and he has written the security for events including the Hrithik Roshan Nite and the Japan Life show at Jawaharlal Nehru Stadium, the Sansui Movie Awards at Indira Gandhi Stadium, and the International Jewellery Exhibition at ITPO. Celebrity and VVIP cover has included Bill Gates and Cindy Crawford.',
-              'He built Tiger Force Group into a disciplined, result-oriented company whose attention stays on the client: a clear security solution, and close support after the people are on post.',
+              'Col K. K. Nanda (Retd.), Managing Director of Tiger Force Group, is a distinguished military veteran and an accomplished security professional with over three decades of experience in military leadership, security management, risk assessment and organisational development.',
+              'A veteran of the Indian Army, Col Nanda served for 32 years, during which he commanded an Infantry Battalion and held important instructional appointments at the National Defence Academy, Khadakwasla, Pune, and as Chief Instructor at the NCC Women Officer Training School, Gwalior. His military career instilled in him the principles of discipline, integrity, operational preparedness and leadership by example — values that continue to define the ethos of Tiger Force Group.',
+              'Following his distinguished military service, Col Nanda held senior leadership responsibilities in the private security industry. He served as Regional Director of Tops Security for six and a half years and was also a member of its Board. During this period, he was associated with the management of security operations for leading industrial organisations, five-star hotels, multinational companies and major public events.',
             ],
           },
         ],
       },
       {
-        heading: 'Qualifications',
+        heading: 'Leadership at Tiger Force Group',
+        blocks: [
+          {
+            kind: 'prose',
+            paragraphs: [
+              'Under the leadership of Col K. K. Nanda (Retd.), Tiger Force Group has evolved into a professionally managed organisation delivering integrated security, housekeeping, manpower and facility management services to corporate, industrial and institutional clients.',
+              'His vision has been to build an organisation that combines the discipline and operational precision of the armed forces with the service orientation, accountability and responsiveness expected by modern businesses.',
+              'As Managing Director, he provides strategic direction to the organisation, with a strong emphasis on operational excellence, client confidence, workforce discipline and continuous improvement. He has played a pivotal role in establishing the company’s operational framework, strengthening supervisory systems, developing standard operating procedures and nurturing a culture of responsibility across its teams.',
+              'Col Nanda believes that effective security is not merely about deploying personnel, but about understanding risks, anticipating vulnerabilities and creating a dependable system of protection. This philosophy is reflected in Tiger Force’s approach to client engagement, security planning, personnel training, deployment management and ongoing operational support.',
+              'His leadership continues to guide the organisation’s growth, with a focus on building long-term client relationships, maintaining professional standards and developing Tiger Force into a trusted partner for organisations seeking reliable and comprehensive support services.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Security Expertise & Professional Accomplishments',
+        blocks: [
+          {
+            kind: 'prose',
+            paragraphs: [
+              'Col Nanda is widely experienced in security consultancy, security audits, event security planning, industrial security and executive protection. He has conducted security assessments for multinational companies, developed security manuals and standard operating procedures, and trained senior executives and security professionals in risk awareness and preventive security management.',
+              'He has also been associated with the planning and execution of security arrangements for several prominent national and international events, including the Hrithik Roshan Nite, Japan Life Show at Jawaharlal Nehru Stadium, Sansui Movie Awards at Indira Gandhi Stadium and the International Jewellery Exhibition at ITPO.',
+              'His assignments have included security arrangements for prominent international personalities such as Bill Gates and Cindy Crawford, reflecting his experience in managing high-profile security requirements involving meticulous planning, coordination and execution.',
+              'A recognised voice in the security industry, Col Nanda has been featured in leading publications including Business Standard, Delhi Times and Express Newsline, where he has shared his perspectives on security consultancy, loss prevention, residential security and emerging security requirements.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Qualifications & Professional Development',
         blocks: [
           {
             kind: 'list',
             items: [
-              'PG Diploma in Business Management, IMM, Delhi',
-              'PG Diploma in Industrial and Business Management, IMDR, Pune',
-              'Two-year Advanced Diploma in System Management, NIIT',
-              'Export Marketing Management Course, IIFT',
+              'Post Graduate Diploma in Business Management — IMM, Delhi',
+              'Post Graduate Diploma in Industrial and Business Management — IMDR, Pune',
+              'Advanced Diploma in System Management — NIIT',
+              'Export Marketing Management Course — Indian Institute of Foreign Trade (IIFT)',
               'Industrial Security, Fire Protection and Human Resources Management Course',
               'Senior Executive Management Course',
+            ],
+          },
+          {
+            kind: 'prose',
+            paragraphs: [
+              'Col K. K. Nanda (Retd.) continues to bring together military experience, industry knowledge and a strong commitment to professional security management. His leadership remains central to Tiger Force Group’s philosophy of delivering dependable services through disciplined people, robust systems and a client-first approach.',
             ],
           },
         ],
@@ -1322,8 +1356,8 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'Mr Aditya Nanda leads Tiger Force Manpower Services. He specialises in the hospitality industry, and the wing works under the guidance of Col K. K. Nanda (Retd).',
-              'Mr Nanda has held managerial roles in sales and operations at 32 Mile Stone, DLF, and ITC. He is a B.Com graduate of Delhi University, with an MBA in marketing from NIILM, New Delhi, and a three-year diploma in hotel management from the Institute of Hotel Management, Jaipur.',
+              'Mr. Aditya Nanda, Executive Director of Tiger Force Group, leads the manpower wing under the guidance of Col K. K. Nanda (Retd). He brings over 25 years across hospitality, sales, and service operations.',
+              'His earlier roles with InterContinental Hotels, DLF Limited, and ITC Hotels Limited shaped a customer-centric approach to business development and commercial operations. He holds a B.Com from Delhi University, a Hotel Management qualification from IHM Jaipur, and a postgraduate Business Management qualification from NIILM (Usha Group).',
             ],
           },
         ],
@@ -1332,21 +1366,25 @@ export const articles: Article[] = [
   },
   {
     slug: 'aditya-nanda',
-    title: 'Aditya Nanda',
+    title: 'Mr. Aditya Nanda',
     kicker: 'Executive Director',
-    lede: 'Executive Director of Tiger Force Group, and head of the manpower wing, with a background in hospitality operations at DLF and ITC.',
+    lede: 'Executive Director of Tiger Force Group. Over 25 years across hospitality and corporate leadership; with the group since 2007.',
     description:
-      'Aditya Nanda, Executive Director of Tiger Force Group, heads Tiger Force Manpower Services.',
-    image: '/media/gallery/picture-20.jpg',
-    imageAlt: 'Tiger Force staff at a reception desk.',
+      'Profile of Mr. Aditya Nanda, Executive Director of Tiger Force Group.',
+    image: '/media/team/aditya-nanda.jpg',
+    imageAlt: 'Mr. Aditya Nanda, Executive Director of Tiger Force Group.',
+    portrait: true,
     sections: [
       {
         blocks: [
           {
             kind: 'prose',
             paragraphs: [
-              'Aditya Nanda heads Tiger Force Manpower Services and has handled Tiger Force Security Services as CEO. He worked in managerial positions at 32 Mile Stone, DLF, and ITC from 2001 to 2004, and he specialises in sales and operations.',
-              'He believes in efficiency and dedication to duty, and cares for the welfare of the guarding and other personnel of the company.',
+              'Mr. Aditya Nanda is a seasoned business leader with over 25 years of professional experience spanning hospitality, business management, sales and service operations. With a strong foundation in the hospitality industry and extensive experience in corporate leadership, he brings a strategic, customer-centric and results-oriented approach to business growth and operational excellence.',
+              'He began his professional journey in the hospitality sector, working with reputed organisations including InterContinental Hotels, DLF Limited and ITC Hotels Limited, where he held various positions in sales and management. His experience with these organisations provided him with valuable insights into customer service, business development, relationship management and commercial operations.',
+              'Since joining Tiger Force Group in 2007, Mr. Nanda has been instrumental in the organisation’s growth and development. Over the years, he has contributed significantly to expanding the company’s client portfolio, strengthening business operations and establishing long-term relationships with corporate clients and institutions.',
+              'As Executive Director of Tiger Force Group, he provides strategic direction and leadership across the organisation’s diverse service offerings, including security services, housekeeping, manpower solutions and facility management. His focus remains on enhancing service quality, developing professional teams, strengthening operational systems and building a sustainable, professionally managed organisation.',
+              'With a vision for sustainable growth and organisational excellence, he is committed to positioning Tiger Force Group as a trusted, reliable and professionally managed service partner for businesses and institutions across India.',
             ],
           },
         ],
@@ -1357,9 +1395,9 @@ export const articles: Article[] = [
           {
             kind: 'list',
             items: [
-              'MBA in Marketing from the Northern Institute for Integrated Learning in Management (NIILM), New Delhi, an A-grade institute of the Usha group',
-              'Three-year Diploma in Hotel Management from the Institute of Hotel Management, Catering Technology and Applied Nutrition, Jaipur (under the National Council for Hotel Management, Pusa, New Delhi)',
-              'B.Com, Delhi University',
+              'Bachelor of Commerce, Delhi University',
+              'Hotel Management, Institute of Hotel Management, Jaipur',
+              'Postgraduate qualification in Business Management, Northern Institute for Integrated Learning in Management (NIILM), under the Usha Group',
             ],
           },
         ],
