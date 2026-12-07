@@ -2,16 +2,8 @@
 
     SECURITY, HK AND MANPOWER/ SERVICES
     
-    ALL 1ST LETTERS CAPITALS
-    
     HOUSEKEEPING PIC TO BE EDITED WHEREIN BACKGROUND TO BE TURNED BLANK
     
     MANPOWER PIC TO BE REPLACED
-    
-    ED PROFILE TO BE ADDED — done (bio + portrait on /aditya-nanda)
-    
+
     GALLERY TO BE REDONE
-    
-    OUR VISION (SOME OTHER PUNCHLINE)
-    
-    ED PROFILE- PHOTO TO BE ADDED — done (/media/team/aditya-nanda.jpg)
