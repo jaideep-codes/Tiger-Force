@@ -1197,7 +1197,7 @@ export const articles: Article[] = [
     description:
       'Tiger Force Housekeeping: offices, hospitals, hotels, public areas, industrial units, malls, IT parks, and warehouses.',
     image: '/media/gallery/housekeeping-team.jpg',
-    imageAlt: 'The Tiger Force housekeeping team in uniform, on a blank background.',
+    imageAlt: 'The Tiger Force housekeeping team in uniform, on a black background.',
     sections: [
       {
         blocks: [
@@ -1315,7 +1315,7 @@ export const articles: Article[] = [
     description:
       'Tiger Force Manpower Solutions: food and beverage, reception, IT desk, back office, accounts, and call centre staff.',
     image: '/media/manpower-front.jpg',
-    imageAlt: 'Front-office staff for the manpower service.',
+    imageAlt: 'Tiger Force manpower staff: reception, office, and back-office employees.',
     sections: [
       {
         blocks: [
