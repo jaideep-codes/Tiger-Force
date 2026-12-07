@@ -184,7 +184,7 @@ export const showcasePages = [
   {
     href: '/gallery',
     title: 'Gallery',
-    lede: 'Tiger Force Guards In Uniform.',
+    lede: 'Guards in uniform, teams on post, and training in the field.',
     image: '/media/gallery/lobby-formation.jpg',
   },
   {

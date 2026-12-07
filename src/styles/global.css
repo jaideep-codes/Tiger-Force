@@ -2352,6 +2352,51 @@ html:not(.js) .dossier-panel[hidden] {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+  align-items: start;
+}
+
+.uniform-band {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 12px 8px 0;
+  background: #fff;
+  border: 1px solid var(--rule);
+  overflow-x: auto;
+}
+
+.uniform-shot {
+  display: flex;
+  flex: 1 0 148px;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.uniform-shot:last-child {
+  flex-grow: 1.7;
+}
+
+.uniform-shot img {
+  width: 100%;
+  height: min(46vh, 460px);
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.uniform-shot span {
+  padding: 8px 4px 12px;
+  font-family: var(--label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
 }
 
 .photo {
@@ -2365,14 +2410,25 @@ html:not(.js) .dossier-panel[hidden] {
   cursor: zoom-in;
 }
 
-.photo {
-  aspect-ratio: 4 / 3;
+.photo-scene {
+  aspect-ratio: 3 / 2;
+}
+
+@media (max-width: 760px) {
+  .uniform-shot {
+    flex-basis: 42vw;
+  }
+
+  .uniform-shot img {
+    height: 280px;
+  }
 }
 
 .photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 32%;
   transition: transform 1.1s var(--ease);
 }
 
@@ -2380,7 +2436,7 @@ html:not(.js) .dossier-panel[hidden] {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(8, 11, 16, 0.8));
+  background: linear-gradient(180deg, transparent 78%, rgba(8, 11, 16, 0.72));
 }
 
 .photo span {

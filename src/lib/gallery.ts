@@ -15,18 +15,24 @@ export type GalleryContent = {
 };
 
 const DEFAULT_PHOTOS: GalleryPhoto[] = [
-  { src: '/media/gallery/studio-salute.jpg', alt: 'A Tiger Force guard saluting against a white background.', label: 'Salute' },
-  { src: '/media/gallery/studio-pair.jpg', alt: 'Two Tiger Force guards saluting against a white background.', label: 'Salute, pair' },
-  { src: '/media/gallery/studio-attention-1.jpg', alt: 'A Tiger Force guard standing at attention.', label: 'At attention' },
-  { src: '/media/gallery/studio-attention-2.jpg', alt: 'A Tiger Force guard standing at attention.', label: 'At attention' },
-  { src: '/media/gallery/studio-attention-3.jpg', alt: 'A Tiger Force guard standing at attention.', label: 'At attention' },
-  { src: '/media/gallery/studio-radio.jpg', alt: 'A Tiger Force guard on the radio.', label: 'On the radio' },
-  { src: '/media/gallery/studio-baton-1.jpg', alt: 'A Tiger Force guard with a baton.', label: 'Baton' },
-  { src: '/media/gallery/studio-baton-2.jpg', alt: 'A Tiger Force guard with a baton.', label: 'Baton' },
-  { src: '/media/gallery/studio-detector.jpg', alt: 'A Tiger Force guard holding a metal detector.', label: 'Metal detector' },
-  { src: '/media/gallery/studio-ceremonial-1.jpg', alt: 'A Tiger Force guard in ceremonial uniform.', label: 'Ceremonial uniform' },
-  { src: '/media/gallery/studio-ceremonial-2.jpg', alt: 'A Tiger Force guard in ceremonial uniform.', label: 'Ceremonial uniform' },
-  { src: '/media/gallery/studio-squad.jpg', alt: 'Six Tiger Force guards posed against a white background.', label: 'The squad' },
+  { src: '/media/housekeeping-hospital.jpg', alt: 'Housekeeping staff mopping a hospital corridor.', label: 'Housekeeping' },
+  { src: '/media/gallery/housekeeping-team.jpg', alt: 'The Tiger Force housekeeping team.', label: 'Housekeeping team' },
+  { src: '/media/gallery/lobby-formation.jpg', alt: 'Tiger Force guards formed up in a glass lobby.', label: 'On post' },
+  { src: '/media/gallery/team-outdoor.jpg', alt: 'Tiger Force guards lined up outside a site.', label: 'The team' },
+  { src: '/media/gallery/picture-12.jpg', alt: 'A fire-extinguisher drill in an open yard.', label: 'Fire drill' },
+  { src: '/media/gallery/picture-1.jpg', alt: 'A large Tiger Force parade on an open ground.', label: 'Parade' },
+  { src: '/media/gallery/picture-19.jpg', alt: 'Tiger Force guards at an exhibition stand.', label: 'Event duty' },
+  { src: '/media/gallery/lobby-inspection.jpg', alt: 'A supervisor briefing a line of Tiger Force guards.', label: 'Briefing' },
+  { src: '/media/gallery/training-parade.jpg', alt: 'Guards drilling outdoors under instruction.', label: 'Drill' },
+  { src: '/media/gallery/training-session.jpg', alt: 'Guards taking notes in a classroom session.', label: 'Classroom' },
+  { src: '/media/gallery/picture-20.jpg', alt: 'Tiger Force staff at an exhibition desk.', label: 'Exhibition' },
+  { src: '/media/gallery/team-salute.jpg', alt: 'A Tiger Force team saluting outdoors.', label: 'Team salute' },
+  { src: '/media/gallery/material-salute.jpg', alt: 'A Tiger Force guard in full uniform, saluting.', label: 'Salute' },
+  { src: '/media/gallery/material-pair-salute.jpg', alt: 'Two Tiger Force guards saluting side by side.', label: 'Two saluting' },
+  { src: '/media/gallery/material-radio.jpg', alt: 'A Tiger Force guard speaking on a handheld radio.', label: 'Radio' },
+  { src: '/media/gallery/material-detector.jpg', alt: 'A Tiger Force guard holding a handheld metal detector.', label: 'Metal detector' },
+  { src: '/media/gallery/material-ceremonial.jpg', alt: 'A Tiger Force guard in ceremonial sash and gaiters.', label: 'Ceremonial' },
+  { src: '/media/gallery/material-squad.jpg', alt: 'Six Tiger Force guards posed together.', label: 'The squad' },
 ];
 
 const shippedSrcs = new Set([
@@ -55,7 +61,7 @@ function photoSrcOk(src: string) {
 export function defaultGallery(): GalleryContent {
   return {
     title: 'Gallery',
-    lede: 'Tiger Force Guards In Uniform.',
+    lede: 'Guards in uniform, teams on post, and training in the field.',
     photos: DEFAULT_PHOTOS.map((photo) => ({ ...photo })),
   };
 }

@@ -140,7 +140,10 @@ export async function getGallery(cms?: Cms): Promise<GalleryContent> {
   const data = cms ?? (await getCms());
   if (!data.gallery) return defaultGallery();
   const parsed = parseGallery(data.gallery);
-  return typeof parsed === 'string' ? defaultGallery() : parsed;
+  if (typeof parsed === 'string') return defaultGallery();
+  const repeated = parsed.photos.filter((photo) => photo.label === 'At attention').length;
+  if (repeated > 1) return defaultGallery();
+  return parsed;
 }
 
 export async function getSite() {
