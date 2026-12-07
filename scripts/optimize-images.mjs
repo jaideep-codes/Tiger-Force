@@ -1,4 +1,4 @@
-import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 import sharp from 'sharp';
 
@@ -28,8 +28,18 @@ for await (const file of walk(root)) {
   const sizes = [...new Set(widths.map((w) => Math.min(w, width)))];
   const source = await mtime(file);
 
+  const stem = rel.replace(/\.\w+$/, '');
+  const keep = new Set(sizes.map((w) => join(out, `${stem}-${w}.webp`)));
+  const dir = join(out, dirname(stem));
+  for (const entry of await readdir(dir).catch(() => [])) {
+    const target = join(dir, entry);
+    if (!entry.startsWith(`${stem.split('/').at(-1)}-`) || !entry.endsWith('.webp') || keep.has(target)) continue;
+    await rm(target);
+    written += 1;
+  }
+
   for (const w of sizes) {
-    const target = join(out, rel.replace(/\.\w+$/, `-${w}.webp`));
+    const target = join(out, `${stem}-${w}.webp`);
     if ((await mtime(target)) > source) continue;
     await mkdir(dirname(target), { recursive: true });
     await sharp(file).resize({ width: w, withoutEnlargement: true }).webp({ quality: 72, effort: 5 }).toFile(target);
