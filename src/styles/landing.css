@@ -551,8 +551,12 @@
 }
 
 .voices-title {
+  font-family: var(--label);
+  font-style: normal;
+  font-weight: 600;
   font-size: clamp(40px, 5vw, 72px);
   line-height: 1.05;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
 
@@ -566,9 +570,8 @@
   display: block;
 }
 
-.voices-title em {
-  font-style: italic;
-  font-weight: 450;
+.voices-own {
+  font-style: normal;
   color: var(--gold-ink);
 }
 
@@ -588,11 +591,12 @@
 .voices-note {
   max-width: 36em;
   margin: 14px 0 0;
-  font-family: var(--display);
-  font-size: 22px;
+  font-family: var(--body);
+  font-style: normal;
+  font-size: 17px;
   font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
   color: var(--ink);
 }
 
@@ -727,6 +731,13 @@
   font-weight: 400;
   line-height: 1.38;
   color: var(--ink);
+}
+
+.voice-pop.is-yours p {
+  overflow-wrap: anywhere;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--muted);
 }
 
 .voice-pop-by {
@@ -2356,15 +2367,15 @@ body:has(.need-go:not([hidden])) .reach {
 /* Type with presence (landing). See the matching block at the end of global.css. */
 
 .voices-title {
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  font-variation-settings: "opsz" 60;
+  font-family: var(--label);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variation-settings: normal;
 }
 
-.voices-title em {
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  font-variation-settings: "opsz" 48;
+.voices-own {
+  color: var(--gold-ink);
 }
 
 .need-title {

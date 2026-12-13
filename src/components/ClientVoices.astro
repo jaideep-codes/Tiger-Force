@@ -36,7 +36,7 @@ const initials = (name: string) =>
       <p class="eyebrow voices-in" style="--d:0">Appreciation letters</p>
       <h2 id="voices-title" class="voices-title">
         <span class="voices-line voices-in" style="--d:1"><span>In Their</span></span>
-        <span class="voices-line voices-in" style="--d:2"><span><em>Own Words</em></span></span>
+        <span class="voices-line voices-in" style="--d:2"><span class="voices-own">Own Words</span></span>
       </h2>
       <p class="voices-count voices-in" style="--d:3">Appreciation Certificates</p>
       <p class="voices-note voices-in" style="--d:4">
@@ -44,7 +44,7 @@ const initials = (name: string) =>
       </p>
       <div class="voices-actions voices-in" style="--d:5">
         <button class="btn btn-yellow" type="button" data-need-open>Raise your requirement</button>
-        <a class="link-arrow" href="/documents">Glimps At The Appreciation</a>
+        <a class="link-arrow" href="/clients#reviews">Glimpse At The Appreciation</a>
       </div>
     </div>
 
@@ -60,6 +60,14 @@ const initials = (name: string) =>
             </span>
           </li>
         ))}
+        <li class="voice-pop is-yours">
+          <span class="voice-pop-mark" aria-hidden="true">“</span>
+          <p aria-label="A blank line for your words">__________________________________________________________</p>
+          <span class="voice-pop-by">
+            <span class="voice-badge" aria-hidden="true">Y</span>
+            <span><b>You</b>waiting to hear your appreciation</span>
+          </span>
+        </li>
       </ul>
     </div>
   </div>

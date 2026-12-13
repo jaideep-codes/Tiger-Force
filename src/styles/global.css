@@ -459,6 +459,10 @@ body:has([data-scene]) .site-header:not(.is-solid) .nav-toggle span {
   filter: drop-shadow(0 6px 14px rgba(15, 20, 26, 0.18));
 }
 
+body:has([data-scene]) .brand img {
+  width: 92px;
+}
+
 .brand-word {
   font-family: var(--display);
   font-size: clamp(22px, 1.9vw, 30px);
@@ -2337,6 +2341,10 @@ html:not(.js) .dossier-panel[hidden] {
   font-size: clamp(32px, 3.4vw, 48px);
 }
 
+#reviews {
+  scroll-margin-top: calc(var(--header) + 16px);
+}
+
 /* Gallery, clients, documents */
 
 .gallery-set + .gallery-set {
@@ -3281,6 +3289,10 @@ html:not(.js) .dossier-panel[hidden] {
 
   .brand img {
     width: 60px;
+  }
+
+  body:has([data-scene]) .brand img {
+    width: 72px;
   }
 
   .brand-word {

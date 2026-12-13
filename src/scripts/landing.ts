@@ -10,7 +10,7 @@ const SHOWN_KEY = 'tf-need-shown';
 const SENT_KEY = 'tf-need-sent';
 const NEED_AFTER_REVIEWS_MS = 12000; // after the first review pops
 const POP_GAP_MS = 450;
-const HOVER_RATE = 0.3; // cards slow to a reading pace under the mouse instead of stopping
+const HOVER_RATE = 0.65; // a little slower still while the pointer is over a certificate
 const IDLE_MS = 5000;
 const INVITE_AFTER_MS = 1600; // after the reviews start, once per page load
 let inviteShownThisLoad = false;
@@ -364,7 +364,7 @@ function bindVoices(
     if (w < 900) return Math.min(400, Math.max(340, w * 0.56));
     return Math.min(400, w * 0.4);
   };
-  const speed = () => (flow.clientWidth < 560 ? 64 : 78); // px per second
+  const speed = () => (flow.clientWidth < 560 ? 26 : 32); // px per second; slow enough to read each certificate
 
   let measured: { width: number; maxH: number } | null = null;
   const maxCardHeight = (width: number) => {
