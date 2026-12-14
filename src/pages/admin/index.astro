@@ -140,8 +140,9 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
               <button class="desk-add" type="button" data-add="logo" data-target="logos" data-max={CLIENT_LIMITS.logos}>Add logo</button>
             </div>
             <p class="desk-note">
-              Shown in this order. The first 18 also scroll along the top of the page. The home page highlights Fortis,
-              LG Electronics, Daikin and Jamia Millia Islamia when those names are here. JPEG, PNG or WebP, under {Math.round(LOGO_LIMIT / 1024)} KB.
+              Shown in this order. The first 18 also scroll along the top of the clients page. The home page
+              scrolls the best-known names from this list, and that run repeats only after the full set has passed.
+              JPEG, PNG or WebP, under {Math.round(LOGO_LIMIT / 1024)} KB.
             </p>
             <ul class="client-list" data-list="logos">
               {clients.logos.map((logo) => (

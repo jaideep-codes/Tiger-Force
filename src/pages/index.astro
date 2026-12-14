@@ -11,17 +11,43 @@ import '../styles/landing.css';
 const credentials = [
   { mark: 'DGR', label: 'Registered', text: 'Directorate General Resettlement, Ministry of Defence', href: '/documents' },
   { mark: 'PSARA', label: 'Licensed', text: 'Private security licences across multiple states', href: '/documents' },
-  { mark: 'ISO', label: 'Certified', text: 'ISO 9001, 14001 and 45001 management systems', href: '/documents' },
+  { mark: 'ISO', label: 'Certified', text: 'ISO 9001, 14001, 45001 and SA8000 management systems', href: '/documents' },
   { mark: '20', suffix: '+', label: 'Years', text: 'In security, housekeeping and manpower', count: 20 },
 ];
 
 const { logos } = await getClients();
-const featured = ['Fortis', 'LG Electronics', 'Daikin', 'Jamia Millia Islamia'];
+// Well-known names only, mixed by sector. A short list repeats inside one screen.
+const featured = [
+  'Indian Oil',
+  'LG Electronics',
+  'Apollo Hospitals',
+  'ITC Hotels',
+  'Honda',
+  'Doordarshan',
+  'Fortis',
+  'Shoppers Stop',
+  'Jamia Millia Islamia',
+  'Daikin',
+  'HT Media',
+  'All India Radio',
+  'Van Heusen',
+  'Videocon',
+  'Institute of Chartered Accountants of India',
+  'Government of Karnataka',
+  'Paras Hospitals',
+  'Unitech',
+  'MTNL',
+  'Moser Baer',
+  'NSIC',
+  'Agility Logistics',
+  'Army College of Medical Sciences',
+];
 const featuredLogos = featured.flatMap((name) => {
   const logo = logos.find((item) => item.name === name);
   return logo ? [logo] : [];
 });
 const logoRows = featuredLogos.length ? [featuredLogos] : [];
+const marqueeSeconds = Math.max(80, featuredLogos.length * 5);
 ---
 
 <Base
@@ -58,11 +84,15 @@ const logoRows = featuredLogos.length ? [featuredLogos] : [];
     <div class="wrap clients-head">
       <div class="section-heading">
         <p class="eyebrow" data-reveal>Clients</p>
-        <h2 id="clients-title" data-reveal>Trusted By <em>Government</em> And Private Sector</h2>
+        <h2 id="clients-title" data-reveal>
+          <span>Trusted By <em>Government,</em></span>
+          <span><em>Semi Government</em></span>
+          <span>And Private Sector</span>
+        </h2>
       </div>
       <p class="clients-count" data-reveal>
         <b data-count="100" data-suffix="+">100+</b>
-        <span>Securing more than 100 organisations, from ministries to industrial units and warehouses.</span>
+        <span>Securing more than 100 organisations, from Government to educational institutions to industrial units to hotel and Residential complexes.</span>
       </p>
     </div>
     <div class="wrap">
@@ -75,8 +105,8 @@ const logoRows = featuredLogos.length ? [featuredLogos] : [];
     <div class="logo-marquee">
       {logoRows.map((row, rowIndex) => (
         <div class={`logo-row${rowIndex ? ' is-reverse' : ''}`}>
-          <ul class="logo-track">
-            {[...row, ...row, ...row, ...row].map((logo, index) => (
+          <ul class="logo-track" style={`animation-duration: ${marqueeSeconds}s`}>
+            {[...row, ...row].map((logo, index) => (
               <li class="logo-plaque" aria-hidden={index >= row.length ? 'true' : undefined}>
                 <img src={logo.src} alt={index >= row.length ? '' : logo.name} loading="lazy" title={logo.name} />
               </li>
@@ -111,23 +141,24 @@ const logoRows = featuredLogos.length ? [featuredLogos] : [];
           </p>
         </blockquote>
         <p class="leader-note" data-reveal>
-          Their welfare is part of the work. Personnel are paid on time, and many of the officers come from an army
-          background. Dedicated people cover operations, administration and HR, and a site team is trained before it is
-          deployed.
+          It gives me a great sense of pride and pleasure to present Tiger Force Group, and to thank our clients for
+          their continuous support through these two decades. Our endeavour has been the highest standard in security,
+          housekeeping and manpower. We work as teammates and loyal business partners. The requirement is understood
+          first, a professional survey comes before anyone is placed, and we look forward to you as our valued client.
         </p>
-        <ul class="leader-facts">
-          <li data-reveal><b>32 years</b> in the Indian Army</li>
-          <li data-reveal><b>Instructor</b> at the National Defence Academy</li>
-          <li data-reveal><b>Commanded</b> an infantry battalion</li>
-          <li data-reveal><b>Organised</b> security for Mr Bill Gates</li>
-          <li data-reveal><b>Paid on time</b> Welfare is part of the posting, not a promise</li>
-          <li data-reveal><b>Army officers</b> Many on the team come from the services</li>
-        </ul>
         <div class="leader-links" data-reveal>
           <a class="btn btn-navy" href="/mds-profile">MD’s profile</a>
           <a class="link-arrow" href="/mds-message">Read the MD’s message</a>
         </div>
       </div>
+    </div>
+    <div class="wrap">
+      <ul class="leader-record">
+        <li><b>32 years</b> in the Indian Army</li>
+        <li><b>Instructor</b> at the National Defence Academy</li>
+        <li><b>Commanded</b> an infantry battalion</li>
+        <li><b>Regional Director</b> of Tops Security for six and a half years</li>
+      </ul>
     </div>
   </section>
 </Base>

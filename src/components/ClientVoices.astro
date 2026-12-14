@@ -60,14 +60,6 @@ const initials = (name: string) =>
             </span>
           </li>
         ))}
-        <li class="voice-pop is-yours">
-          <span class="voice-pop-mark" aria-hidden="true">“</span>
-          <p aria-label="A blank line for your words">__________________________________________________________</p>
-          <span class="voice-pop-by">
-            <span class="voice-badge" aria-hidden="true">Y</span>
-            <span><b>You</b>waiting to hear your appreciation</span>
-          </span>
-        </li>
       </ul>
     </div>
   </div>
@@ -78,26 +70,25 @@ const initials = (name: string) =>
       <button class="voice-invite-close" type="button" data-voice-invite-close aria-label="Close and keep reading reviews">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
       </button>
-      <span class="voice-invite-mark" aria-hidden="true">“</span>
-      <p class="voice-invite-kicker">You can be next</p>
-      <h3 id="voice-invite-title" class="voice-invite-title">
-        {clientLetters.length > 0 ? (
-          <>
-            A glimpse of the trust we've earned. <em>Yours could be the next one.</em>
-          </>
-        ) : (
-          <>
-            Tell us what your site needs. <em>Yours could be the next letter.</em>
-          </>
-        )}
-      </h3>
+      <article class="voice-pop voice-invite-card">
+        <span class="voice-pop-mark" aria-hidden="true">“</span>
+        <h3 id="voice-invite-title" class="sr-only">A blank review, waiting to hear your appreciation</h3>
+        <p class="voice-invite-lines" aria-label="A blank line for your words">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </p>
+        <span class="voice-pop-by">
+          <span class="voice-badge" aria-hidden="true">Y</span>
+          <span><b>You</b>waiting to hear your appreciation</span>
+        </span>
+      </article>
       <p class="voice-invite-lede">Pick one or more services — Security, Housekeeping, Manpower — and we will get a team ready, the same way we did for them.</p>
       <div class="voice-invite-picks" role="group" aria-label="Choose one or more services">
         <button type="button" data-voice-pick="Security" aria-pressed="false">Security</button>
         <button type="button" data-voice-pick="Housekeeping" aria-pressed="false">Housekeeping</button>
         <button type="button" data-voice-pick="Manpower" aria-pressed="false">Manpower</button>
       </div>
-      <button class="btn btn-yellow voice-invite-go" type="button" data-voice-invite-go disabled>Continue with selection</button>
+      <button class="btn btn-yellow voice-invite-go" type="button" data-voice-invite-go disabled>Choose a service</button>
       <button class="voice-invite-later" type="button" data-voice-invite-close>Keep reading reviews</button>
     </div>
   </div>

@@ -453,14 +453,10 @@ body:has([data-scene]) .site-header:not(.is-solid) .nav-toggle span {
 }
 
 .brand img {
-  width: 76px;
+  width: 92px;
   height: auto;
   flex: none;
   filter: drop-shadow(0 6px 14px rgba(15, 20, 26, 0.18));
-}
-
-body:has([data-scene]) .brand img {
-  width: 92px;
 }
 
 .brand-word {
@@ -658,7 +654,8 @@ body:has([data-scene]) .brand img {
   transform: translateY(-1px);
 }
 
-.wa-icon {
+.wa-icon,
+.call-icon {
   flex: 0 0 auto;
 }
 
@@ -679,12 +676,6 @@ body:has([data-scene]) .brand img {
   clip-path: none;
   box-shadow: 0 10px 24px -14px rgba(138, 106, 44, 0.7);
   transition: background 0.25s ease, transform 0.25s var(--ease), box-shadow 0.25s ease;
-}
-
-.header-call span {
-  font-weight: 700;
-  text-transform: uppercase;
-  opacity: 0.72;
 }
 
 .header-call:hover {
@@ -1456,6 +1447,37 @@ body:has([data-scene]) .brand img {
   color: var(--ink);
 }
 
+.leader-record {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  padding: 22px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.leader-record li {
+  padding: 0 28px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.leader-record li + li {
+  padding-left: 28px;
+  border-left: 1px solid var(--rule);
+}
+
+.leader-record b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
 .leader blockquote {
   margin: 0;
   padding-left: 22px;
@@ -1479,6 +1501,10 @@ body:has([data-scene]) .brand img {
   font-size: 17px;
   line-height: 1.65;
   color: var(--text);
+}
+
+.leader-note + .leader-note {
+  margin-top: 14px;
 }
 
 .leader-facts {
@@ -1518,6 +1544,7 @@ body:has([data-scene]) .brand img {
   flex-wrap: wrap;
   align-items: center;
   gap: 18px 28px;
+  margin-top: 28px;
 }
 
 /* Home: clients */
@@ -1527,13 +1554,33 @@ body:has([data-scene]) .brand img {
 }
 
 .clients-band .section-heading {
-  max-width: 18em;
+  max-width: min(100%, 42rem);
   margin-bottom: 0;
 }
 
 .clients-band .section-heading h2 {
-  font-size: clamp(32px, 3.6vw, 48px);
-  line-height: 1.12;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 600;
+  font-style: normal;
+  font-variation-settings: "opsz" 36, "SOFT" 0, "WONK" 0;
+  line-height: 1.18;
+  letter-spacing: 0.004em;
+  text-wrap: wrap;
+}
+
+.clients-band .section-heading h2 em {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.004em;
+  font-variation-settings: "opsz" 36, "SOFT" 0, "WONK" 0;
+}
+
+.clients-band .section-heading h2 span {
+  max-width: 100%;
 }
 
 .clients-band .sector-chips {
@@ -1541,7 +1588,7 @@ body:has([data-scene]) .brand img {
 }
 
 .clients-band .sector-chips li {
-  padding: 0 16px 0 0;
+  padding: 0 0.4em 0 0;
   background: none;
   border: 0;
   font-family: var(--display);
@@ -1552,9 +1599,8 @@ body:has([data-scene]) .brand img {
   color: var(--ink);
 }
 
-.clients-band .sector-chips li + li::before {
-  content: "/";
-  margin-right: 14px;
+.clients-band .sector-chips li:not(:last-child)::after {
+  content: ",";
   color: #9a7a16;
 }
 
@@ -2917,10 +2963,6 @@ html:not(.js) .dossier-panel[hidden] {
     gap: 10px;
   }
 
-  .header-call span {
-    display: none;
-  }
-
   .nav-list > li > a,
   .nav-parent {
     padding: 10px 6px;
@@ -3164,6 +3206,22 @@ html:not(.js) .dossier-panel[hidden] {
     max-width: 300px;
   }
 
+  .leader-record {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 0;
+  }
+
+  .leader-record li,
+  .leader-record li + li {
+    padding: 0 16px 0 0;
+    border-left: 0;
+  }
+
+  .leader-record li:nth-child(even) {
+    padding-left: 16px;
+    border-left: 1px solid var(--rule);
+  }
+
   .page-aside {
     position: static;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -3288,10 +3346,6 @@ html:not(.js) .dossier-panel[hidden] {
   }
 
   .brand img {
-    width: 60px;
-  }
-
-  body:has([data-scene]) .brand img {
     width: 72px;
   }
 
@@ -3473,6 +3527,12 @@ html:not(.js) .dossier-panel[hidden] {
 .reach a {
   border: 1px solid rgba(214, 200, 170, 0.22);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.reach a.reach-call {
+  gap: 8px;
+  letter-spacing: 0.04em;
+  text-transform: none;
 }
 
 .reach a.reach-wa {

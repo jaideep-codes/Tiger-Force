@@ -250,7 +250,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Three Divisions',
+        heading: 'Three Wings',
         blocks: [
           {
             kind: 'list',
@@ -542,12 +542,17 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'It is a privilege to present Tiger Force Group, and to thank the clients who have stayed with the company through more than two decades of continuous work.',
-              'The endeavour has been the highest standard in security, housekeeping, and manpower. Clients are partners. The requirement is understood first, then met in the form the site actually needs.',
-              'The client list crosses sectors: LG Electronics India, Videocon, Honda, Shoppers Stop, Paras Hospital, Stellar Gymkhana, Linfox Logistics, and Daikin Air-Conditioning, alongside government and semi-government organisations including Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling, and Aditi Mahavidyalaya.',
-              'Dedicated people cover operations, administration, and HR. Delivery is on time. The service is monitored. A professional survey comes before personnel are placed, and senior operational staff stay at the client’s location in the early days so the environment and the procedures settle.',
-              'The approach with clients and with staff has been an honest one. That is what has distinguished the company. Personnel are paid on time. Their welfare is part of the work. Many of the officers come from an army background. The security personnel are the strength of the company.',
-              'We look forward to you as a client.',
+              'It gives me a great sense of pride and pleasure to present Tiger Force Group. At the outset, I would like to thank all our esteemed clients for their continuous support over the past nineteen years — two decades.',
+              'It has been our continuous endeavour to achieve the highest standards, and the best quality of service, in security, housekeeping and manpower.',
+              'It is our ethos to work as teammates and loyal business partners with all our clients. Understanding the requirement of the client is foremost in our mind, and we cater to their customised demand.',
+              'We have consistently given our clients the best of our services in security, housekeeping and manpower. It is our proud privilege to have many prestigious and distinguished clients, covering every vertical and sector in these fields.',
+              'Our clients include LG Electronics India Pvt. Ltd., Videocon, Honda, Shoppers Stop, Paras Hospital, Sheraton New Delhi Hotel, Stellar Gymkhana, Linfox Logistics India Pvt. Ltd. and Daikin Air-Conditioning India Pvt. Ltd., as well as government and semi-government organisations such as Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling and Aditi Mahavidyalaya, to name a few.',
+              'We have a team of dedicated, well-trained professionals catering to the operational, administration, HR and other needs of our clients.',
+              'We believe in timely delivery, value for money and constant monitoring of our services. We first understand the client’s requirement, then carry out a professional security survey, before placing our personnel. We always place our senior operational team at the client location in the initial stages, so that the environment, process and procedures in security, housekeeping and manpower can settle.',
+              'We have always followed an honest approach with our clients as well as with our staff and personnel. That is what has paid us, and made us stand apart.',
+              'We take pride in the welfare and wellbeing of our personnel, and we always pay them on time. Our security personnel are our strength.',
+              'We have a team of highly trained officers and staff, many of them from an army background.',
+              'We look forward to you as our valued client.',
             ],
           },
         ],
@@ -656,7 +661,7 @@ export const articles: Article[] = [
             paragraphs: [
               'Tiger Force Security Services fields guarding personnel who are motivated, alert, and trained for the requirement in front of them. The company is registered with the Directorate General Resettlement, Ministry of Defence, New Delhi.',
               'Security has been provided to government organisations including Doordarshan, All India Radio, Indian Oil Corporation, and MTNL, and to companies including LG Electronics, Shoppers Stop, Ambience Facilities, JM Morgan Financial Services, Paras Hospital, DLF Services, Videocon, Fortis Escorts Hospital in Jaipur, Stellar Gymkhana, Honda Logistics, C&C Constructions, Daikin, ILJIN Electronics, Army College of Medical Sciences, Moserbaer, Hindustan Times, the Indian Coast Guard, Ambedkar University, the Institute of Chartered Accountants of India, and Jamia Millia Islamia.',
-              'The division is headed by Col K. K. Nanda (Retd), a security auditor and consultant whose work has been called on by multinational companies. Industrial houses, five-star hotels, hospitals, corporate offices, and residential complexes are covered by experienced, trained staff.',
+              'The wing is headed by Col K. K. Nanda (Retd), a security auditor and consultant whose work has been called on by multinational companies. Industrial houses, five-star hotels, hospitals, corporate offices, and residential complexes are covered by experienced, trained staff.',
             ],
           },
         ],
@@ -806,7 +811,7 @@ export const articles: Article[] = [
             kind: 'prose',
             paragraphs: [
               'Event security runs from the day infrastructure is laid down through the close of the event, including escort of guests and hosts. Assignments have included JCK, Bridal Asia, a B.A. fashion show, Bride and Groom shows, an art and design show, an Indian Oil loud show, the India Gold Fair, a motor car rally, Petrotech Asia — 120 guards across four days — and the Amway Show in 2011.',
-              'The division also provides security cover for VIPs and night patrol.',
+              'The wing also provides security cover for VIPs and night patrol.',
             ],
           },
         ],

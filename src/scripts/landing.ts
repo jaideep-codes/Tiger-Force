@@ -237,7 +237,7 @@ function bindNeed(signal: AbortSignal) {
       } catch (reason) {
         const text = reason instanceof Error ? reason.message : 'The enquiry could not be sent.';
         error.innerHTML = '';
-        error.append(`${text} Please call +91 98183 31636 or `);
+        error.append(`${text} Please call +91 9818331636 or `);
         const link = document.createElement('a');
         link.href = `${section.dataset.whatsapp}?text=${encodeURIComponent(`Hello Tiger Force, I need ${readable.toLowerCase()} services. ${lines.slice(1).join('. ')}`)}`;
         link.target = '_blank';
@@ -523,7 +523,7 @@ function bindVoices(
     }
   };
 
-  /* "You can be next": fixed overlay with service picks, once per page load on the reviews. */
+  /* The next letter: a blank review signed "You", once per page load on the reviews. */
   const invite = (() => {
     const box = section.querySelector<HTMLElement>('[data-voice-invite]');
     const home = box?.parentElement;

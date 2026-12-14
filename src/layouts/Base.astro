@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PhoneIcon from '../components/PhoneIcon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { ClientRouter } from 'astro:transitions';
 import { getSite } from '../lib/store';
@@ -73,7 +74,7 @@ const business = {
         window.setTimeout(reveal, 1200);
       }
     </script>
-    <ClientRouter />
+    <ClientRouter fallback="none" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -84,7 +85,7 @@ const business = {
     </main>
     <Footer />
     <div class="reach">
-      <a href="tel:+919818331636">Call +91 9818331636</a>
+      <a class="reach-call" href="tel:+919818331636"><PhoneIcon />+91 9818331636</a>
       <a class="reach-wa" href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp</a>
     </div>
     <script>
@@ -303,7 +304,7 @@ const business = {
         }
 
         tl.from(banner.querySelector('.banner-title > span'), { yPercent: 115, duration: 0.9, ease: 'power4.out' }, 0.08)
-          .from(banner.querySelector('.crumbs'), { autoAlpha: 0, y: 14, duration: 0.5 }, 0.28)
+          .from(banner.querySelector('.crumbs'), { y: 14, duration: 0.5, clearProps: 'transform' }, 0.28)
           .from(banner.querySelector('.banner-lede'), { autoAlpha: 0, y: 22, duration: 0.65 }, 0.42)
           .from(
             banner.querySelector('.banner-crest'),
@@ -580,11 +581,35 @@ const business = {
         });
       }
 
-      document.addEventListener('astro:before-preparation', () => sweepRule(true));
+      // Chrome waits for the current CSS animation iteration before it will
+      // snapshot the page for a view transition. The logo strips run for 40–72s,
+      // so a click looks like it did nothing. Cancel those animations first.
+      function releaseInfiniteMotion() {
+        for (const animation of document.getAnimations()) {
+          const effect = animation.effect;
+          const target = effect && 'target' in effect ? effect.target : null;
+          if (!(target instanceof Element)) continue;
+          const pseudo = effect && 'pseudoElement' in effect ? effect.pseudoElement : null;
+          let count = '';
+          try {
+            count = getComputedStyle(target, pseudo ?? undefined).animationIterationCount;
+          } catch {
+            continue;
+          }
+          if (count === 'infinite') animation.cancel();
+        }
+      }
+
+      document.addEventListener('astro:before-preparation', () => {
+        releaseInfiniteMotion();
+        sweepRule(true);
+      });
       document.addEventListener('astro:before-swap', teardown);
 
       function boot() {
         document.documentElement.classList.remove('is-ready');
+        // Home links should open the top of the homepage, not a restored mid-page scroll.
+        if ((location.pathname === '/' || location.pathname === '') && !location.hash) window.scrollTo(0, 0);
         sweepRule(false);
         try {
           bindMotion();
