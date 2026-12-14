@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import ArticleBlocks from '../components/ArticleBlocks.astro';
 import SecurityDossier from '../components/SecurityDossier.astro';
+import ManpowerDossier from '../components/ManpowerDossier.astro';
 import PageCoda from '../components/PageCoda.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
 import StrengthStar from '../components/StrengthStar.astro';
@@ -32,6 +33,8 @@ const tone = isService ? article.slug : 'group';
     <article class="prose">
       {article.slug === 'security' ? (
         <SecurityDossier />
+      ) : article.slug === 'manpower' ? (
+        <ManpowerDossier />
       ) : (
         <>
           {article.image && (
@@ -66,7 +69,7 @@ const tone = isService ? article.slug : 'group';
       </nav>
       <div class="aside-card">
         <h2>Reach To Us</h2>
-        <p>Please leave your contact details here.</p>
+        <p>Please leave your contact details at this number.</p>
         <a class="aside-phone" href="tel:+919818331636">
           <PhoneIcon />
           +91 9818331636

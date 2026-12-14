@@ -3,7 +3,7 @@
    call-to-action strip. It stops short pages (Vision, Gallery…) from ending on a blank gap. */
 import PhoneIcon from './PhoneIcon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { getSite } from '../lib/store';
+import { whatsappLink } from '../data/site';
 import { responsive } from '../lib/images';
 
 export type CodaPage = { href: string; title: string; lede: string; image?: string; portrait?: boolean };
@@ -17,10 +17,7 @@ interface Props {
 }
 
 const { current, pages, group } = Astro.props;
-const site = await getSite();
-const phone = site.phones[0] ?? '';
-const phoneDigits = phone.replace(/\D/g, '');
-const whatsapp = `https://wa.me/${phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits}`;
+const whatsapp = whatsappLink();
 
 const index = pages.findIndex((page) => page.href === current);
 const at = (offset: number) => pages[(index + offset + pages.length) % pages.length];
@@ -55,7 +52,7 @@ if (index !== -1 && pages.length > 1) {
                 {label === 'Next' && <span aria-hidden="true">→</span>}
               </span>
               <span class="coda-door-title">{page.title}</span>
-              <span class="coda-door-lede">{page.lede}</span>
+              {page.lede && <span class="coda-door-lede">{page.lede}</span>}
             </span>
           </a>
         ))}
@@ -74,11 +71,9 @@ if (index !== -1 && pages.length > 1) {
         <a class="coda-cta-link" href="tel:+919818331636">
           <PhoneIcon /> +91 9818331636
         </a>
-        {phoneDigits && (
-          <a class="coda-cta-link" href={whatsapp} target="_blank" rel="noopener">
-            <WhatsAppIcon /> WhatsApp
-          </a>
-        )}
+        <a class="coda-cta-link" href={whatsapp} target="_blank" rel="noopener">
+          <WhatsAppIcon /> WhatsApp
+        </a>
       </div>
     </div>
   </div>

@@ -15,7 +15,7 @@ const sample = () => ({
 test('defaults match the shipped clients page and stay valid', () => {
   const clients = defaultClients();
   assert.equal(clients.title, 'Our clients');
-  assert.equal(clients.count, 102);
+  assert.equal(clients.count, 100);
   assert.equal(clients.logos.length, clientLogos.length);
   assert.equal(clients.letters.length, clientLetters.length);
   assert.equal(clients.surveys.length, surveyAssignments.length);

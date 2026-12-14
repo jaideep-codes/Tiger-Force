@@ -1,9 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
+import PhoneIcon from '../components/PhoneIcon.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { whatsappDisplay, whatsappLink } from '../data/site';
 import { getSite } from '../lib/store';
 
 const site = await getSite();
+const featuredDigits = '9818331636';
+const whatsappHref = whatsappLink();
+
+function digitsOf(phone: string) {
+  const digits = phone.replace(/\D/g, '');
+  return digits === '9266972224' ? featuredDigits : digits;
+}
 ---
 
 <Base title="Contact" description="Contact Tiger Force Group in Delhi, Gurgaon, Noida and Neemrana by phone, email or enquiry form.">
@@ -59,9 +69,24 @@ const site = await getSite();
     <div class="contact-info">
       <div class="info-block">
         <h2>Call</h2>
-        {site.phones.map((phone) => (
-          <a class="info-big" href={`tel:+91${phone.replace(/^0/, '')}`}>{phone}</a>
-        ))}
+        {site.phones.map((phone) => {
+          const digits = digitsOf(phone);
+          const tel = `tel:+91${digits.replace(/^0/, '')}`;
+          const display = digits.length === 10 ? `+91 ${digits}` : digits;
+          return (
+            <a class="info-big" href={tel}>
+              <PhoneIcon />
+              <span>{display}</span>
+            </a>
+          );
+        })}
+      </div>
+      <div class="info-block">
+        <h2>WhatsApp</h2>
+        <a class="info-big info-wa" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+          <WhatsAppIcon />
+          <span>{whatsappDisplay}</span>
+        </a>
       </div>
       <div class="info-block">
         <h2>Email</h2>

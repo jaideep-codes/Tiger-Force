@@ -1,0 +1,54 @@
+---
+import { responsive } from '../lib/images';
+
+const areas = [
+  'Food and Beverage Service',
+  'Reception desk Service',
+  'IT desk Solutions',
+  'Back-office Staff',
+  'Accounts Executives',
+  'Receptionists',
+  'Call Centre Solutions',
+];
+---
+
+<div class="crew">
+  <figure class="prose-figure" data-reveal="wipe">
+    <img
+      {...responsive('/media/manpower-front.jpg', '(max-width: 800px) 100vw, 760px')}
+      alt="Young Tiger Force staff in housekeeping, construction, warehouse, factory and reception roles."
+    />
+  </figure>
+
+  <section class="guard-lead crew-lead" data-reveal>
+    <figure class="guard-portrait">
+      <img
+        {...responsive('/media/team/aditya-nanda.jpg', '160px')}
+        alt="Mr. Aditya Nanda, head of Tiger Force Manpower Services."
+      />
+    </figure>
+    <div>
+      <p class="eyebrow">Headed by</p>
+      <h2>Mr. Aditya Nanda</h2>
+      <p>
+        Under the kind guidance of Col. K. K. Nanda (Retd.), Tiger Force Manpower Services wing is headed by Mr. Aditya
+        Nanda, who specialises in the hospitality industry.
+      </p>
+    </div>
+  </section>
+
+  <section class="crew-aim" data-reveal>
+    <p class="eyebrow">Tiger Force Manpower Solutions</p>
+    <p>
+      Tiger Force Manpower Solutions provides talent-driven outsourcing of sales and operation for your organisation.
+      The aim is to enhance productivity while reducing the cost in the ever-demanding business world.
+    </p>
+  </section>
+
+  <section class="crew-areas" data-reveal>
+    <h2>We specialise in providing manpower solutions in the given areas</h2>
+    <ul class="checks">
+      {areas.map((area) => <li>{area}</li>)}
+    </ul>
+  </section>
+</div>

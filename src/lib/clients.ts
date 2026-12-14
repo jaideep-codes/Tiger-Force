@@ -43,7 +43,7 @@ export function defaultClients(): ClientsContent {
   return {
     title: 'Our clients',
     lede: 'Government organisations, universities, hospitals, hotels, manufacturers and logistics companies.',
-    count: 102,
+    count: 100,
     logos: clientLogos.map(({ name, src }) => ({ name, src })),
     letters: clientLetters.map(({ client, quote }) => ({ client, quote })),
     surveys: [...surveyAssignments],

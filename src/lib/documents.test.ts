@@ -28,7 +28,7 @@ const sample = () => ({
 test('defaults match the shipped documents page and stay valid', () => {
   const documents = defaultDocuments();
   assert.equal(documents.title, 'Documents');
-  assert.equal(documents.lede, 'The group profile, to read online or download.');
+  assert.equal(documents.lede, '');
   assert.deepEqual(documents.items, [
     {
       title: 'Group profile',
@@ -157,7 +157,7 @@ test('showcase door uses the saved documents page', () => {
   assert.equal(pages[0].title, 'Gallery');
   assert.equal(pages[0].lede, 'Teams');
   assert.equal(pages[1].title, 'Documents');
-  assert.equal(pages[1].lede, 'The group profile, to read online or download.');
+  assert.equal(pages[1].lede, '');
   assert.equal(pages[1].image, SHIPPED_COVER);
   assert.equal(pages[1].portrait, true);
 

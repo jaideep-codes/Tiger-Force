@@ -1,13 +1,9 @@
 ---
-import { aboutLinks, serviceLinks } from '../data/site';
-import { getSite } from '../lib/store';
+import { aboutLinks, serviceLinks, whatsappLink } from '../data/site';
 import PhoneIcon from './PhoneIcon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 
-const site = await getSite();
-const phoneDigits = (site.phones[0] ?? '').replace(/\D/g, '');
-const phoneE164 = phoneDigits.length === 10 ? `+91${phoneDigits}` : `+${phoneDigits}`;
-const whatsapp = `https://wa.me/${phoneE164.replace('+', '')}`;
+const whatsapp = whatsappLink();
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (path === href ? 'page' : undefined);
 const inGroup = (links: { href: string }[]) => links.some((link) => link.href === path);

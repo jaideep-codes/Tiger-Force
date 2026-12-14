@@ -50,7 +50,7 @@ function coverSrcOk(src: string) {
 export function defaultDocuments(): DocumentsContent {
   return {
     title: 'Documents',
-    lede: 'The group profile, to read online or download.',
+    lede: '',
     items: [
       {
         title: 'Group profile',
@@ -81,7 +81,7 @@ export function parseDocuments(input: unknown): DocumentsContent | string {
   if (!title || title.length > DOCUMENT_LIMITS.title) {
     return `Add a page title, up to ${DOCUMENT_LIMITS.title} characters.`;
   }
-  if (!lede || lede.length > DOCUMENT_LIMITS.lede) {
+  if (lede.length > DOCUMENT_LIMITS.lede) {
     return `Add an introduction, up to ${DOCUMENT_LIMITS.lede} characters.`;
   }
   if (!Array.isArray(body.items)) return 'Documents are missing.';

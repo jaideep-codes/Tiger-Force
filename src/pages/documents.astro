@@ -13,7 +13,7 @@ const gallery = await getGallery();
 const pages = applyGalleryShowcase(applyDocumentShowcase(showcasePages, documents), gallery);
 ---
 
-<Base title={documents.title} description={documents.lede}>
+<Base title={documents.title} description={documents.lede || 'Management certificates for quality, safety, environment and social accountability.'}>
   <PageBanner title={documents.title} lede={documents.lede} current="Documents" />
   <div class="page-wide">
     {documents.items.length === 0 ? (

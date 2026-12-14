@@ -1,15 +1,23 @@
+/** Every WhatsApp link opens this chat. Call buttons stay on the office lines. */
+export const whatsappDigits = '91926697224';
+export const whatsappDisplay = '+91 926697224';
+
+export function whatsappLink(text?: string) {
+  const href = `https://wa.me/${whatsappDigits}`;
+  return text ? `${href}?text=${encodeURIComponent(text)}` : href;
+}
+
 export const site = {
   name: 'Tiger Force Group',
   email: 'info@tigerforcegroup.com',
   emailAlt: 'tigerforce007@yahoo.com',
-  phones: ['9266972224', '01146091507', '9811165954', '01146241507'],
-  phoneDisplay: '9266972224 · 01146091507',
+  phones: ['9818331636', '01146091507', '9811165954', '01146241507'],
+  phoneDisplay: '9818331636 · 01146091507',
   offices: [
     { label: 'Registered And Delhi Office', line: 'K-316, Lado Sarai, New Delhi 110 030' },
-    { label: 'Head Office', line: 'C-1/2796, Sushant Lok-I, Gurgaon, Haryana' },
     { label: 'Gurgaon Office', line: 'GF, Deepak Complex, opposite PNB Bank, Sukhrali, Gurgaon' },
-    { label: 'Noida Office', line: 'Lane 2, near Chhalera, Sector 44, Noida' },
-    { label: 'Rajasthan Office', line: '104, Savera Estate, Sunrise Colony, Molaria, Neemrana, Alwar' },
+    { label: 'Noida Office', line: 'FF-24, Plot No.- 46, Bashir Market, Knowledge Park- 1, Haldona Tugalpur, Greater Noida' },
+    { label: 'Rajasthan Office', line: 'No. 29, Tehsil, Neemrana, Majrakath, Alwar, Rajasthan- 301020' },
   ],
   websites: ['www.tigerforcegroup.com', 'www.tigerforcesecurity.co'],
 };
@@ -21,7 +29,7 @@ export const sectors = [
   'Hotels',
   'Corporates',
   'Logistics and warehouses',
-  'Manufacturing',
+  'Manufacturing units',
   'Residential complexes',
 ] as const;
 
@@ -30,29 +38,28 @@ type Sector = (typeof sectors)[number];
 const clientLogoSectors: [string, Sector[]][] = [
   ['Doordarshan', ['Government institutes']],
   ['Apollo Hospitals', ['Hospitals']],
-  ['Honda', ['Manufacturing', 'Logistics and warehouses']],
-  ['LG Electronics', ['Manufacturing', 'Logistics and warehouses']],
+  ['Honda', ['Manufacturing units', 'Logistics and warehouses']],
+  ['LG Electronics', ['Manufacturing units', 'Logistics and warehouses']],
   ['All India Radio', ['Government institutes']],
-  ['Ceekay Daikin', ['Manufacturing']],
+  ['Ceekay Daikin', ['Manufacturing units']],
   ['MTNL', ['Government institutes']],
   ['JCK New Delhi', ['Corporates']],
   ['Indian Oil', ['Government institutes']],
-  ['ILJIN Electronics', ['Manufacturing']],
+  ['ILJIN Electronics', ['Manufacturing units']],
   ['Paras Hospitals', ['Hospitals']],
-  ['Datagen Power Systems', ['Manufacturing']],
-  ['Secure Meters', ['Manufacturing']],
+  ['Datagen Power Systems', ['Manufacturing units']],
+  ['Secure Meters', ['Manufacturing units']],
   ['Shoppers Stop', ['Retail']],
-  ['Videocon', ['Manufacturing']],
-  ['Gold Star Filters', ['Manufacturing']],
-  ['Dixon Technologies', ['Manufacturing']],
+  ['Videocon', ['Manufacturing units']],
+  ['Gold Star Filters', ['Manufacturing units']],
   ['Fortis', ['Hospitals']],
-  ['House of Pearl', ['Manufacturing']],
-  ['Moser Baer', ['Manufacturing']],
+  ['House of Pearl', ['Manufacturing units']],
+  ['Moser Baer', ['Manufacturing units']],
   ['Shoppers Stop', ['Retail']],
   ['Delex Cargo', ['Logistics and warehouses']],
   ['Van Heusen', ['Retail']],
   ['Unitech', ['Residential complexes']],
-  ['Kapcones', ['Manufacturing']],
+  ['Kapcones', ['Manufacturing units']],
   ['Quantum Solutions', ['Corporates']],
   ['Agility Logistics', ['Logistics and warehouses']],
   ['Institute of Chartered Accountants of India', ['Government institutes']],
@@ -63,7 +70,7 @@ const clientLogoSectors: [string, Sector[]][] = [
   ['National Institute of Open Schooling', ['Government institutes']],
   ['Army College of Medical Sciences', ['Government institutes', 'Hospitals']],
   ['ITC Hotels', ['Hotels']],
-  ['Daikin', ['Manufacturing']],
+  ['Daikin', ['Manufacturing units']],
   ['Government of Karnataka', ['Government institutes']],
   ['Aditi Mahavidyalaya', ['Government institutes']],
   ['NSIC', ['Government institutes']],
@@ -196,8 +203,8 @@ export const showcasePages = [
   {
     href: '/documents',
     title: 'Documents',
-    lede: 'The group profile, to read online or download.',
-    image: '/media/docs/group-profile-cover.jpg',
+    lede: '',
+    image: '/media/docs/iso-9001-2015-cover.jpg',
     portrait: true,
   },
 ];
@@ -242,7 +249,7 @@ export const articles: Article[] = [
             kind: 'prose',
             paragraphs: [
               'We take pleasure in introducing you to TIGER FORCE GROUP, which offers you highly motivated, alert, responsible and efficient personnel specially trained to meet your security, housekeeping and manpower requirements along with other solutions.',
-              'We are a well-recognized licensed, registered company and are also registered with DGR (Directorate General Resettlement, Ministry of Defence, New Delhi). We have been continuously and competently providing the best of our services in the field of Security, Housekeeping and Manpower to a number of Govt./ Semi Govt./ Corporates and Multi National Organizations. We have been providing security services to a number of Govt./semi Govt. organizations like Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia University, Institute of Chartered Accountants of India, National Small Industries Corporation Ltd., National Institute of Open Schooling, Aditi Mahavidyalaya etc. and to other prestigious companies like LG Electronics India Pvt Ltd., Videocon, Honda, Shoppers Stop, Paras Hospital, Sheraton New Delhi Hotel, Stellar Gymkhana, Linfox Logistics India Pvt Ltd, Daikin Air-Conditioning India Pvt Ltd etc.',
+              'We are a well-recognized licensed, registered company and are also registered with DGR (Directorate General Resettlement, Ministry of Defence, New Delhi). We have been continuously and competently providing the best of our services in the field of Security, Housekeeping and Manpower to a number of Govt./ Semi Govt./ Corporates and Multi National Organizations. We have been providing security services to a number of Govt./semi Govt. organizations like Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia University, Institute of Chartered Accountants of India, National Small Industries Corporation Ltd., National Institute of Open Schooling, Aditi Mahavidyalaya etc. and to other prestigious companies like LG Electronics India Pvt Ltd., Videocon, Honda, Shoppers Stop, Paras Hospital, Stellar Gymkhana, Linfox Logistics India Pvt Ltd, Daikin Air-Conditioning India Pvt Ltd etc.',
               'Our clients also include a large number of industrial houses, five-star hotels, hospitals, corporate houses, educational institutes and residential complexes, being taken care of through a team of experienced and well-trained staff.',
               'Our customers form the most important part of our business. Customer satisfaction and customer delight is our key objective.',
             ],
@@ -526,7 +533,7 @@ export const articles: Article[] = [
               'It has been our continuous endeavour to achieve the highest standards, and the best quality of service, in security, housekeeping and manpower.',
               'It is our ethos to work as teammates and loyal business partners with all our clients. Understanding the requirement of the client is foremost in our mind, and we cater to their customised demand.',
               'We have consistently given our clients the best of our services in security, housekeeping and manpower. It is our proud privilege to have many prestigious and distinguished clients, covering every vertical and sector in these fields.',
-              'Our clients include LG Electronics India Pvt. Ltd., Videocon, Honda, Shoppers Stop, Paras Hospital, Sheraton New Delhi Hotel, Stellar Gymkhana, Linfox Logistics India Pvt. Ltd. and Daikin Air-Conditioning India Pvt. Ltd., as well as government and semi-government organisations such as Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling and Aditi Mahavidyalaya, to name a few.',
+              'Our clients include LG Electronics India Pvt. Ltd., Videocon, Honda, Shoppers Stop, Paras Hospital, Stellar Gymkhana, Linfox Logistics India Pvt. Ltd. and Daikin Air-Conditioning India Pvt. Ltd., as well as government and semi-government organisations such as Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling and Aditi Mahavidyalaya, to name a few.',
               'We have a team of dedicated, well-trained professionals catering to the operational, administration, HR and other needs of our clients.',
               'We believe in timely delivery, value for money and constant monitoring of our services. We first understand the client’s requirement, then carry out a professional security survey, before placing our personnel. We always place our senior operational team at the client location in the initial stages, so that the environment, process and procedures in security, housekeeping and manpower can settle.',
               'We have always followed an honest approach with our clients as well as with our staff and personnel. That is what has paid us, and made us stand apart.',
@@ -650,46 +657,42 @@ export const articles: Article[] = [
     slug: 'housekeeping',
     title: 'Housekeeping Services',
     kicker: 'Housekeeping Services',
-    lede: 'Custom housekeeping for offices, hospitals, hotels, industrial units, warehouses and public areas, with the right chemical for every surface.',
+    lede: 'Customised and integrated housekeeping services at an affordable price.',
     description:
-      'Tiger Force Housekeeping: offices, hospitals, hotels, public areas, industrial units, malls, IT parks, and warehouses.',
-    image: '/media/gallery/housekeeping-team.jpg',
-    imageAlt: 'The Tiger Force housekeeping team in uniform, on a black background.',
+      'Tiger Force Housekeeping Services offers customised and integrated housekeeping at an affordable price for offices, hospitals, hotels, public areas, factories, shopping malls, IT parks and warehouses.',
+    image: '/media/housekeeping-staff.jpg',
+    imageAlt: 'Tiger Force housekeeping staff in navy uniform cleaning an office lobby.',
     sections: [
       {
         blocks: [
           {
             kind: 'prose',
             paragraphs: [
-              'Tiger Force Housekeeping Services offers integrated and customised services to clients seeking increased business value. It brings innovative mechanised technology and the highest degree of capability, competence, and commitment, at a price the site can sustain.',
-              'It is committed to quality service for a large customer base and firmly believes in good hygiene. The workspace is kept safe and healthy, so that employees, customers, and visitors have a hygienic environment, and machines are used for proper and speedier cleaning. Chemicals used in building maintenance can harm building systems and finishes, and different surfaces need specific chemicals. The wrong chemical can damage an expensive surface, so green housekeeping techniques are used.',
+              'Tiger Force Housekeeping Services offers customised and integrated housekeeping services to its clients at an affordable price.',
+              'We maintain a safe and healthy workspace to ensure that employees, customers, and visitors have a hygienic and safe environment.',
+              'We use technology and machines to ensure proper and speedier cleaning.',
+              'We also understand that different surfaces need different chemicals, and the use of the wrong chemicals can damage expensive surfaces.',
             ],
-          },
-          {
-            kind: 'figure',
-            src: '/media/housekeeping-hospital.jpg',
-            alt: 'Housekeeping staff mopping a hospital corridor.',
-            wide: true,
           },
         ],
       },
       {
-        heading: 'How The Service Is Held',
+        heading: 'USP of Tiger Force Housekeeping',
         blocks: [
           {
             kind: 'list',
             items: [
-              'Commercial cleaning is tailored. An office, a ward, and a factory floor are not the same brief.',
-              'The company works in an environment-friendly way.',
-              'The expectation to beat is the client’s, not an internal checklist alone.',
-              'Staff are trained again after the specific gap is identified.',
-              'Sites are audited, with a relationship manager assigned.',
+              'Every industry is different and that is why we tailor our commercial cleaning services to fit your needs.',
+              'We are an environment friendly company.',
+              'We believe in exceeding customer expectations.',
+              'We believe in constant training of our staff after identification of specific training needs.',
+              'We do frequent audits and have dedicated relationship managers for various sites.',
             ],
           },
         ],
       },
       {
-        heading: 'Sectors We Cater To',
+        heading: 'We Cater to the Following Sectors',
         blocks: [
           {
             kind: 'list',
@@ -697,67 +700,11 @@ export const articles: Article[] = [
               'Offices',
               'Hospitals',
               'Hotels',
-              'Public areas',
-              'Industrial units',
-              'Shopping malls',
-              'IT parks',
+              'Public Areas',
+              'Factories',
+              'Shopping Malls',
+              'IT Parks',
               'Warehouses',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Our Approach',
-        blocks: [
-          {
-            kind: 'list',
-            items: [
-              'Provide the highest quality cleaning, delivered in a safe, professional, considerate, and harmonious manner.',
-              'Provide a safe and secure working environment, and monitor the health of every employee.',
-              'Carry out all activities in a sustainable and environmentally conscientious manner.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Our Services',
-        blocks: [
-          {
-            kind: 'defs',
-            items: [
-              {
-                title: 'Residential',
-                text: 'House cleaning, carpet cleaning, sofa cleaning, bathroom cleaning, apartment maintenance, and servant maid services.',
-              },
-              {
-                title: 'Construction',
-                text: 'New building cleaning, portion-wise cleaning, remodelled constructions, construction debris, window cleaning, and marble and tile cleaning.',
-              },
-              {
-                title: 'Commercial',
-                text: 'Corporate offices, hotels and restaurants, shopping malls, guest houses, educational institutes, IT parks, warehouses, commercial establishments, and office chair and carpet cleaning.',
-              },
-              {
-                title: 'Industrial',
-                text: 'Storage tank cleaning, non-toxic product removal, turnaround service, vacuuming, equipment cleaning, ventilation cleaning and maintenance, factory floor maintenance, sludge removal, and other industrial cleaning.',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Key Services Portfolio',
-        blocks: [
-          {
-            kind: 'list',
-            items: [
-              'Janitorial services and supplies',
-              'State-of-the-art cleaning machinery',
-              'Office support, mail room, and reprographics',
-              'Pantry management',
-              'Integrated pest control management',
-              'Physical housekeeping',
-              'Front office and console management',
             ],
           },
         ],
@@ -768,53 +715,36 @@ export const articles: Article[] = [
     slug: 'manpower',
     title: 'Manpower Solutions',
     kicker: 'Manpower Solutions',
-    lede: 'Front-Office, Hospitality And Back-Office Staff, Matched To The Organisation.',
+    lede: 'Talent-driven outsourcing of sales and operation, to enhance productivity while reducing the cost.',
     description:
-      'Tiger Force Manpower Solutions: food and beverage, reception, IT desk, back office, accounts, and call centre staff.',
+      'Tiger Force Manpower Solutions, headed by Mr. Aditya Nanda under the guidance of Col. K. K. Nanda (Retd.). Food and beverage, reception, IT desk, back office, accounts and call centre.',
     image: '/media/manpower-front.jpg',
-    imageAlt: 'Tiger Force manpower staff: reception, office, and back-office employees.',
+    imageAlt: 'Young Tiger Force staff in housekeeping, construction, warehouse, factory and reception roles.',
     sections: [
       {
         blocks: [
           {
             kind: 'prose',
             paragraphs: [
-              'Tiger Force Manpower Solutions provides talent-driven outsourcing of sales and operations for your organisation. The aim is to enhance productivity while reducing the cost in an ever-demanding business world.',
+              'Under the kind guidance of Col. K. K. Nanda (Retd.), Tiger Force Manpower Services wing is headed by Mr. Aditya Nanda, who specialises in the hospitality industry.',
+              'Tiger Force Manpower Solutions provides talent-driven outsourcing of sales and operation for your organisation. The aim is to enhance productivity while reducing the cost in the ever-demanding business world.',
             ],
           },
         ],
       },
       {
-        heading: 'We Specialise In Manpower For',
+        heading: 'We specialise in providing manpower solutions in the given areas',
         blocks: [
           {
             kind: 'list',
             items: [
-              'Reception desk service',
-              'IT desk solutions',
-              'Back-office staff',
-              'Accounts executives',
+              'Food and Beverage Service',
+              'Reception desk Service',
+              'IT desk Solutions',
+              'Back-office Staff',
+              'Accounts Executives',
               'Receptionists',
-              'Call centre solutions',
-              'Food and beverage service',
-              'Kitchen stewarding',
-              'Computer operators',
-            ],
-          },
-          {
-            kind: 'prose',
-            paragraphs: ['And many more, matched to the requirement of the organisation.'],
-          },
-        ],
-      },
-      {
-        heading: 'About The Leadership',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'Mr. Aditya Nanda, Executive Director of Tiger Force Group, leads the manpower wing under the guidance of Col K. K. Nanda (Retd). He brings over 25 years across hospitality, sales, and service operations.',
-              'His earlier roles with InterContinental Hotels, DLF Limited, and ITC Hotels Limited shaped a customer-centric approach to business development and commercial operations. He holds a B.Com from Delhi University, a Hotel Management qualification from IHM Jaipur, and a postgraduate Business Management qualification from NIILM (Usha Group).',
+              'Call Centre Solutions',
             ],
           },
         ],

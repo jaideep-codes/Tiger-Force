@@ -45,7 +45,6 @@ const uniforms = gallery.photos.filter((shot) => albumOf(shot.src) === 'Uniform'
                   alt={shot.alt}
                   loading="lazy"
                 />
-                <span>{shot.label}</span>
               </button>
             ))}
           </div>
@@ -59,7 +58,6 @@ const uniforms = gallery.photos.filter((shot) => albumOf(shot.src) === 'Uniform'
           {uniforms.map((shot) => (
             <button type="button" class="uniform-shot" data-full={fullSize(shot.src)} data-alt={shot.alt}>
               <img {...responsive(shot.src, '(max-width: 760px) 46vw, 16vw')} alt={shot.alt} loading="lazy" />
-              <span>{shot.label}</span>
             </button>
           ))}
         </div>

@@ -3,13 +3,10 @@
    Step 1 is three photographic doors. The client can add more than one, then continue.
    Step 2 pairs the chosen photos with the form. Sends to /api/enquiry; behaviour lives in src/scripts/landing.ts. */
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { getSite } from '../lib/store';
+import { whatsappLink } from '../data/site';
 import { responsive } from '../lib/images';
 
-const site = await getSite();
-const phoneDigits = (site.phones[0] ?? '').replace(/\D/g, '');
-const phoneE164 = phoneDigits.length === 10 ? `91${phoneDigits}` : phoneDigits;
-const whatsapp = `https://wa.me/${phoneE164}`;
+const whatsapp = whatsappLink();
 
 const services = [
   {
@@ -32,7 +29,7 @@ const services = [
     value: 'Manpower',
     crest: '/media/crest/manpower.webp',
     photo: '/media/manpower-front.jpg',
-    alt: 'Front-office staff for the manpower service',
+    alt: 'Young Tiger Force staff in housekeeping, construction, warehouse and factory roles',
     note: 'Front office, hospitality and back office',
     covers: ['Reception and front office', 'Food and beverage', 'Back office and accounts'],
   },

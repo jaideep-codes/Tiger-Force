@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { ClientRouter } from 'astro:transitions';
+import { whatsappLink } from '../data/site';
 import { getSite } from '../lib/store';
 
 interface Props {
@@ -20,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, origin).href;
 const shareImage = new URL('/media/hero/lobby-inspection.jpg', origin).href;
 const phoneDigits = (site.phones[0] ?? '').replace(/\D/g, '');
 const phoneE164 = phoneDigits.length === 10 ? `+91${phoneDigits}` : `+${phoneDigits}`;
-const whatsapp = `https://wa.me/${phoneE164.replace('+', '')}?text=${encodeURIComponent('Hello Tiger Force, I would like to share a requirement.')}`;
+const whatsapp = whatsappLink('Hello Tiger Force, I would like to share a requirement.');
 const business = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
@@ -369,7 +370,22 @@ const business = {
         }
 
         if (document.querySelector('.clients-page')) {
-          gsap.from('.clients-count', { y: 22, autoAlpha: 0, duration: 0.55, ease: 'power3.out' });
+          gsap.from('.clients-page .clients-intro h2', {
+            y: 22,
+            autoAlpha: 0,
+            duration: 0.7,
+            ease: 'power3.out',
+          });
+          gsap.from('.clients-count', { y: 22, autoAlpha: 0, duration: 0.55, delay: 0.08, ease: 'power3.out' });
+          gsap.from('.clients-page .sector-chips li', {
+            y: 16,
+            autoAlpha: 0,
+            duration: 0.45,
+            stagger: 0.04,
+            delay: 0.16,
+            ease: 'power2.out',
+            clearProps: 'transform',
+          });
           gsap.from('.clients-page .logo-cell', {
             y: 32,
             autoAlpha: 0,
@@ -383,16 +399,17 @@ const business = {
 
           const count = document.querySelector<HTMLElement>('.clients-page [data-count]');
           const total = Number(count?.dataset.count);
+          const suffix = count?.dataset.suffix ?? '';
           if (count && Number.isFinite(total)) {
             const proxy = { n: 0 };
-            count.textContent = '0';
+            count.textContent = `0${suffix}`;
             gsap.to(proxy, {
               n: total,
               duration: 1.4,
               delay: 0.3,
               ease: 'power2.out',
               onUpdate: () => {
-                count.textContent = String(Math.round(proxy.n));
+                count.textContent = `${Math.round(proxy.n)}${suffix}`;
               },
             });
           }

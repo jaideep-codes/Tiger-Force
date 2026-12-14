@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import PageCoda from '../components/PageCoda.astro';
-import { showcasePages } from '../data/site';
+import { sectors, showcasePages } from '../data/site';
 import { applyDocumentShowcase } from '../lib/documents';
 import { applyGalleryShowcase } from '../lib/gallery';
 import { getClients, getDocuments, getGallery } from '../lib/store';
@@ -20,9 +20,21 @@ const pages = applyGalleryShowcase(applyDocumentShowcase(showcasePages, document
   title="Clients"
   description="Organisations served by Tiger Force Group across government, healthcare, hospitality, retail and industry."
 >
-  <PageBanner title={clients.title} lede={clients.lede} current="Clients" />
+  <PageBanner title={clients.title} current="Clients" />
   <div class="page-wide clients-page">
-    <p class="clients-count"><span data-count={clients.count}>{clients.count}</span>+ organisations served</p>
+    <div class="clients-intro">
+      <h2>
+        <span>Trusted By <em>Government,</em></span>
+        <span><em>Semi Government</em></span>
+        <span>And Private Sector</span>
+      </h2>
+      <p class="clients-count">
+        <b data-count={clients.count} data-suffix="+">{clients.count}+</b>
+      </p>
+    </div>
+    <ul class="sector-chips" aria-label="Sectors we serve">
+      {sectors.map((sector) => <li>{sector}</li>)}
+    </ul>
     {run.length > 0 && (
       <div class="logo-run" aria-hidden="true">
         <div class="logo-run-track">

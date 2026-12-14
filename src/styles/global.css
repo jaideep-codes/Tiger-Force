@@ -2577,6 +2577,39 @@ html:not(.js) .dossier-panel[hidden] {
   font-weight: 400;
 }
 
+.crew-lead {
+  align-items: center;
+}
+
+.crew-lead .guard-portrait {
+  margin: 0;
+}
+
+.crew-lead .eyebrow {
+  margin-bottom: 8px;
+}
+
+.crew-lead h2 {
+  margin: 0 0 10px;
+}
+
+.crew-lead p:last-child {
+  margin-bottom: 0;
+}
+
+.crew-aim {
+  margin-top: 40px;
+}
+
+.crew-aim .eyebrow {
+  margin-bottom: 14px;
+}
+
+.crew-areas h2 {
+  margin: 48px 0 18px;
+  font-size: clamp(28px, 2.8vw, 38px);
+}
+
 .prose-figure.is-four-three {
   aspect-ratio: 4 / 3;
 }
@@ -2650,7 +2683,7 @@ html:not(.js) .dossier-panel[hidden] {
   display: flex;
   align-items: flex-end;
   gap: 4px;
-  padding: 12px 8px 0;
+  padding: 12px 8px;
   background: #fff;
   border: 1px solid var(--rule);
   overflow-x: auto;
@@ -2677,17 +2710,6 @@ html:not(.js) .dossier-panel[hidden] {
   height: min(46vh, 460px);
   object-fit: contain;
   object-position: center bottom;
-}
-
-.uniform-shot span {
-  padding: 8px 4px 12px;
-  font-family: var(--label);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--ink);
 }
 
 .photo {
@@ -2721,26 +2743,6 @@ html:not(.js) .dossier-panel[hidden] {
   object-fit: cover;
   object-position: center 32%;
   transition: transform 1.1s var(--ease);
-}
-
-.photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 78%, rgba(8, 11, 16, 0.72));
-}
-
-.photo span {
-  position: absolute;
-  left: 18px;
-  bottom: 16px;
-  z-index: 1;
-  font-family: var(--label);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--white);
 }
 
 .photo:hover img {
@@ -3181,12 +3183,29 @@ html:not(.js) .dossier-panel[hidden] {
   color: var(--gold-ink);
 }
 
-.info-big {
+.info-block a.info-big {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--display);
   font-size: 30px;
   font-weight: 400;
   line-height: 1.2;
   color: var(--ink);
+}
+
+.info-block a.info-big .call-icon,
+.info-block a.info-big .wa-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.info-block a.info-wa .wa-icon {
+  color: var(--whatsapp);
+}
+
+.info-block a.info-wa:hover .wa-icon {
+  color: var(--whatsapp-dark);
 }
 
 /* Responsive */
@@ -4306,4 +4325,92 @@ h3 em,
   .coda-door::after {
     transition: none;
   }
+}
+
+/* Clients page: one trusted-by line, the count, then the sectors once. */
+
+.clients-page {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+
+.clients-page .clients-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 48px;
+  margin-bottom: 22px;
+}
+
+.clients-page .clients-intro h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 14em;
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 600;
+  font-style: normal;
+  font-variation-settings: "opsz" 36, "SOFT" 0, "WONK" 0;
+  line-height: 1.18;
+  letter-spacing: 0.004em;
+}
+
+.clients-page .clients-intro h2 em {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.004em;
+  font-variation-settings: "opsz" 36, "SOFT" 0, "WONK" 0;
+}
+
+.clients-page .clients-count {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.clients-page .clients-count b {
+  font-family: var(--display);
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 400;
+  font-style: italic;
+  font-variation-settings: "opsz" 72;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+}
+
+.clients-page .sector-chips {
+  gap: 8px 0;
+  margin-bottom: 36px;
+}
+
+.clients-page .sector-chips li {
+  padding: 0 0.4em 0 0;
+  background: none;
+  border: 0;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.clients-page .sector-chips li:not(:last-child)::after {
+  content: ",";
+  color: #9a7a16;
+}
+
+.clients-page .sector-chips li:hover {
+  background: none;
+  border-color: transparent;
+  translate: none;
 }
