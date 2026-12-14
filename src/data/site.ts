@@ -230,9 +230,9 @@ export const articles: Article[] = [
     slug: 'brief-profile',
     title: 'About Tiger Force Group',
     kicker: 'Brief Profile',
-    lede: 'Tiger Force Group places trained people into security, housekeeping, and manpower, and stays on the site after they arrive.',
+    lede: 'Licensed security, housekeeping and manpower, registered with the Directorate General Resettlement.',
     description:
-      'Tiger Force Group is a licensed security, housekeeping, and manpower company registered with the Directorate General Resettlement.',
+      'Tiger Force Group offers trained personnel for security, housekeeping and manpower, and is registered with the Directorate General Resettlement, Ministry of Defence.',
     image: '/media/gallery/picture-1.jpg',
     imageAlt: 'Tiger Force guards assembled outdoors for parade.',
     sections: [
@@ -241,10 +241,10 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'Tiger Force Group supplies highly motivated, alert, and responsible people, trained for the post they will actually hold. The company is licensed and registered, and is registered with the Directorate General Resettlement, Ministry of Defence, New Delhi.',
-              'The work runs across government and semi-government offices, corporates, and multinational organisations. PSARA licences cover various states.',
-              'Clients include Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia, the Institute of Chartered Accountants of India, National Small Industries Corporation, the National Institute of Open Schooling, and Aditi Mahavidyalaya. Private clients include LG Electronics India, Videocon, Honda, Shoppers Stop, Paras Hospital, Stellar Gymkhana, Linfox Logistics, and Daikin Air-Conditioning.',
-              'The same standard covers industrial houses, five-star hotels, hospitals, corporate offices, educational institutes, and residential complexes.',
+              'We take pleasure in introducing you to TIGER FORCE GROUP, which offers you highly motivated, alert, responsible and efficient personnel specially trained to meet your security, housekeeping and manpower requirements along with other solutions.',
+              'We are a well-recognized licensed, registered company and are also registered with DGR (Directorate General Resettlement, Ministry of Defence, New Delhi). We have been continuously and competently providing the best of our services in the field of Security, Housekeeping and Manpower to a number of Govt./ Semi Govt./ Corporates and Multi National Organizations. We have been providing security services to a number of Govt./semi Govt. organizations like Doordarshan, Indian Oil Corporation, All India Radio, MTNL, Army College of Medical Sciences, Ambedkar University, Jamia Millia Islamia University, Institute of Chartered Accountants of India, National Small Industries Corporation Ltd., National Institute of Open Schooling, Aditi Mahavidyalaya etc. and to other prestigious companies like LG Electronics India Pvt Ltd., Videocon, Honda, Shoppers Stop, Paras Hospital, Sheraton New Delhi Hotel, Stellar Gymkhana, Linfox Logistics India Pvt Ltd, Daikin Air-Conditioning India Pvt Ltd etc.',
+              'Our clients also include a large number of industrial houses, five-star hotels, hospitals, corporate houses, educational institutes and residential complexes, being taken care of through a team of experienced and well-trained staff.',
+              'Our customers form the most important part of our business. Customer satisfaction and customer delight is our key objective.',
             ],
           },
         ],
@@ -252,6 +252,10 @@ export const articles: Article[] = [
       {
         heading: 'Three Wings',
         blocks: [
+          {
+            kind: 'prose',
+            paragraphs: ['Tiger Force Group has the following three wings:'],
+          },
           {
             kind: 'list',
             items: [
@@ -262,37 +266,14 @@ export const articles: Article[] = [
           },
         ],
       },
-      {
-        heading: 'Training',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'Training is treated as part of the service, not a preface to it. People are trained for the assignment, vetted, and verified by the police before deployment. Specific posts get additional training. Qualified training staff run that work.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Deployment',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'Pre-deployment, deployment, and post-deployment each have a written procedure. A professional survey of the premises comes first, with a written report and recommendations for security and housekeeping.',
-              'Duties and instructions are written for each post. Operational staff supervise by day and by night. The promise is plain: the service that was described is the service that is delivered.',
-            ],
-          },
-        ],
-      },
     ],
   },
   {
     slug: 'vision',
     title: 'Our Vision',
     kicker: 'Vision',
-    lede: 'One Standard At Every Post.',
-    description: 'Tiger Force Group’s vision: one standard at every post, in security, housekeeping and manpower.',
+    lede: 'Touching lives across the globe by providing them quality manpower solutions.',
+    description: 'Tiger Force Group’s vision: touching lives across the globe by providing them quality manpower solutions.',
     image: '/media/gallery/wa.jpg',
     imageAlt: 'A briefing beside trucks at a logistics yard.',
     sections: [
@@ -301,8 +282,7 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'Security, Housekeeping And Manpower Are Held To One Standard. It Is Felt At The Guard On A Hospital Entrance, The Housekeeping Team On A Hotel Floor, And The Desk A Visitor Actually Meets.',
-              'Clients Are Partners. The Requirement Is Met With Trained People, Timely Delivery, And Constant Monitoring.',
+              'Touching lives across the globe by providing them quality manpower solutions.',
             ],
           },
         ],
@@ -313,9 +293,9 @@ export const articles: Article[] = [
     slug: 'mission',
     title: 'Our Mission',
     kicker: 'Mission',
-    lede: 'Tiger Force Group aims to lead in security, housekeeping, and manpower by exceeding what the client expected, and by keeping a workforce worth deploying.',
+    lede: 'Tiger Force Group strives to be number one security, housekeeping and manpower solution provider.',
     description:
-      'The Tiger Force mission: quality manpower, constant improvement, and a workforce that is recruited, trained, and retained.',
+      'Tiger Force Group’s mission: to lead in security, housekeeping and manpower, and to attract, train, retain and develop the best people in the industry.',
     image: '/media/gallery/picture-12.jpg',
     imageAlt: 'A firefighting drill during training.',
     sections: [
@@ -324,8 +304,8 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'The mission is to be the security, housekeeping, and manpower company clients return to — by exceeding expectations and delivering durable value. The means are quality manpower, constant improvement, grass-roots attention to the site, and research that changes the procedure.',
-              'The other half of the mission is the workforce. Tiger Force sets out to attract, train, retain, and develop strong people by giving them a workplace that is disciplined and fair.',
+              'Tiger Force Group strives to be number one security, housekeeping and manpower solution provider by exceeding customer expectations and delivering maximum sustainable stakeholder’s value, through provision of quality manpower solutions, constant innovation, practicing grass root thinking and by coupling knowledge of research and insight.',
+              'We would attract, train, retain and develop the best of human resources available in the industry by offering them a positive nurturing environment.',
             ],
           },
         ],
@@ -337,7 +317,8 @@ export const articles: Article[] = [
     title: 'Our Values',
     kicker: 'Values',
     lede: 'The principles behind how Tiger Force treats its clients, its staff, and every post it covers.',
-    description: 'Tiger Force values: teamwork, response, passion, discipline, trust, value, integrity, research, and custom work.',
+    description:
+      'Tiger Force values: team work, response and care, passion, discipline, trust, value delivery, integrity, respecting research, and flexibility to customize.',
     image: '/media/gallery/picture-20.jpg',
     imageAlt: 'Tiger Force staff at a reception desk.',
     sections: [
@@ -347,40 +328,40 @@ export const articles: Article[] = [
             kind: 'defs',
             items: [
               {
-                title: 'Teamwork',
-                text: 'Ideas move. People cooperate. Internal teams and clients are treated as mates on the same job.',
+                title: 'Team Work',
+                text: 'Exchange of ideas, mutual co-operation and working as team mates with both external and internal customers is our basic ethos.',
               },
               {
-                title: 'Response And Care',
-                text: 'Clients get a fast answer, with respect and attention to what the site actually needs.',
+                title: 'Response & Care',
+                text: 'We respond to our clients with speed, showing mutual respect, concern and empathy.',
               },
               {
                 title: 'Passion',
-                text: 'The work is aimed at a result, including the extra mile when the post requires it.',
+                text: 'We dream & work towards it, even if it means going an extra mile.',
               },
               {
                 title: 'Discipline',
-                text: 'Deadlines are kept. Delivery is on time because the roster says so.',
+                text: 'We adhere strictly to deadlines to ensure timely deliverance.',
               },
               {
                 title: 'Trust',
-                text: 'Clients and employees see a transparent account of what is being done.',
+                text: 'We maintain transparency towards our clients and employees.',
               },
               {
-                title: 'Value',
-                text: 'More of the service, at a fair cost, with the next improvement anticipated rather than requested.',
+                title: 'Value Delivery',
+                text: 'We strive in exceeding customer expectation by providing more benefits at less cost, anticipating the innovation required and by behaving pro actively.',
               },
               {
                 title: 'Integrity',
-                text: 'Decisions and actions stay honest toward every person they affect.',
+                text: 'We constantly ensure an honest approach towards every one and our decisions and actions are fair.',
               },
               {
-                title: 'Research',
-                text: 'Procedures are revised against what is changing in security, housekeeping, and manpower.',
+                title: 'Respecting Research',
+                text: 'We strive hard constantly to research and improve our system by keeping in touch with the latest developments happening in the field of security, housekeeping and manpower services.',
               },
               {
-                title: 'Custom Work',
-                text: 'A hospital, a warehouse, and a hotel do not get the same written order. The solution is built for the site.',
+                title: 'Flexibility to Customize',
+                text: 'We believe in giving specialized solution in accordance to the specific needs of various clients so that the result provided to them is totally customized and efficient.',
               },
             ],
           },
@@ -392,8 +373,8 @@ export const articles: Article[] = [
     slug: 'ethos',
     title: 'Our Ethos',
     kicker: 'Ethos',
-    lede: 'Understand the requirement first. Survey the site. Then place people — and keep senior staff close while the routine settles.',
-    description: 'The Tiger Force ethos: operational support, custom demand, and supervision that continues after deployment.',
+    lede: 'Tiger Force Group has an excellent operational support system and is a partner who stands by its client in every hour of need.',
+    description: 'The Tiger Force ethos: operational support, quality within budget, and a team that stands by its clients.',
     image: '/media/gallery/picture-19.jpg',
     imageAlt: 'Guards posted at an exhibition stand.',
     sections: [
@@ -402,19 +383,18 @@ export const articles: Article[] = [
           {
             kind: 'list',
             items: [
-              'An operational support system that stands with the client when the site is under pressure.',
-              'Manpower systems revised as the corporate environment changes.',
-              'Quality inside the budget, and value that can be pointed at.',
-              'The highest standard aimed at in security, housekeeping, and manpower.',
-              'Work done as teammates and loyal business partners.',
-              'The client’s requirement understood before anyone is placed.',
-              'A consistent record of service, not a single good month.',
-              'Dedicated people for operations, administration, and HR.',
-              'Timely delivery, value for money, and constant monitoring.',
-              'A professional survey before deployment, then senior operational staff on the client’s location while the environment, process, and procedures settle.',
-              'An honest approach with clients, staff, and personnel. That is what has made the company stand apart.',
-              'The welfare and well-being of personnel are looked after, and they are always paid on time. The manpower is the strength of the company.',
-              'A team of highly trained officers, with efficient and motivated staff.',
+              'Tiger Force Group has an excellent operational support system and is a partner who stands by its client in every hour of need.',
+              'It is our constant endeavour to improve manpower systems in the fast-changing corporate environment.',
+              'Tiger Force Group means quality within your budget and value for money.',
+              'It has been our continuous endeavour to constantly strive to achieve the highest standards and best of quality services in the field of security, housekeeping and manpower solutions.',
+              'It is our ethos to work as team mates and loyal business partners with all our clients. To understand the requirement of the client is foremost thing in our mind and we cater to their customized demand and need.',
+              'We have been continuously and consistently giving our clients the best of services.',
+              'We have a team of dedicated well trained professionals catering to all the operational, administration, HR and other needs of the clients.',
+              'We believe in timely deliverance, value for money and constant monitoring of our services. We believe in first understanding the client’s requirement and then carrying out professional surveys, before placing our personnel.',
+              'We always place our senior operational team at client location in the initial stages for consolidation of the overall environment, process & procedures.',
+              'We have always followed a honest approach with our clients as well as our staff & other personnel and that is what has paid us and made us stand apart.',
+              'We take pride in taking care of the welfare and well-being of our personnel and always pay them on time. Our manpower is our strength.',
+              'We have a team of highly trained officers, efficient and motivated staff.',
             ],
           },
         ],
@@ -566,8 +546,8 @@ export const articles: Article[] = [
     lede: 'Many companies supply guards and staff. Here is what Tiger Force does differently, from the first survey to supervision after deployment.',
     description:
       'Why organisations choose Tiger Force for security, housekeeping, and manpower.',
-    image: '/media/gallery/wa.jpg',
-    imageAlt: 'A briefing beside trucks at a logistics yard.',
+    image: '/media/gallery/team-salute.jpg',
+    imageAlt: 'A Tiger Force team saluting outdoors at a client site.',
     sections: [
       {
         blocks: [
@@ -648,9 +628,9 @@ export const articles: Article[] = [
     slug: 'security',
     title: 'Security Services',
     kicker: 'Security Services',
-    lede: 'Uniformed guarding, event security, audit, VIP cover, investigations and night patrol, headed by Col K. K. Nanda (Retd).',
+    lede: 'Highly motivated, alert, responsible and efficient guarding personnel, with event security and security audit and consultancy.',
     description:
-      'Tiger Force Security Services: guarding, event security, audit, VIP cover, investigations, and night patrol. DGR registered.',
+      'Tiger Force Security Services: uniformed guarding, event security, and security audit and consultancy. Registered with the Directorate General Resettlement, Ministry of Defence.',
     image: '/media/gallery/lobby-inspection.jpg',
     imageAlt: 'Tiger Force guards on inspection in a corporate lobby.',
     sections: [
@@ -659,535 +639,7 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'Tiger Force Security Services fields guarding personnel who are motivated, alert, and trained for the requirement in front of them. The company is registered with the Directorate General Resettlement, Ministry of Defence, New Delhi.',
-              'Security has been provided to government organisations including Doordarshan, All India Radio, Indian Oil Corporation, and MTNL, and to companies including LG Electronics, Shoppers Stop, Ambience Facilities, JM Morgan Financial Services, Paras Hospital, DLF Services, Videocon, Fortis Escorts Hospital in Jaipur, Stellar Gymkhana, Honda Logistics, C&C Constructions, Daikin, ILJIN Electronics, Army College of Medical Sciences, Moserbaer, Hindustan Times, the Indian Coast Guard, Ambedkar University, the Institute of Chartered Accountants of India, and Jamia Millia Islamia.',
-              'The wing is headed by Col K. K. Nanda (Retd), a security auditor and consultant whose work has been called on by multinational companies. Industrial houses, five-star hotels, hospitals, corporate offices, and residential complexes are covered by experienced, trained staff.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Uniformed Guarding',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'Selection, recruitment, training, and control are held to a strict criteria. The qualitative requirement of the site decides who is sent.',
-            ],
-          },
-          {
-            kind: 'defs',
-            items: [
-              {
-                title: 'Hospitals',
-                text: 'Security at Paras Hospital, Gurgaon, Fortis Escorts, and other hospitals, with procedures written for emergency, ICU, lifts, and OPD.',
-              },
-              {
-                title: 'Hotels',
-                text: 'Five-star hotels are covered at the porch, with vehicle checks, baggage scanning, the time office, and greeting and guiding guests.',
-              },
-              {
-                title: 'Manufacturing',
-                text: 'Gate registers, visitor and employee checks, and material in and out. Sites include Daikin Air-Conditioning, LG Electronics, and Dixon Technologies.',
-              },
-              {
-                title: 'Logistics And Warehouses',
-                text: 'Incoming material, storage, and distribution, with guards trained not to let material be stacked or released against the procedure. Sites include LG warehouses, Agility Logistics, SD Loditrade, Honda Logistics, and Linfox Logistics.',
-              },
-            ],
-          },
-          {
-            kind: 'prose',
-            paragraphs: ['Uniformed guarding services are provided for:'],
-          },
-          {
-            kind: 'list',
-            items: [
-              'Industries and manufacturing units',
-              'Industrial units',
-              'Warehouses',
-              'Corporates',
-              'Residential complexes',
-              'The hospitality industry',
-              'Educational institutions',
-              'IT companies',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Our Deployment System',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'A complete service solution. Every site moves through three written stages: pre-deployment, deployment, and post-deployment.',
-            ],
-          },
-          {
-            kind: 'defs',
-            items: [
-              {
-                title: 'Pre-Deployment',
-                text: 'Selection of security personnel, verification, submission of documents, and training: indoor and on-the-job training, then outdoor training.',
-              },
-              {
-                title: 'Deployment',
-                text: 'Acclimatisation to the client facility, the unit taking-over procedure, post-wise instructions (copies to the client, the guards, and at the posts), gate house handling, an operation manual, the record-keeping system of registers, and a checklist.',
-              },
-              {
-                title: 'Post-Deployment',
-                text: 'Night checks, day supervision, a control mechanism, and monthly reports submitted to the client.',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Post-Deployment: The First 24 Days',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'A facility-monitoring team is deployed for 24 days to systemise, consolidate, and stabilise the site. The team monitors the security system through:',
-            ],
-          },
-          {
-            kind: 'list',
-            items: [
-              'Regular briefing',
-              'On-the-job training',
-              'Streamlining existing procedures',
-              'Mid-course correction',
-              'Regular updates to the client, and instructions received from the client',
-            ],
-          },
-          {
-            kind: 'prose',
-            paragraphs: ['After that, the site is held by:'],
-          },
-          {
-            kind: 'list',
-            items: [
-              'Day supervision',
-              'Night checks',
-              'Detailed briefing',
-              'Visits by senior staff',
-              'A controlled mechanism',
-              'Reports to be submitted',
-              'Documents to be maintained',
-              'Post instructions',
-              'Occurrence and incident reports',
-              'Liaison with police authorities',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Training And Supervision',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'Personnel are trained for security assignments, vetted, and verified by the police before deployment. Further training covers the client’s specific duties: gate house, authorised entry of people, vehicles, and stores, patrolling, firefighting, first aid, emergencies, documents, communication systems, and manner.',
-              'The programme runs 14 days, including 2 days of specialised training for corporate, hospitality, industry, or residential segments. On-the-job training follows, supervised by the training officer and operational officers, focused on the post itself.',
-            ],
-          },
-          {
-            kind: 'list',
-            items: [
-              'Area officers visit a location at least four times a week and sign the daily muster and the unit visit register.',
-              'Night checks run at least three times a week, at varied hours, sometimes twice, so the check stays a surprise.',
-              'Security personnel are briefed for 15 minutes before duty and debriefed for 15 minutes after.',
-              'Senior staff visit on a rhythm: the area officer weekly, the operations manager fortnightly, another senior officer monthly.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Events, Audit, And Special Cover',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'Event security runs from the day infrastructure is laid down through the close of the event, including escort of guests and hosts. Assignments have included JCK, Bridal Asia, a B.A. fashion show, Bride and Groom shows, an art and design show, an Indian Oil loud show, the India Gold Fair, a motor car rally, Petrotech Asia — 120 guards across four days — and the Amway Show in 2011.',
-              'The wing also provides security cover for VIPs and night patrol.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Security Equipment',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'Tiger Force secures your environment with security equipment customised to your needs. It can provide:',
-            ],
-          },
-          {
-            kind: 'list',
-            items: [
-              'CCTV surveillance systems',
-              'Intrusion detection systems',
-              'Access control systems',
-              'Fire detection systems',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Security Consultancy And Investigations',
-        blocks: [
-          {
-            kind: 'defs',
-            items: [
-              {
-                title: 'Security Consultancy',
-                text: 'Security audits and security surveys: an in-depth reading of the premises, and recommendations that reduce risk and cost.',
-              },
-              {
-                title: 'Investigations',
-                text: 'Due diligence, personal and matrimonial investigations, pre-employment screening, banking and insurance fraud, asset location, and counter-intelligence.',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Comprehensive Security Solutions Through Technology',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'Tiger Force Group develops, designs, and manages intelligent, site-specific solutions tailored to meet the unique operational needs of every infrastructure.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Face Attendance Kiosk',
-        blocks: [
-          { kind: 'figure', src: '/media/tech/face-kiosk.jpg', alt: 'A face-attendance kiosk recognising a person wearing a mask.' },
-          {
-            kind: 'prose',
-            paragraphs: [
-              'A smart attendance kiosk: a touchless, face-recognition based cloud attendance system. It works in fast-paced construction sites and stable corporate environments, and is ideal for employees, workers, and daily house-help.',
-            ],
-          },
-          {
-            kind: 'list',
-            items: [
-              'Speedy recognition with dynamic capacity, even with a mask',
-              'Better hygiene with touchless biometric authentication',
-              'Capture range of 2 metres, with a customisable option',
-              'Geofencing technology',
-              'Real-time cloud reporting at your fingertips',
-              'Easy, fast Android-based setup',
-              'Wider pose-angle capture, compatible with leading hardware providers',
-              'Low mobile storage memory required',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Mobile Attendance System',
-        blocks: [
-          { kind: 'figure', src: '/media/tech/mobile-attendance.jpg', alt: 'Guards marking attendance with selfies on their phones.' },
-          {
-            kind: 'prose',
-            paragraphs: ['Self mobile attendance, or single-site cell attendance, with real time and geofencing.'],
-          },
-          {
-            kind: 'list',
-            items: [
-              'Guards can use their own mobile to mark attendance, or a single site device is enough to mark attendance of all guards.',
-              'AI-powered face recognition and geofenced check-ins ensure guards mark duty only from the site.',
-              'Significant cost savings by reducing hardware and device requirements.',
-              'Real-time reporting to the correct stakeholders for immediate visibility.',
-              'Automated daily reports shared with clients for transparency and accountability.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Guard Patrol System',
-        blocks: [
-          {
-            kind: 'figure',
-            src: '/media/tech/guard-patrol.jpg',
-            alt: 'A warehouse with QR checkpoints at the storage area, perimeter, office, truck apron, parking, and security post.',
-            wide: true,
-          },
-          {
-            kind: 'prose',
-            paragraphs: [
-              'QR checkpoints are placed around the site: storage area, perimeter, office area, truck apron, parking, security post, and the back of the building. Every round goes through three verification steps, and the patrol report is sent by email.',
-            ],
-          },
-          {
-            kind: 'defs',
-            items: [
-              { title: '1. Identity Verification', text: 'The guard confirms who is on the round.' },
-              { title: '2. Geofencing Check', text: 'The check-in is accepted only from the checkpoint location.' },
-              { title: '3. Proof Collection', text: 'A photo or record is captured at each point as proof of the round.' },
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Anti-Sleep Alarm System',
-        blocks: [
-          { kind: 'figure', src: '/media/tech/anti-sleep.jpg', alt: 'A guard on a night shift at a desk, with a phone beside him.' },
-          {
-            kind: 'defs',
-            items: [
-              {
-                title: 'Automated Wake-Up Alerts',
-                text: 'Scheduled alarms (for example, every 40 minutes) on the guard’s mobile prevent drowsiness and keep the guard alert during long or night shifts.',
-              },
-              {
-                title: 'Face-Recognition Check',
-                text: 'When the alarm rings, the guard verifies identity by face recognition or a selfie, proving the guard is present and awake.',
-              },
-              {
-                title: 'QR Location Check',
-                text: 'The guard then scans QR codes at checkpoints, confirming the right location and active patrolling.',
-              },
-              {
-                title: 'Activity Proof',
-                text: 'The system asks for checkpoint tasks or checklists, with a real-time photo as proof that duties are being done.',
-              },
-              {
-                title: 'Instant Reporting',
-                text: 'Verification data, photos, checklist answers, and timestamps sync at once to the command centre, for real-time visibility, accountability, and incident prevention.',
-              },
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Visitor Management System',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'The visitor management system digitises and automates the visitor entry process at site gates and receptions. It replaces manual registers with a smart application that records visitor details, captures photos, and maintains secure entry logs.',
-              'The guard uses the Gatekeeper app (Tmark), and the host approves on the Host Approver app (Tuser).',
-            ],
-          },
-          {
-            kind: 'figure',
-            src: '/media/tech/visitor-workflow.jpg',
-            alt: 'Visitor workflow: the visitor arrives, the guard sends a request, the entry is logged, the host approves or declines, and the guard allows or denies entry.',
-            wide: true,
-          },
-          {
-            kind: 'list',
-            items: [
-              'The visitor arrives at reception, and the guard asks for personal details and the person to meet.',
-              'The visitor enters the details on the kiosk and submits, sending an approval notification to the host.',
-              'The host receives an instant notification, with an option to accept or decline.',
-              'The visitor is allowed inside on approval. Entry is denied on rejection.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Material Movement System',
-        blocks: [
-          {
-            kind: 'figure',
-            src: '/media/tech/material-movement.jpg',
-            alt: 'Trucks entering and leaving a gate, checked by guards with handheld devices.',
-            wide: true,
-          },
-          {
-            kind: 'prose',
-            paragraphs: [
-              'At the gate, every truck going in or out is recorded against its challan number, driver, material, and truck details.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'QR-Based Vehicle Entry And Exit System',
-        blocks: [
-          { kind: 'figure', src: '/media/tech/qr-vehicle.jpg', alt: 'A guard scanning the QR code on a car windscreen at a barrier.' },
-          {
-            kind: 'prose',
-            paragraphs: [
-              'Enhance your facility’s security and streamline vehicle management with a QR-based entry and exit system. This cost-effective solution needs no complex hardware installation or ongoing maintenance, and it is easy to use for both administrators and vehicle owners.',
-            ],
-          },
-          {
-            kind: 'list',
-            items: ['No setup cost', 'No maintenance cost', 'Enhanced security', 'Efficiency', 'User-friendly', 'Scalable'],
-          },
-        ],
-      },
-      {
-        heading: 'Shift Supervisors’ Training: Firefighting, First Aid, And Disaster Management',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: [
-              'Training forms a very important part of the organisation, and great emphasis is laid on this vital function.',
-              'All personnel provided are fully trained in security assignments. They are vetted and duly verified by the police department before deployment, and given additional training for the specific duties at the client’s premises. Special emphasis is laid on gate house handling (including regulation of authorised entries of personnel, vehicles, stores, and equipment), patrolling, firefighting, first aid, handling emergency situations, maintenance of documents, handling of communication systems, and manner, including body language.',
-              'Shift supervisors are well trained in firefighting, first aid, and disaster management by recognised institutes. The subjects covered in the in-house training programme are below.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Training Of Security Personnel',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: ['All security personnel are well trained, with special focus on:'],
-          },
-          {
-            kind: 'list',
-            items: [
-              'Gate house handling',
-              'Patrolling',
-              'Firefighting',
-              'First aid',
-              'Handling of emergency situations',
-              'On-the-job training focused on the specific requirement of your key location',
-              'Maintenance of documents',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Firefighting',
-        blocks: [
-          {
-            kind: 'list',
-            items: [
-              'What is fire?',
-              'Fire triangle',
-              'Stages of fire and causes of fire',
-              'Fire classification',
-              'Fire prevention',
-              'Types of fire extinguishers',
-              'Fire evacuation drill',
-              'First response team',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'First Aid',
-        blocks: [
-          {
-            kind: 'list',
-            items: [
-              'What is first aid?',
-              'Important issues of first aid',
-              'Types of emergencies',
-              'Snake bite',
-              'Heat stroke',
-              'High fever',
-              'Drowning',
-              'Heart attack',
-              'Electric shock',
-              'Accident',
-              'Fractures',
-              'Burns due to fire',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Disaster Management',
-        blocks: [
-          {
-            kind: 'list',
-            items: [
-              'Definition',
-              'Types of disaster',
-              'What to do during earthquakes, floods, and extreme heat',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Other Training Topics',
-        blocks: [
-          {
-            kind: 'prose',
-            paragraphs: ['Besides firefighting, first aid, and disaster management, the training covers:'],
-          },
-          {
-            kind: 'list',
-            items: [
-              'Introduction to the company',
-              'What is security?',
-              'Shift duties',
-              'Static duty and patrolling duty',
-              'Behaviour with types of visitor',
-              'Gate house handling',
-              'Telephone courtesy',
-              'Registers to be handled',
-              'Basic English speaking',
-              'Physical training',
-              'Turnout and basic adequacy',
-              'Rules of safety',
-              'Do’s and don’ts',
-              'Emergency response system',
-              'Evacuation system',
-              'Use of electronic security equipment: HHMD, DFMD, VSM, CCTV cameras, smart cards, and more',
-              'Record maintenance system',
-              'Cash management services',
-              'Vehicle checking and personnel frisking',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Other Value Added Services',
-        blocks: [
-          {
-            kind: 'defs',
-            items: [
-              {
-                title: 'Post Instructions',
-                text: 'These are written for each post, laying down the specific duties of each security person.',
-              },
-              {
-                title: 'Supervision',
-                text: 'Regular supervision of the security services at your location, including night checks by our operational staff. Senior staff also visit your location regularly, at least once a week.',
-              },
-              {
-                title: 'Occurrence / Incident Report',
-                text: 'An occurrence book is kept at your location to record all important incidents.',
-              },
-              {
-                title: 'Intelligence And Investigation Services',
-                text: 'A dedicated investigations team provides its services to you at concession rates as and when required.',
-              },
-              {
-                title: 'Provision Of Extra Manpower',
-                text: 'Provided at short notice for an emergency or any other requirement of the client.',
-              },
-              {
-                title: 'Liaison With Police And Civil Authorities',
-                text: 'Regular liaison with police and civil authorities is maintained. All possible assistance is given to your company, including lodging of an FIR and the follow-up. We act in the spirit of teammates with you.',
-              },
-            ],
-          },
-          {
-            kind: 'prose',
-            paragraphs: ['Emergency response. In an emergency, the following action is carried out:'],
-          },
-          {
-            kind: 'list',
-            items: [
-              'The site is visited within one hour of an incident being reported.',
-              'Assistance in reporting to the police wherever required.',
-              'Coordination with the fire brigade, and an immediate report of the incident to the client.',
+              'Tiger Force Security Services offers highly motivated, alert, responsible and efficient guarding personnel, specially trained to meet your security requirements, along with event security and security audit and consultancy. The company is registered with the Directorate General Resettlement, Ministry of Defence, New Delhi, and is headed by Col. K. K. Nanda (Retd.).',
             ],
           },
         ],

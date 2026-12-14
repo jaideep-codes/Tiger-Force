@@ -1,217 +1,279 @@
 ---
-import ArticleBlocks from './ArticleBlocks.astro';
-import type { Section } from '../data/site';
 import { responsive } from '../lib/images';
 
-interface Props {
-  sections: Section[];
-}
+const government = [
+  'Doordarshan, Delhi',
+  'All India Radio, New Delhi',
+  'Indian Oil Corporation',
+  'MTNL',
+  'Army College of Medical Sciences',
+  'Indian Coast Guard',
+  'B. R. Ambedkar University',
+  'The Institute of Chartered Accountants of India, New Delhi',
+  'Jamia Millia Islamia, New Delhi',
+];
 
-interface Leaf {
-  id: string;
-  label: string;
-  section: Section;
-  showHeading?: boolean;
-}
+const companies = [
+  'LG Electronics, Greater Noida',
+  'Shoppers Stop',
+  'Ambience Facilities, Gurgaon',
+  'JM Morgan Stanley',
+  'Paras Hospital, Gurgaon',
+  'DLF Services Ltd.',
+  'Videocon (BBCL)',
+  'Fortis Escorts Hospital, Jaipur',
+  'Stellar Gymkhana, Greater Noida',
+  'Honda Logistics Express',
+  'C & C Constructions',
+  'Ceekay Daikin',
+  'ILJIN Electronics',
+  'ITC New Delhi Sheraton Hotel',
+  'Moserbaer',
+  'Hindustan Times',
+];
 
-interface Chapter {
-  id: string;
-  label: string;
-  image: string;
-  imageAlt: string;
-  intro?: Section;
-  sections: Section[];
-  leaves?: Leaf[];
-}
-
-const { sections } = Astro.props;
-
-function byHeading(heading: string) {
-  const section = sections.find((item) => item.heading === heading);
-  if (!section) throw new Error(`Missing security section: ${heading}`);
-  return section;
-}
-
-const systemsIntro = byHeading('Comprehensive Security Solutions Through Technology');
-const systemLeaves: Leaf[] = [
-  ['Face Attendance Kiosk', 'Face kiosk'],
-  ['Mobile Attendance System', 'Mobile attendance'],
-  ['Guard Patrol System', 'Guard patrol'],
-  ['Anti-Sleep Alarm System', 'Anti-sleep'],
-  ['Visitor Management System', 'Visitors'],
-  ['Material Movement System', 'Material'],
-  ['QR-Based Vehicle Entry And Exit System', 'Vehicle QR'],
-].map(([heading, label]) => ({
-  id: heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
-  label,
-  section: byHeading(heading),
-  showHeading: true,
-}));
-
-const trainingLeaves: Leaf[] = [
-  ['Training And Supervision', 'Supervision'],
-  ['Shift Supervisors’ Training: Firefighting, First Aid, And Disaster Management', 'Programme'],
-  ['Training Of Security Personnel', 'Duties'],
-  ['Firefighting', 'Firefighting'],
-  ['First Aid', 'First aid'],
-  ['Disaster Management', 'Disaster'],
-  ['Other Training Topics', 'Other topics'],
-].map(([heading, label]) => ({
-  id: heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
-  label,
-  section: byHeading(heading),
-  showHeading: true,
-}));
-
-const chapters: Chapter[] = [
+const verticals = [
   {
-    id: 'service',
-    label: 'Service',
-    image: '/media/gallery/team-outdoor.jpg',
-    imageAlt: 'Tiger Force security team lined up outdoors.',
-    sections: [sections.find((section) => !section.heading) ?? sections[0]],
+    title: 'Hospitality',
+    text: 'We have been providing security services to various hospitals, including Paras Hospital, Gurgaon, and Fortis Escorts. We have streamlined the security SOPs required at the emergency, the ICU lifts, the ICU, the OPD, and similar areas.',
   },
   {
-    id: 'guarding',
-    label: 'Guarding',
-    image: '/media/home/radio.jpg',
-    imageAlt: 'A uniformed Tiger Force guard on the radio.',
-    sections: [byHeading('Uniformed Guarding')],
+    title: 'Hotels',
+    text: 'We have been taking care of the security of prestigious five-star hotels, including the Sheraton Hotel, part of the ITC group, along with other hospitality units. The team is experienced in the security of a five-star deluxe hotel: SOPs at the main porch, checking of vehicles, scanning of baggage, and handling of the time office. Guards are specially trained to greet, guide, and communicate with guests.',
   },
   {
-    id: 'deployment',
-    label: 'Deployment',
+    title: 'Manufacturing units',
+    text: 'Security at a manufacturing unit handles the incoming and outgoing of men and material. Guards are trained to make gate-register entries, check and frisk visitors and employees, and check the quantity of material being loaded. We provide these services to units including Daikin Airconditioning, LG Electronics, and Dixon Technologies.',
+  },
+  {
+    title: 'Logistics and warehouses',
+    text: 'Warehouses and logistics companies carry the supply chain, so entries for incoming material, its storage, and its distribution matter. The guard follows the correct SOPs, including that material is not stacked wrongly. We have been taking care of the security of warehouses including LG Warehouses, Agility Logistics, SD Loditrade, Honda Logistics, and Linfox Logistics.',
     image: '/media/gallery/wa.jpg',
-    imageAlt: 'A briefing beside trucks at a logistics yard.',
-    sections: [],
-    leaves: [
-      { id: 'stages', label: 'Three stages', section: byHeading('Our Deployment System'), showHeading: true },
-      { id: 'first-days', label: 'First 24 days', section: byHeading('Post-Deployment: The First 24 Days'), showHeading: true },
-    ],
+    imageAlt: 'Tiger Force guards briefed in a warehouse yard, with loaded trucks behind them.',
   },
-  {
-    id: 'events',
-    label: 'Events',
-    image: '/media/gallery/lobby-formation.jpg',
-    imageAlt: 'Tiger Force guards standing at attention in a corporate lobby.',
-    sections: [],
-    leaves: [
-      { id: 'cover', label: 'Events', section: byHeading('Events, Audit, And Special Cover'), showHeading: true },
-      { id: 'equipment', label: 'Equipment', section: byHeading('Security Equipment'), showHeading: true },
-      { id: 'consultancy', label: 'Consultancy', section: byHeading('Security Consultancy And Investigations'), showHeading: true },
-    ],
-  },
-  {
-    id: 'systems',
-    label: 'Systems',
-    image: '/media/gallery/picture-20.jpg',
-    imageAlt: 'Tiger Force staff at a reception desk with visitor registers.',
-    intro: systemsIntro,
-    sections: [],
-    leaves: systemLeaves,
-  },
-  {
-    id: 'training',
-    label: 'Training',
-    image: '/media/gallery/training-fire-drill-2.jpg',
-    imageAlt: 'Guards practising with a fire extinguisher during a fire drill.',
-    sections: [],
-    leaves: trainingLeaves,
-  },
-  {
-    id: 'on-post',
-    label: 'On post',
-    image: '/media/gallery/picture-212.jpg',
-    imageAlt: 'Tiger Force guards on duty among visitors at an event.',
-    sections: [byHeading('Other Value Added Services')],
-  },
+];
+
+const segments = ['Corporate', 'Hospitality', 'Industry', 'Residential'];
+
+const events = [
+  'JCK',
+  'Bridal Asia',
+  'B.A. Fashion Show',
+  'Bride & Groom Show',
+  'Art & Design Show',
+  'Indian Oil Loud Show',
+  'India Gold Fair',
+  'Motor Car Rally',
+  'Amway Show 2011',
 ];
 ---
 
-<div class="dossier" data-switch>
-  <div class="dossier-tabs" role="tablist" aria-label="Security services">
-    {
-      chapters.map((chapter, index) => (
-        <button
-          type="button"
-          class="dossier-tab"
-          role="tab"
-          id={`security-tab-${chapter.id}`}
-          aria-controls={`security-panel-${chapter.id}`}
-          aria-selected={index === 0 ? 'true' : 'false'}
-          tabindex={index === 0 ? 0 : -1}
-        >
-          <span>{String(index + 1).padStart(2, '0')}</span>
-          {chapter.label}
-        </button>
-      ))
-    }
-  </div>
+<div class="guard">
+  <figure class="prose-figure" data-reveal="wipe">
+    <img
+      {...responsive('/media/gallery/lobby-inspection.jpg', '(max-width: 800px) 100vw, 760px')}
+      alt="Tiger Force guards on inspection in a corporate lobby."
+    />
+  </figure>
 
-  <div class="dossier-stage">
-    {
-      chapters.map((chapter, index) => (
-        <section
-          class:list={['dossier-panel', index === 0 && 'is-on']}
-          id={`security-panel-${chapter.id}`}
-          role="tabpanel"
-          aria-labelledby={`security-tab-${chapter.id}`}
-          hidden={index === 0 ? undefined : true}
-        >
-          <figure class="prose-figure dossier-figure">
-            <img
-              {...responsive(chapter.image, '(max-width: 800px) 100vw, 760px')}
-              alt={chapter.imageAlt}
-              loading={index === 0 ? 'eager' : 'lazy'}
-            />
-          </figure>
-          {chapter.intro && (
-            <div class="dossier-block">
-              {chapter.intro.heading && <h2>{chapter.intro.heading}</h2>}
-              <ArticleBlocks blocks={chapter.intro.blocks} />
-            </div>
-          )}
-          {chapter.sections.map((section) => (
-            <div class="dossier-block">
-              {section.heading && <h2>{section.heading}</h2>}
-              <ArticleBlocks blocks={section.blocks} />
-            </div>
-          ))}
-          {chapter.leaves && (
-            <div class="dossier-leaves" data-switch>
-              <div class="dossier-tabs is-leaves" role="tablist" aria-label={chapter.label}>
-                {chapter.leaves.map((leaf, leafIndex) => (
-                  <button
-                    type="button"
-                    class="dossier-tab"
-                    role="tab"
-                    id={`security-tab-${leaf.id}`}
-                    aria-controls={`security-panel-${leaf.id}`}
-                    aria-selected={leafIndex === 0 ? 'true' : 'false'}
-                    tabindex={leafIndex === 0 ? 0 : -1}
-                  >
-                    {leaf.label}
-                  </button>
-                ))}
-              </div>
-              <div class="dossier-stage">
-                {chapter.leaves.map((leaf, leafIndex) => (
-                  <div
-                    class:list={['dossier-panel', leafIndex === 0 && 'is-on']}
-                    id={`security-panel-${leaf.id}`}
-                    role="tabpanel"
-                    aria-labelledby={`security-tab-${leaf.id}`}
-                    hidden={leafIndex === 0 ? undefined : true}
-                  >
-                    {leaf.showHeading && leaf.section.heading && <h2>{leaf.section.heading}</h2>}
-                    <ArticleBlocks blocks={leaf.section.blocks} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
-      ))
-    }
-  </div>
+  <section class="guard-open" data-reveal>
+    <p class="eyebrow">Tiger Force Security Services</p>
+    <p>
+      We take pleasure in introducing you to Tiger Force Security Services, which offers highly motivated, alert,
+      responsible and efficient guarding personnel, specially trained to meet your security requirements, along with
+      other security solutions.
+    </p>
+    <p class="guard-dgr">
+      <b>Registered with DGR.</b>
+      Directorate General Resettlement, Ministry of Defence, New Delhi.
+    </p>
+    <p>
+      Our customers form the most important part of our business. Customer satisfaction and customer delight is our
+      key objective.
+    </p>
+  </section>
+
+  <section class="guard-roster" data-reveal>
+    <h2>Where the service has been at work</h2>
+    <p>
+      We have been providing security services to a number of government organisations, and to other prestigious
+      companies.
+    </p>
+    <div class="guard-cols">
+      <div>
+        <h3>Government</h3>
+        <ul class="checks">
+          {government.map((name) => <li>{name}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>Companies</h3>
+        <ul class="checks">
+          {companies.map((name) => <li>{name}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="guard-lead" data-reveal>
+    <figure class="guard-portrait">
+      <img
+        {...responsive('/media/team/kk-nanda.jpg', '160px')}
+        alt="Col. K. K. Nanda (Retd.), head of Tiger Force Security Services."
+      />
+    </figure>
+    <div>
+      <p class="eyebrow">Headed by</p>
+      <h2>Col. K. K. Nanda <em>(Retd.)</em></h2>
+      <p>
+        Col. Nanda is a well-known name in the security industry, an expert security auditor and a leading security
+        consultant whose services have been requisitioned by various multinational companies. Industrial houses,
+        five-star hotels, hospitals, corporate houses and residential complexes are handled through a team of experienced
+        and well-trained staff.
+      </p>
+    </div>
+  </section>
+
+  <ol class="guard-services">
+    <li data-reveal>
+      <p class="guard-index">01</p>
+      <h2>Uniformed guarding</h2>
+      <p>
+        We understand the qualitative requirement for security personnel and work in that direction. Selection,
+        recruitment, training, and control follow strict criteria.
+      </p>
+      <figure class="prose-figure is-four-three" data-reveal="wipe">
+        <img
+          {...responsive('/media/gallery/team-outdoor.jpg', '(max-width: 800px) 100vw, 760px')}
+          alt="A Tiger Force security team lined up outdoors at a client site."
+          loading="lazy"
+        />
+      </figure>
+      <p>Security is provided across these industry verticals.</p>
+      <div class="guard-verticals">
+        {
+          verticals.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              {item.image && (
+                <figure class="prose-figure is-four-three">
+                  <img
+                    {...responsive(item.image, '(max-width: 800px) 100vw, 760px')}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                  />
+                </figure>
+              )}
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="guard-train">
+        <figure class="prose-figure" data-reveal="wipe">
+          <img
+            {...responsive('/media/gallery/training-fire-briefing.jpg', '(max-width: 800px) 100vw, 760px')}
+            alt="A Tiger Force training briefing, with a fire extinguisher on the table."
+            loading="lazy"
+          />
+        </figure>
+        <h3>Training</h3>
+        <p>
+          Training forms a very important part of the organisation, and great emphasis is laid on this function. All
+          personnel are fully trained in security assignments. They are vetted and duly verified by the police
+          department before deployment, and given additional training for the specific duties required at the client’s
+          premises.
+        </p>
+        <p>
+          Special emphasis is laid on gate-house handling, including regulation of authorised entries of personnel,
+          vehicles, stores and equipment; patrolling; firefighting; first aid; handling emergency situations;
+          maintenance of documents; handling of communication systems; and mannerism, including body language.
+        </p>
+        <dl class="guard-stats">
+          <div>
+            <dt>14 days</dt>
+            <dd>The training programme followed for security personnel.</dd>
+          </div>
+          <div>
+            <dt>2 days</dt>
+            <dd>Specialised training, separate for each customer segment.</dd>
+          </div>
+        </dl>
+        <ul class="guard-segments" aria-label="Customer segments">
+          {segments.map((segment) => <li>{segment}</li>)}
+        </ul>
+        <p>
+          Apart from the basic training, on-the-job training is carried out for the specific duties of the personnel
+          deployed at each post. This is done in coordination with the client, and is supervised by the Training Officer
+          and the Operational Officers.
+        </p>
+      </div>
+
+      <div class="guard-watch">
+        <article>
+          <h3>Day supervision</h3>
+          <p>
+            The client location is visited by the Area Officer at least four times a week. The officer signs the Daily
+            Muster Book and the Unit Visit Register kept at the location.
+          </p>
+        </article>
+        <article>
+          <h3>Night check</h3>
+          <p>
+            Each location is checked by the Area Officer at least three times a week, at a varied time, so the visit
+            keeps its surprise. To instil alertness in the guards deployed at night, the check is carried out twice on
+            various occasions.
+          </p>
+        </article>
+        <article>
+          <h3>Daily briefing</h3>
+          <p>
+            All security personnel are briefed about their duties for 15 minutes before deployment by the Security
+            Supervisor, and debriefed for 15 minutes after the duty, to review problems and incidents so they can be
+            prevented.
+          </p>
+        </article>
+      </div>
+
+      <div class="guard-rhythm">
+        <p>Visited by senior staff</p>
+        <ul>
+          <li><b>Weekly</b> Area Officer</li>
+          <li><b>Fortnightly</b> Manager, Operations</li>
+          <li><b>Monthly</b> Other senior officer</li>
+        </ul>
+      </div>
+    </li>
+
+    <li data-reveal>
+      <p class="guard-index">02</p>
+      <h2>Event security</h2>
+      <figure class="prose-figure is-three-two" data-reveal="wipe">
+        <img
+          {...responsive('/media/gallery/picture-212.jpg', '(max-width: 800px) 100vw, 760px')}
+          alt="Tiger Force guards escorting a guest through an exhibition."
+          loading="lazy"
+        />
+      </figure>
+      <p>
+        Tiger Force Security Services manages the security of events and exhibitions, from the day the infrastructure is
+        laid down through the finale, including the escorting of guests and hosts.
+      </p>
+      <p>Security has been provided to these events.</p>
+      <ul class="checks">
+        {events.map((name) => <li>{name}</li>)}
+        <li>Petrotech Asia, where 120 guards were deployed for 4 days</li>
+      </ul>
+    </li>
+
+    <li data-reveal>
+      <p class="guard-index">03</p>
+      <h2>Security audit and consultancy</h2>
+      <p>
+        Tiger Force specialises in security consultancy: an in-depth analysis of the security environment of the
+        client’s premises, and recommendations that are cost-effective and cost-reducing.
+      </p>
+    </li>
+  </ol>
 </div>

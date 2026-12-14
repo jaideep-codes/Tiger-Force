@@ -304,9 +304,10 @@ const business = {
         }
 
         tl.from(banner.querySelector('.banner-title > span'), { yPercent: 115, duration: 0.9, ease: 'power4.out' }, 0.08)
-          .from(banner.querySelector('.crumbs'), { y: 14, duration: 0.5, clearProps: 'transform' }, 0.28)
-          .from(banner.querySelector('.banner-lede'), { autoAlpha: 0, y: 22, duration: 0.65 }, 0.42)
-          .from(
+          .from(banner.querySelector('.crumbs'), { y: 14, duration: 0.5, clearProps: 'transform' }, 0.28);
+        const lede = banner.querySelector('.banner-lede');
+        if (lede) tl.from(lede, { autoAlpha: 0, y: 22, duration: 0.65 }, 0.42);
+        tl.from(
             banner.querySelector('.banner-crest'),
             { autoAlpha: 0, scale: 0.55, duration: 0.75, ease: 'back.out(1.7)', transformOrigin: 'center', clearProps: 'transform' },
             0.22,

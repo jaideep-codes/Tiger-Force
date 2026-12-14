@@ -4,16 +4,17 @@ import PageBanner from '../components/PageBanner.astro';
 import ArticleBlocks from '../components/ArticleBlocks.astro';
 import SecurityDossier from '../components/SecurityDossier.astro';
 import PageCoda from '../components/PageCoda.astro';
+import PhoneIcon from '../components/PhoneIcon.astro';
+import StrengthStar from '../components/StrengthStar.astro';
 import { aboutLinks, getArticle, serviceLinks } from '../data/site';
-import { getSite } from '../lib/store';
 import { responsive } from '../lib/images';
 
 const article = getArticle(Astro.params.slug ?? '');
 if (!article) return Astro.rewrite('/404');
-const site = await getSite();
 const sections = article.sections;
 const href = `/${article.slug}`;
 const isService = serviceLinks.some((link) => link.href === href);
+const isAbout = aboutLinks.some((link) => link.href === href);
 const siblings = isService ? serviceLinks : aboutLinks;
 const tone = isService ? article.slug : 'group';
 ---
@@ -21,7 +22,7 @@ const tone = isService ? article.slug : 'group';
 <Base title={article.kicker} description={article.description}>
   <PageBanner
     title={article.title}
-    lede={article.lede}
+    lede={isAbout ? undefined : article.lede}
     trail={isService ? 'Services' : 'About Us'}
     current={article.kicker}
     tone={tone}
@@ -30,7 +31,7 @@ const tone = isService ? article.slug : 'group';
   <div class="page-body">
     <article class="prose">
       {article.slug === 'security' ? (
-        <SecurityDossier sections={article.sections} />
+        <SecurityDossier />
       ) : (
         <>
           {article.image && (
@@ -41,12 +42,13 @@ const tone = isService ? article.slug : 'group';
               />
             </figure>
           )}
-          {sections.map((section) => (
+          {sections.map((section, index) => (
             <section>
               {section.heading && <h2 data-reveal>{section.heading}</h2>}
               <div data-reveal>
                 <ArticleBlocks blocks={section.blocks} />
               </div>
+              {article.slug === 'why-tiger-force' && index === 0 && <StrengthStar />}
             </section>
           ))}
         </>
@@ -64,8 +66,11 @@ const tone = isService ? article.slug : 'group';
       </nav>
       <div class="aside-card">
         <h2>Reach To Us</h2>
-        <p>Leave A Number. The Office Will Call You Back.</p>
-        <a class="aside-phone" href={`tel:+91${site.phones[0]}`}>{site.phones[0]}</a>
+        <p>Please leave your contact details here.</p>
+        <a class="aside-phone" href="tel:+919818331636">
+          <PhoneIcon />
+          +91 9818331636
+        </a>
         <a class="btn btn-navy" href="/contact">Send an enquiry</a>
       </div>
     </aside>

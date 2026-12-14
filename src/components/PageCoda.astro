@@ -1,6 +1,7 @@
 ---
 /* Closing band for inner pages: photo cards for the previous and next pages in the same group, then a
    call-to-action strip. It stops short pages (Vision, Gallery…) from ending on a blank gap. */
+import PhoneIcon from './PhoneIcon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import { getSite } from '../lib/store';
 import { responsive } from '../lib/images';
@@ -66,15 +67,13 @@ if (index !== -1 && pages.length > 1) {
     <div class="coda-cta-inner" data-reveal>
       <div>
         <p class="coda-eyebrow">Reach To Us</p>
-        <h2>Tell Us About Your <em>Requirement.</em></h2>
+        <h2>Raise your <em>requirement.</em></h2>
       </div>
       <div class="coda-cta-actions">
         <a class="btn btn-navy" href="/contact">Send an enquiry</a>
-        {phone && (
-          <a class="coda-cta-link" href={`tel:+91${phone}`}>
-            <span>Call</span> {phone}
-          </a>
-        )}
+        <a class="coda-cta-link" href="tel:+919818331636">
+          <PhoneIcon /> +91 9818331636
+        </a>
         {phoneDigits && (
           <a class="coda-cta-link" href={whatsapp} target="_blank" rel="noopener">
             <WhatsAppIcon /> WhatsApp
