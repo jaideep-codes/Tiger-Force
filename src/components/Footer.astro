@@ -1,6 +1,17 @@
 ---
 import { serviceLinks, socials } from '../data/site';
 import { getSite } from '../lib/store';
+import PhoneIcon from './PhoneIcon.astro';
+
+function phoneHref(phone: string) {
+  return `tel:+91${phone.replace(/\D/g, '').replace(/^0/, '')}`;
+}
+
+/** 10-digit mobiles get the country code. Landlines already carry the STD prefix. */
+function phoneLabel(phone: string) {
+  const digits = phone.replace(/\D/g, '');
+  return digits.length === 10 ? `+91 ${digits}` : phone;
+}
 
 const site = await getSite();
 
@@ -65,7 +76,14 @@ const icons: Record<(typeof socials)[number]['icon'], string> = {
     <div class="footer-contact">
       <h2>Reach To Us</h2>
       <ul>
-        {site.phones.slice(0, 2).map((phone) => <li><a href={`tel:+91${phone.replace(/^0/, '')}`}>{phone}</a></li>)}
+        {site.phones.slice(0, 2).map((phone) => (
+          <li>
+            <a class="footer-phone" href={phoneHref(phone)}>
+              <PhoneIcon />
+              <span>{phoneLabel(phone)}</span>
+            </a>
+          </li>
+        ))}
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       </ul>
     </div>
