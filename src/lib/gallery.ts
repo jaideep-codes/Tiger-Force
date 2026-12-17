@@ -37,7 +37,7 @@ const DEFAULT_PHOTOS: GalleryPhoto[] = [
 
 const shippedSrcs = new Set([
   ...DEFAULT_PHOTOS.map((photo) => photo.src),
-  '/media/manpower-front.jpg',
+  '/media/manpower-front.webp',
   '/media/housekeeping-2.jpg',
   '/media/housekeeping-hospital.jpg',
   '/media/manpower-patient-support.jpg',

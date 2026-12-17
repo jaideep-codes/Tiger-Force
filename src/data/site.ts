@@ -1,6 +1,6 @@
 /** Every WhatsApp link opens this chat. Call buttons stay on the office lines. */
-export const whatsappDigits = '91926697224';
-export const whatsappDisplay = '+91 926697224';
+export const whatsappDigits = '919266972224';
+export const whatsappDisplay = '+91 9266972224';
 
 export function whatsappLink(text?: string) {
   const href = `https://wa.me/${whatsappDigits}`;
@@ -11,7 +11,7 @@ export const site = {
   name: 'Tiger Force Group',
   email: 'info@tigerforcegroup.com',
   emailAlt: 'tigerforce007@yahoo.com',
-  phones: ['9818331636', '01146091507', '9811165954', '01146241507'],
+  phones: ['9818331636', '01146091507'],
   phoneDisplay: '9818331636 · 01146091507',
   offices: [
     { label: 'Registered And Delhi Office', line: 'K-316, Lado Sarai, New Delhi 110 030' },
@@ -718,8 +718,8 @@ export const articles: Article[] = [
     lede: 'Talent-driven outsourcing of sales and operation, to enhance productivity while reducing the cost.',
     description:
       'Tiger Force Manpower Solutions, headed by Mr. Aditya Nanda under the guidance of Col. K. K. Nanda (Retd.). Food and beverage, reception, IT desk, back office, accounts and call centre.',
-    image: '/media/manpower-front.jpg',
-    imageAlt: 'Young Tiger Force staff in housekeeping, construction, warehouse, factory and reception roles.',
+    image: '/media/manpower-front.webp',
+    imageAlt: 'Tiger Force staff in housekeeping, construction, office and technical roles.',
     sections: [
       {
         blocks: [

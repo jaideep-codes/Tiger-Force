@@ -3,7 +3,7 @@
    call-to-action strip. It stops short pages (Vision, Gallery…) from ending on a blank gap. */
 import PhoneIcon from './PhoneIcon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { whatsappLink } from '../data/site';
+import { whatsappDisplay, whatsappLink } from '../data/site';
 import { responsive } from '../lib/images';
 
 export type CodaPage = { href: string; title: string; lede: string; image?: string; portrait?: boolean };
@@ -71,8 +71,8 @@ if (index !== -1 && pages.length > 1) {
         <a class="coda-cta-link" href="tel:+919818331636">
           <PhoneIcon /> +91 9818331636
         </a>
-        <a class="coda-cta-link" href={whatsapp} target="_blank" rel="noopener">
-          <WhatsAppIcon /> WhatsApp
+        <a class="coda-cta-link" href={whatsapp} target="_blank" rel="noopener" aria-label={`WhatsApp ${whatsappDisplay}`}>
+          <WhatsAppIcon /> {whatsappDisplay}
         </a>
       </div>
     </div>

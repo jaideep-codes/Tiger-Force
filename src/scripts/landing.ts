@@ -12,7 +12,7 @@ const NEED_AFTER_REVIEWS_MS = 12000; // after the first review pops
 const POP_GAP_MS = 450;
 const HOVER_RATE = 0.65; // a little slower still while the pointer is over a certificate
 const IDLE_MS = 5000;
-const INVITE_AFTER_MS = 1600; // after the reviews start, once per page load
+const INVITE_AFTER_MS = 6000; // stay on the reviews this long before the blank "You" card, once per page load
 let inviteShownThisLoad = false;
 
 const viewportH = () =>
@@ -218,7 +218,7 @@ function bindNeed(signal: AbortSignal) {
       const readable = servicePhrase(service.split(', '));
       const lines = [`${readable} enquiry from the home page.`];
       if (city) lines.push(`City or site: ${city}`);
-      if (headcount) lines.push(`People needed: ${headcount}`);
+      if (headcount) lines.push(`Number of Manpower required: ${headcount}`);
 
       error.textContent = '';
       submit.disabled = true;
@@ -528,6 +528,8 @@ function bindVoices(
     const box = section.querySelector<HTMLElement>('[data-voice-invite]');
     const home = box?.parentElement;
     let timer = 0;
+    let armedAt = 0;
+    let waited = 0;
     let open = false;
     let returnFocus: HTMLElement | null = null;
     const done = () => inviteShownThisLoad;
@@ -550,9 +552,17 @@ function bindVoices(
       if (restore) returnFocus?.focus({ preventScroll: true });
     };
 
+    const clearTimer = () => {
+      window.clearTimeout(timer);
+      timer = 0;
+    };
+
     const show = () => {
-      if (!box || open || done() || signal.aborted || document.hidden) {
-        if (!signal.aborted && !done() && document.hidden) timer = window.setTimeout(show, 800);
+      clearTimer();
+      if (!box || open || done() || signal.aborted) return;
+      // The wait only counts while this tab is open on the reviews.
+      if (!visible || document.hidden) {
+        waited = document.hidden ? INVITE_AFTER_MS : 0;
         return;
       }
       open = true;
@@ -621,7 +631,7 @@ function bindVoices(
     );
     document.addEventListener('keydown', (event) => event.key === 'Escape' && close(), { signal });
     signal.addEventListener('abort', () => {
-      window.clearTimeout(timer);
+      clearTimer();
       if (box && open) {
         open = false;
         box.hidden = true;
@@ -632,14 +642,29 @@ function bindVoices(
     });
 
     return {
+      /** Arm the dwell. Time already waited on the reviews is kept; a running timer is left alone. */
       schedule() {
-        if (!box || timer || done()) return;
+        if (!box || timer || open || done() || !visible || document.hidden) return;
         try {
           sessionStorage.removeItem('tf-invite-shown');
         } catch {
           /* ignore */
         }
-        timer = window.setTimeout(show, INVITE_AFTER_MS);
+        const remaining = Math.max(0, INVITE_AFTER_MS - waited);
+        armedAt = Date.now();
+        timer = window.setTimeout(show, remaining);
+      },
+      /** Tab hidden: keep the time already spent watching, and don't count time away. */
+      pause() {
+        if (!timer || open || done()) return;
+        waited += Date.now() - armedAt;
+        clearTimer();
+      },
+      /** Left the reviews before the wait finished — the next visit starts over. */
+      cancel() {
+        if (open || done()) return;
+        clearTimer();
+        waited = 0;
       },
       /** True while the overlay is up or has already been shown, so the auto-glide stays out of its way. */
       get engaged() {
@@ -657,8 +682,9 @@ function bindVoices(
       played = true;
       window.setTimeout(() => !signal.aborted && onPlayed(), NEED_AFTER_REVIEWS_MS);
     }
-    invite.schedule();
     setRunning(visible);
+    // Film can start the cards before the section is on screen. The invite waits until they're watching.
+    if (visible) invite.schedule();
   };
 
   flow.addEventListener('pointerenter', (e) => {
@@ -671,7 +697,6 @@ function bindVoices(
     hovering = false;
     setRunning(visible && live);
   }, { signal });
-  document.addEventListener('visibilitychange', () => setRunning(!document.hidden && visible && live), { signal });
 
   /** True once the section has entered the lower part of the viewport (leaving the film). */
   const inView = () => {
@@ -684,11 +709,22 @@ function bindVoices(
 
   const sync = () => {
     const next = inView();
-    if (next === visible && live) return;
-    visible = next;
-    if (visible) begin();
-    if (live) setRunning(visible);
+    if (next !== visible || !live) {
+      visible = next;
+      if (visible) begin();
+      if (live) setRunning(visible);
+    }
+    if (document.hidden) return;
+    // Only someone who stays on the reviews gets the card. Scrolling on resets the wait.
+    if (visible) invite.schedule();
+    else invite.cancel();
   };
+
+  document.addEventListener('visibilitychange', () => {
+    setRunning(!document.hidden && visible && live);
+    if (document.hidden) invite.pause();
+    else sync();
+  }, { signal });
 
   // IntersectionObserver alone can miss Lenis/programmatic scrolls in some embeds —
   // pair it with scroll + rAF so a swipe from the hero always starts the cards.

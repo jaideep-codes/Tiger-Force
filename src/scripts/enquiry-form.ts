@@ -22,7 +22,7 @@ function bindForm() {
     const city = String(data.get('city') || '').trim();
     const headcount = String(data.get('headcount') || '').trim();
     if (city) payload.message += `\nCity or site: ${city}`;
-    if (headcount) payload.message += `\nPeople needed: ${headcount}`;
+    if (headcount) payload.message += `\nNumber of Manpower required: ${headcount}`;
 
     if (!payload.name || payload.phone.replace(/\D/g, '').length < 8 || !payload.message) {
       error.textContent = 'Enter your name, a phone number with at least 8 digits, and a message.';

@@ -3,7 +3,7 @@
    Step 1 is three photographic doors. The client can add more than one, then continue.
    Step 2 pairs the chosen photos with the form. Sends to /api/enquiry; behaviour lives in src/scripts/landing.ts. */
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { whatsappLink } from '../data/site';
+import { whatsappDisplay, whatsappLink } from '../data/site';
 import { responsive } from '../lib/images';
 
 const whatsapp = whatsappLink();
@@ -28,8 +28,8 @@ const services = [
   {
     value: 'Manpower',
     crest: '/media/crest/manpower.webp',
-    photo: '/media/manpower-front.jpg',
-    alt: 'Young Tiger Force staff in housekeeping, construction, warehouse and factory roles',
+    photo: '/media/manpower-front.webp',
+    alt: 'Tiger Force staff in housekeeping, construction, office and technical roles',
     note: 'Front office, hospitality and back office',
     covers: ['Reception and front office', 'Food and beverage', 'Back office and accounts'],
   },
@@ -115,7 +115,7 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
           </div>
         </div>
         <p class="need-alt">
-          Not sure yet? <a href={whatsapp} target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a>
+          Not sure yet? <a class="need-alt-wa" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${whatsappDisplay}`}><WhatsAppIcon />{whatsappDisplay}</a>
           <span aria-hidden="true">·</span> <span class="need-alt-call">or call <a href="tel:+919818331636">+91 9818331636</a></span>
         </p>
       </div>
@@ -151,7 +151,7 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
               <input name="city" autocomplete="address-level2" maxlength="120" />
             </label>
             <fieldset class="need-field is-wide need-heads">
-              <legend>People needed <em>optional</em></legend>
+              <legend>Number of Manpower required <em>optional</em></legend>
               <div>
                 {headcounts.map((count) => (
                   <label><input type="radio" name="headcount" value={count} /><span>{count}</span></label>
@@ -175,7 +175,7 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
         <h3 class="need-h" tabindex="-1" data-need-thanks>Thank you</h3>
         <p class="need-sub">We have your enquiry. The office will call you back on the number you gave.</p>
         <div class="need-done-actions">
-          <a class="need-wa" href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />Chat on WhatsApp</a>
+          <a class="need-wa" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${whatsappDisplay}`}><WhatsAppIcon />{whatsappDisplay}</a>
           <button class="link-arrow" type="button" data-need-reset>Send another enquiry</button>
         </div>
       </div>

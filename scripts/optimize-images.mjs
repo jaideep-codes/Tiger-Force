@@ -6,14 +6,14 @@ const root = 'public/media';
 const out = 'public/media/_opt';
 const manifestPath = 'src/data/image-sizes.json';
 const widths = [480, 800, 1200, 1600];
-const skip = new Set(['_opt', 'clients']);
+const skip = new Set(['_opt', 'clients', 'crest']);
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (skip.has(entry.name)) continue;
     const path = join(dir, entry.name);
     if (entry.isDirectory()) yield* walk(path);
-    else if (/\.(jpe?g|png)$/i.test(entry.name)) yield path;
+    else if (/\.(jpe?g|png|webp)$/i.test(entry.name)) yield path;
   }
 }
 

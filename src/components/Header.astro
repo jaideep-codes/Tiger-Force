@@ -1,5 +1,5 @@
 ---
-import { aboutLinks, serviceLinks, whatsappLink } from '../data/site';
+import { aboutLinks, serviceLinks, whatsappDisplay, whatsappLink } from '../data/site';
 import PhoneIcon from './PhoneIcon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 
@@ -41,7 +41,7 @@ const inGroup = (links: { href: string }[]) => links.some((link) => link.href ==
     </ul>
   </nav>
 
-  <a class="header-wa" href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp</a>
+  <a class="header-wa" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${whatsappDisplay}`}><WhatsAppIcon />{whatsappDisplay}</a>
   <a class="header-call" href="tel:+919818331636">
     <PhoneIcon />
     +91 9818331636

@@ -1369,6 +1369,18 @@ body:has(.need-go:not([hidden])) .reach {
   text-underline-offset: 4px;
 }
 
+.need-alt-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.need-alt-wa .wa-icon {
+  color: var(--whatsapp);
+}
+
 /* Stage */
 
 .need-stage {
@@ -2153,11 +2165,11 @@ body:has(.need-go:not([hidden])) .reach {
   border: 1px solid var(--ink);
   color: var(--ink);
   font-family: var(--label);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  text-transform: uppercase;
+  text-transform: none;
   transition: background 0.3s ease, color 0.3s ease;
 }
 

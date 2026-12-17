@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { ClientRouter } from 'astro:transitions';
-import { whatsappLink } from '../data/site';
+import { whatsappDisplay, whatsappLink } from '../data/site';
 import { getSite } from '../lib/store';
 
 interface Props {
@@ -87,7 +87,7 @@ const business = {
     <Footer />
     <div class="reach">
       <a class="reach-call" href="tel:+919818331636"><PhoneIcon />+91 9818331636</a>
-      <a class="reach-wa" href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp</a>
+      <a class="reach-wa" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${whatsappDisplay}`}><WhatsAppIcon />{whatsappDisplay}</a>
     </div>
     <script>
       import Lenis from 'lenis';

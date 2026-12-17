@@ -635,10 +635,10 @@ body:has([data-scene]) .site-header:not(.is-solid) .nav-toggle span {
   color: var(--ink);
   font-family: var(--label);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
   clip-path: none;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
@@ -3820,6 +3820,8 @@ html:not(.js) .dossier-panel[hidden] {
 
 .reach a.reach-wa {
   gap: 8px;
+  letter-spacing: 0.04em;
+  text-transform: none;
   background: rgba(10, 13, 18, 0.92);
   backdrop-filter: blur(10px);
   color: var(--white);
@@ -4295,10 +4297,10 @@ h3 em,
   gap: 8px;
   padding-bottom: 4px;
   font-family: var(--label);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--ink);
   text-decoration: none;
   border-bottom: 1px solid var(--yellow);
