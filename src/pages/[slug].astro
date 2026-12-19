@@ -13,6 +13,11 @@ import { responsive } from '../lib/images';
 const article = getArticle(Astro.params.slug ?? '');
 if (!article) return Astro.rewrite('/404');
 const sections = article.sections;
+const figures = article.images?.length
+  ? article.images
+  : article.image
+    ? [{ src: article.image, alt: article.imageAlt || '' }]
+    : [];
 const href = `/${article.slug}`;
 const isService = serviceLinks.some((link) => link.href === href);
 const isAbout = aboutLinks.some((link) => link.href === href);
@@ -30,21 +35,21 @@ const tone = isService ? article.slug : 'group';
   />
 
   <div class="page-body">
-    <article class="prose">
+    <article class:list={['prose', article.slug === 'vision' && 'is-vision']}>
       {article.slug === 'security' ? (
         <SecurityDossier />
       ) : article.slug === 'manpower' ? (
         <ManpowerDossier />
       ) : (
         <>
-          {article.image && (
-            <figure class:list={['prose-figure', article.portrait && 'is-portrait']} data-reveal="wipe">
+          {figures.map((figure) => (
+            <figure class:list={['prose-figure', article.portrait && 'is-portrait', article.aspect === '3/2' && 'is-three-two', article.aspect === '4/3' && 'is-four-three', article.aspect === 'wide' && 'is-wide']} data-reveal="wipe">
               <img
-                {...responsive(article.image, article.portrait ? '280px' : '(max-width: 800px) 100vw, 760px')}
-                alt={article.imageAlt || ''}
+                {...responsive(figure.src, article.portrait ? '280px' : '(max-width: 800px) 100vw, 760px')}
+                alt={figure.alt}
               />
             </figure>
-          )}
+          ))}
           {sections.map((section, index) => (
             <section>
               {section.heading && <h2 data-reveal>{section.heading}</h2>}

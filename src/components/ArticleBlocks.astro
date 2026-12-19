@@ -25,7 +25,9 @@ const { blocks } = Astro.props;
       return (
         <ul class="checks">
           {block.items.map((item) => (
-            <li>{item}</li>
+            <li>
+              {typeof item === 'string' ? item : <a href={item.href}>{item.text}</a>}
+            </li>
           ))}
         </ul>
       );

@@ -1,6 +1,7 @@
 ---
 /* "Raise your requirement" — inline, animated enquiry section on the landing page.
-   Step 1 is three photographic doors. The client can add more than one, then continue.
+   Step 1 is three service cards: a clear photograph, then the details underneath.
+   The client can add more than one, then continue.
    Step 2 pairs the chosen photos with the form. Sends to /api/enquiry; behaviour lives in src/scripts/landing.ts. */
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import { whatsappDisplay, whatsappLink } from '../data/site';
@@ -12,24 +13,24 @@ const services = [
   {
     value: 'Security',
     crest: '/media/crest/security.webp',
-    photo: '/media/security-front.jpg',
-    alt: 'Tiger Force guards at an office entrance, one on the radio and one checking a register',
+    photo: '/media/security-home.jpg',
+    alt: 'A Tiger Force guard in uniform speaking on a handheld radio',
     note: 'Guards for gates, events and night posts',
     covers: ['Uniformed guarding', 'Event and VIP cover', 'Night patrol and audit'],
   },
   {
     value: 'Housekeeping',
     crest: '/media/crest/housekeeping.webp',
-    photo: '/media/housekeeping-front.jpg',
-    alt: 'A Tiger Force housekeeper mopping a hospital corridor beside a wet-floor sign',
+    photo: '/media/housekeeping-home.jpg',
+    alt: 'Tiger Force housekeeping staff in hotel, office and facility cleaning roles',
     note: 'Hotels, hospitals, offices, industrial units and warehouses',
     covers: ['Offices and hospitals', 'Hotels and public areas', 'Mechanised, green cleaning'],
   },
   {
     value: 'Manpower',
     crest: '/media/crest/manpower.webp',
-    photo: '/media/manpower-front.webp',
-    alt: 'Tiger Force staff in housekeeping, construction, office and technical roles',
+    photo: '/media/manpower-home.jpg',
+    alt: 'Tiger Force manpower staff in reception, food and beverage, accounts, back office, IT desk and call centre roles',
     note: 'Front office, hospitality and back office',
     covers: ['Reception and front office', 'Food and beverage', 'Back office and accounts'],
   },
@@ -83,23 +84,25 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
             <button class="need-door" type="button" style={`--i:${index}`} data-need-service-pick={service.value} aria-pressed="false">
               <span class="need-door-media" aria-hidden="true">
                 <img {...responsive(service.photo, '(max-width: 700px) 92vw, 40vw')} alt="" loading="lazy" />
+                <span class="need-door-check">
+                  <svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
               </span>
               <span class="need-door-frame" aria-hidden="true"></span>
-              <span class="need-door-check" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </span>
-              <span class="need-door-top">
-                <span class="need-door-num">{String(index + 1).padStart(2, '0')}</span>
-                <img class="need-door-crest" src={service.crest} alt="" width="72" height="64" loading="lazy" />
-              </span>
-              <span class="need-door-body">
-                <span class="need-door-name">{service.value}</span>
-                <span class="need-door-note">{service.note}</span>
-                <span class="need-door-covers" aria-hidden="true">
-                  {service.covers.map((item) => <span>{item}</span>)}
+              <span class="need-door-copy">
+                <span class="need-door-top">
+                  <span class="need-door-num">{String(index + 1).padStart(2, '0')}</span>
+                  <img class="need-door-crest" src={service.crest} alt="" width="72" height="64" loading="lazy" />
                 </span>
-                <span class="need-door-cta">
-                  <span data-need-cta>Add {service.value.toLowerCase()}</span> <i aria-hidden="true" data-need-cta-mark>→</i>
+                <span class="need-door-body">
+                  <span class="need-door-name">{service.value}</span>
+                  <span class="need-door-note">{service.note}</span>
+                  <span class="need-door-covers" aria-hidden="true">
+                    {service.covers.map((item) => <span>{item}</span>)}
+                  </span>
+                  <span class="need-door-cta">
+                    <span data-need-cta>Add {service.value.toLowerCase()}</span> <i aria-hidden="true" data-need-cta-mark>→</i>
+                  </span>
                 </span>
               </span>
             </button>
@@ -124,7 +127,9 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
         <figure class="need-chosen" data-count="0" aria-hidden="true">
           <span class="need-chosen-shots">
           {services.map((service) => (
-            <img data-for={service.value} {...responsive(service.photo, '(max-width: 700px) 92vw, 40vw')} alt="" />
+            <span class="need-chosen-shot">
+              <img data-for={service.value} {...responsive(service.photo, '(max-width: 700px) 92vw, 40vw')} alt="" />
+            </span>
           ))}
           </span>
           <figcaption>

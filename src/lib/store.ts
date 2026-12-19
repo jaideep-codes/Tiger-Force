@@ -123,12 +123,27 @@ export async function getClients(cms?: Cms): Promise<ClientsContent> {
   return typeof parsed === 'string' ? defaultClients() : parsed;
 }
 
+async function shippedDocuments(): Promise<DocumentsContent | null> {
+  try {
+    const raw = JSON.parse(await readFile(cmsPath, 'utf8')) as { documents?: unknown };
+    if (raw.documents) {
+      const parsed = parseDocuments(raw.documents);
+      if (typeof parsed !== 'string') return parsed;
+    }
+  } catch {
+    /* Use the copy imported with the site. */
+  }
+  if (!fallback.documents) return null;
+  const parsed = parseDocuments(fallback.documents);
+  return typeof parsed === 'string' ? null : parsed;
+}
+
 export async function getDocuments(cms?: Cms): Promise<DocumentsContent> {
   // The public page follows the documents committed with the site. The database
   // copy is only for the admin editor, which passes that copy in.
-  if (!cms && fallback.documents) {
-    const shippedDocs = parseDocuments(fallback.documents);
-    if (typeof shippedDocs !== 'string') return shippedDocs;
+  if (!cms) {
+    const shippedDocs = await shippedDocuments();
+    if (shippedDocs) return shippedDocs;
   }
   const data = cms ?? (await getCms());
   if (!data.documents) return defaultDocuments();

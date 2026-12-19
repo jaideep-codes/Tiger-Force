@@ -203,15 +203,17 @@ export const showcasePages = [
   {
     href: '/documents',
     title: 'Documents',
-    lede: '',
+    lede: 'ISO Certificates',
     image: '/media/docs/iso-9001-2015-cover.jpg',
     portrait: true,
   },
 ];
 
+export type ListItem = string | { text: string; href: string };
+
 export type Block =
   | { kind: 'prose'; paragraphs: string[] }
-  | { kind: 'list'; items: string[] }
+  | { kind: 'list'; items: ListItem[] }
   | { kind: 'defs'; items: { title: string; text: string }[] }
   | { kind: 'figure'; src: string; alt: string; wide?: boolean };
 
@@ -228,7 +230,9 @@ export type Article = {
   description: string;
   image?: string;
   imageAlt?: string;
+  images?: { src: string; alt: string }[];
   portrait?: boolean;
+  aspect?: '3/2' | '4/3' | 'wide';
   sections: Section[];
 };
 
@@ -240,8 +244,9 @@ export const articles: Article[] = [
     lede: 'Licensed security, housekeeping and manpower, registered with the Directorate General Resettlement.',
     description:
       'Tiger Force Group offers trained personnel for security, housekeeping and manpower, and is registered with the Directorate General Resettlement, Ministry of Defence.',
-    image: '/media/gallery/picture-1.jpg',
-    imageAlt: 'Tiger Force guards assembled outdoors for parade.',
+    image: '/media/gallery/brief-profile.webp',
+    imageAlt: 'Six Tiger Force officers in ceremonial uniform.',
+    aspect: '3/2',
     sections: [
       {
         blocks: [
@@ -257,7 +262,7 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: 'Three Wings',
+        heading: 'THREE WINGS',
         blocks: [
           {
             kind: 'prose',
@@ -266,9 +271,9 @@ export const articles: Article[] = [
           {
             kind: 'list',
             items: [
-              'Tiger Force Security Services',
-              'Tiger Force Housekeeping Services',
-              'Tiger Force Manpower Solutions',
+              { text: 'Tiger Force Security Services', href: '/security' },
+              { text: 'Tiger Force Housekeeping Services', href: '/housekeeping' },
+              { text: 'Tiger Force Manpower Solutions', href: '/manpower' },
             ],
           },
         ],
@@ -311,7 +316,7 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'Tiger Force Group strives to be number one security, housekeeping and manpower solution provider by exceeding customer expectations and delivering maximum sustainable stakeholder’s value, through provision of quality manpower solutions, constant innovation, practicing grass root thinking and by coupling knowledge of research and insight.',
+              'Tiger Force Group strives to be number one security, housekeeping and manpower solution provider by exceeding customer expectations and delivering maximum sustainable stakeholder’s value, through provision of quality manpower solutions, constant innovation, practicing grass root thinking and by combining knowledge of research and insight.',
               'We would attract, train, retain and develop the best of human resources available in the industry by offering them a positive nurturing environment.',
             ],
           },
@@ -382,8 +387,9 @@ export const articles: Article[] = [
     kicker: 'Ethos',
     lede: 'Tiger Force Group has an excellent operational support system and is a partner who stands by its client in every hour of need.',
     description: 'The Tiger Force ethos: operational support, quality within budget, and a team that stands by its clients.',
-    image: '/media/gallery/picture-19.jpg',
-    imageAlt: 'Guards posted at an exhibition stand.',
+    image: '/media/gallery/ethos.webp',
+    imageAlt: 'Tiger Force guards saluting in formation outdoors.',
+    aspect: '4/3',
     sections: [
       {
         blocks: [
@@ -553,8 +559,9 @@ export const articles: Article[] = [
     lede: 'Many companies supply guards and staff. Here is what Tiger Force does differently, from the first survey to supervision after deployment.',
     description:
       'Why organisations choose Tiger Force for security, housekeeping, and manpower.',
-    image: '/media/gallery/team-salute.jpg',
-    imageAlt: 'A Tiger Force team saluting outdoors at a client site.',
+    image: '/media/gallery/why-tiger-force.webp',
+    imageAlt: 'Tiger Force guards lined up in a lobby for a briefing.',
+    aspect: 'wide',
     sections: [
       {
         blocks: [
@@ -660,8 +667,19 @@ export const articles: Article[] = [
     lede: 'Customised and integrated housekeeping services at an affordable price.',
     description:
       'Tiger Force Housekeeping Services offers customised and integrated housekeeping at an affordable price for offices, hospitals, hotels, public areas, factories, shopping malls, IT parks and warehouses.',
-    image: '/media/housekeeping-staff.jpg',
-    imageAlt: 'Tiger Force housekeeping staff in navy uniform cleaning an office lobby.',
+    image: '/media/housekeeping-services.jpg',
+    imageAlt: 'Tiger Force housekeeping staff in hotel, office and facility cleaning roles.',
+    images: [
+      {
+        src: '/media/housekeeping-services.jpg',
+        alt: 'Tiger Force housekeeping staff in hotel, office and facility cleaning roles.',
+      },
+      {
+        src: '/media/housekeeping-industrial.jpg',
+        alt: 'Tiger Force industrial cleaning for factories, warehouses and industrial units.',
+      },
+    ],
+    aspect: '3/2',
     sections: [
       {
         blocks: [

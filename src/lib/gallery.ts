@@ -15,8 +15,10 @@ export type GalleryContent = {
 };
 
 const DEFAULT_PHOTOS: GalleryPhoto[] = [
-  { src: '/media/housekeeping-hospital.jpg', alt: 'Housekeeping staff mopping a hospital corridor.', label: 'Housekeeping' },
-  { src: '/media/gallery/housekeeping-team.jpg', alt: 'The Tiger Force housekeeping team.', label: 'Housekeeping team' },
+  { src: '/media/gallery/housekeeping-lobby-team.jpg', alt: 'Tiger Force housekeeping staff posed in a hotel lobby, with colleagues mopping and wiping a wall behind them.', label: 'Housekeeping team' },
+  { src: '/media/gallery/housekeeping-pressure-wash.jpg', alt: 'A Tiger Force worker pressure-washing a factory floor beside a yellow industrial cleaner.', label: 'Floor cleaning' },
+  { src: '/media/gallery/housekeeping-industrial-work.jpg', alt: 'Tiger Force staff pressure-washing, scrubbing floors, wiping equipment and cleaning overhead beams in a factory.', label: 'Industrial cleaning' },
+  { src: '/media/gallery/housekeeping-industrial-services.jpg', alt: 'A Tiger Force industrial cleaning poster showing floor, structure, plant and warehouse cleaning.', label: 'Industrial services' },
   { src: '/media/gallery/lobby-formation.jpg', alt: 'Tiger Force guards formed up in a glass lobby.', label: 'On post' },
   { src: '/media/gallery/team-outdoor.jpg', alt: 'Tiger Force guards lined up outside a site.', label: 'The team' },
   { src: '/media/gallery/picture-12.jpg', alt: 'A fire-extinguisher drill in an open yard.', label: 'Fire drill' },
@@ -45,6 +47,10 @@ const shippedSrcs = new Set([
   '/media/gallery/lobby-formation.jpg',
   '/media/gallery/training-parade.jpg',
   '/media/gallery/housekeeping-team.jpg',
+  '/media/gallery/housekeeping-lobby-team.jpg',
+  '/media/gallery/housekeeping-pressure-wash.jpg',
+  '/media/gallery/housekeeping-industrial-work.jpg',
+  '/media/gallery/housekeeping-industrial-services.jpg',
   '/media/gallery/picture-1.jpg',
   '/media/gallery/picture-20.jpg',
 ]);

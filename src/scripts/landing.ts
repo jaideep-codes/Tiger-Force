@@ -1,18 +1,21 @@
 /*
- * Landing sequence: the film plays on arrival, the page then glides to the client reviews,
- * and once the reviews have played it glides on to "Tell us about your requirement" (once per session,
- * and only if the visitor is not scrolling on their own).
+ * Landing sequence: the film plays the first time the visitor is in that section,
+ * then the page glides to the client reviews, and once the reviews have played it
+ * glides on to "Tell us about your requirement" (once per session, and only if the
+ * visitor is not scrolling on their own). Later visits to the film stay paused
+ * until the visitor starts it.
  */
 
 type Lenisish = { scrollTo: (target: Element, options?: { offset?: number; duration?: number }) => void };
 
 const SHOWN_KEY = 'tf-need-shown';
 const SENT_KEY = 'tf-need-sent';
+const FILM_SEEN_KEY = 'tf-film-seen';
 const NEED_AFTER_REVIEWS_MS = 12000; // after the first review pops
 const POP_GAP_MS = 450;
 const HOVER_RATE = 0.65; // a little slower still while the pointer is over a certificate
 const IDLE_MS = 5000;
-const INVITE_AFTER_MS = 6000; // stay on the reviews this long before the blank "You" card, once per page load
+const INVITE_AFTER_MS = 10000; // stay on the reviews this long before the blank "You" card, once per page load
 let inviteShownThisLoad = false;
 
 const viewportH = () =>
@@ -778,10 +781,18 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
   const mute = film.querySelector<HTMLButtonElement>('[data-film-mute]')!;
   const canvas = film.querySelector<HTMLCanvasElement>('.film-ambient canvas');
   const ctx = canvas?.getContext('2d', { willReadFrequently: false }) ?? null;
-  let wantsPlay = true;
+  // Autoplay only the first time this session the visitor is in the film section.
+  let allowAutoplay = store.get('session', FILM_SEEN_KEY) !== '1';
+  let wantsPlay = allowAutoplay;
   let visible = true;
+  let entered = false;
   let raf = 0;
   let primed = false;
+
+  const markFilmSeen = () => {
+    allowAutoplay = false;
+    store.set('session', FILM_SEEN_KEY, '1');
+  };
 
   const setState = (state: string) => (frame.dataset.state = state);
   let closed = false;
@@ -825,6 +836,7 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
   video.addEventListener('play', () => {
     setState('playing');
     toggle.setAttribute('aria-label', 'Pause film');
+    if (allowAutoplay) markFilmSeen();
     if (!raf) raf = requestAnimationFrame(paint);
   }, { signal });
   video.addEventListener('pause', () => {
@@ -895,21 +907,43 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
   // Sound starts one second after the page is ready. Until then, stay on the poster.
   let armed = false;
 
-  // Save battery and data: pause while the film is off screen, resume when it returns.
+  const holdPaused = () => {
+    wantsPlay = false;
+    video.pause();
+    if (!closed && !video.ended) setState('paused');
+    toggle.setAttribute('aria-label', 'Play film');
+  };
+
+  // Pause while the film is off screen. After the first visit, leave it paused
+  // until the visitor starts it again.
   const observer = new IntersectionObserver(
     ([entry]) => {
       visible = entry.isIntersecting;
-      if (!armed) return;
-      if (!visible && !video.paused) video.pause();
-      else if (visible && wantsPlay && video.paused && !video.ended) play();
+      if (!visible) {
+        if (!video.paused) video.pause();
+        if (entered) {
+          markFilmSeen();
+          wantsPlay = false;
+        }
+        return;
+      }
+      const firstEntry = !entered;
+      entered = true;
+      if (!armed || closed || video.ended) return;
+      if (firstEntry && allowAutoplay && wantsPlay && video.paused) play();
     },
     { threshold: 0.25 },
   );
   observer.observe(frame);
 
   const armSound = window.setTimeout(() => {
-    if (signal.aborted || !wantsPlay || closed) return;
+    if (signal.aborted || closed) return;
     armed = true;
+    if (!allowAutoplay) {
+      holdPaused();
+      return;
+    }
+    if (!wantsPlay) return;
     if (reduce()) {
       wantsPlay = false;
       video.pause();
@@ -937,7 +971,7 @@ function bindFilm(signal: AbortSignal, onEnded: () => void) {
         window.addEventListener('keydown', unlock, { capture: true, signal });
       },
     );
-  }, 1000);
+  }, allowAutoplay ? 1000 : 0);
 
   signal.addEventListener('abort', () => {
     window.clearTimeout(armSound);

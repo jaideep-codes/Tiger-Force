@@ -50,7 +50,7 @@ function coverSrcOk(src: string) {
 export function defaultDocuments(): DocumentsContent {
   return {
     title: 'Documents',
-    lede: '',
+    lede: 'ISO Certificates',
     items: [
       {
         title: 'Group profile',

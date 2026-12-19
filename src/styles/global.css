@@ -2080,6 +2080,20 @@ body:has([data-scene]) .site-header:not(.is-solid) .nav-toggle span {
   margin: 0 0 20px;
 }
 
+.prose.is-vision p {
+  max-width: 18em;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 48;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
 .prose h2 {
   margin: 52px 0 18px;
   font-size: clamp(30px, 3vw, 42px);
@@ -2107,6 +2121,10 @@ body:has([data-scene]) .site-header:not(.is-solid) .nav-toggle span {
   min-width: 0;
   height: 100%;
   object-fit: cover;
+}
+
+.prose-figure + .prose-figure {
+  margin-top: -16px;
 }
 
 .prose-figure.is-portrait {
@@ -2161,6 +2179,18 @@ body:has([data-scene]) .site-header:not(.is-solid) .nav-toggle span {
   height: 9px;
   background: var(--yellow);
   transform: skewX(calc(var(--slant) * -1));
+}
+
+.checks a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.checks a:hover,
+.checks a:focus-visible {
+  color: var(--gold-ink);
 }
 
 .cards {
@@ -2453,6 +2483,19 @@ html:not(.js) .dossier-panel[hidden] {
   object-position: center 18%;
 }
 
+.prose .guard-verticals-lead {
+  margin: 4px 0 22px;
+  font-family: var(--display);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 48;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
 .guard-verticals .prose-figure {
   margin: 8px 0 18px;
 }
@@ -2501,6 +2544,12 @@ html:not(.js) .dossier-panel[hidden] {
 
 .guard-train {
   margin-top: 12px;
+}
+
+.guard .guard-train-title {
+  margin: 8px 0 14px;
+  font-size: clamp(32px, 3.4vw, 44px);
+  color: var(--gold-ink);
 }
 
 .guard-stats {
@@ -2627,6 +2676,10 @@ html:not(.js) .dossier-panel[hidden] {
 
 .prose-figure.is-three-two {
   aspect-ratio: 3 / 2;
+}
+
+.prose-figure.is-wide {
+  aspect-ratio: 1024 / 465;
 }
 
 .aside-phone {

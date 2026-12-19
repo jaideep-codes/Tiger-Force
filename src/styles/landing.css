@@ -1404,11 +1404,11 @@ body:has(.need-go:not([hidden])) .reach {
   }
 }
 
-/* Doors: three portrait photographs; the one under the pointer opens wider. */
+/* Doors: three service cards. The photograph sits on top, clear of copy; details sit underneath. */
 .need-doors {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .need-door {
@@ -1418,12 +1418,9 @@ body:has(.need-go:not([hidden])) .reach {
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  aspect-ratio: 3 / 4;
-  max-height: min(520px, 54vh);
   width: 100%;
   min-width: 0;
-  padding: clamp(18px, 1.8vw, 26px);
+  padding: 0;
   border: 0;
   background: var(--ink);
   color: #f4f0e8;
@@ -1438,31 +1435,34 @@ body:has(.need-go:not([hidden])) .reach {
 }
 
 .need-door-media {
-  position: absolute;
-  inset: -4%;
-  z-index: -2;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #1a212b;
 }
 
 .need-door-media img {
-  width: 100%;
-  height: 100%;
+  --focus-x: 50%;
+  --focus-y: 0%;
+  --focus-zoom: 1.02;
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  max-width: none;
   object-fit: cover;
-  object-position: 50% 18%;
-  filter: grayscale(0.55) contrast(1.05) brightness(0.92);
-  transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -14px), 0) scale(1.02);
+  object-position: var(--focus-x) var(--focus-y);
+  filter: grayscale(0) contrast(1.05) brightness(1);
+  transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -14px), 0) scale(var(--focus-zoom));
   transition: filter 0.7s ease, transform 1.2s var(--ease);
 }
 
-/* Ink wash from the bottom, gold warmth at the top corner. */
-.need-door::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(90% 50% at 100% 0%, rgba(201, 164, 92, 0.28), transparent 60%),
-    linear-gradient(180deg, rgba(10, 13, 18, 0.5) 0%, rgba(10, 13, 18, 0.08) 26%, rgba(10, 13, 18, 0.7) 62%, rgba(10, 13, 18, 0.94) 100%);
-  transition: opacity 0.6s ease;
+.need-door[data-need-service-pick="Housekeeping"] .need-door-media img,
+.need-door[data-need-service-pick="Manpower"] .need-door-media img {
+  --focus-x: 50%;
+  --focus-y: 18%;
 }
 
 /* Gold sheen that sweeps across once on entrance. */
@@ -1489,8 +1489,8 @@ body:has(.need-go:not([hidden])) .reach {
 .need-door-frame {
   position: absolute;
   inset: 12px;
-  z-index: 0;
-  border: 1px solid rgba(227, 201, 143, 0.14);
+  z-index: 2;
+  border: 1px solid rgba(227, 201, 143, 0.18);
   pointer-events: none;
   transition: border-color 0.5s ease, inset 0.6s var(--ease);
 }
@@ -1519,15 +1519,21 @@ body:has(.need-go:not([hidden])) .reach {
   border-width: 0 1px 1px 0;
 }
 
-.need-door-top,
-.need-door-body {
+.need-door-copy {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(18px, 1.8vw, 26px);
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(201, 164, 92, 0.16), transparent 58%),
+    var(--ink);
 }
 
 .need-door-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
 }
 
@@ -1555,8 +1561,8 @@ body:has(.need-go:not([hidden])) .reach {
 .need-door-check {
   position: absolute;
   z-index: 2;
-  top: clamp(20px, 2vw, 28px);
-  left: clamp(20px, 2vw, 28px);
+  top: 16px;
+  left: 16px;
   display: grid;
   place-items: center;
   width: 32px;
@@ -1575,12 +1581,8 @@ body:has(.need-go:not([hidden])) .reach {
   transform: scale(1);
 }
 
-.need-door.is-picked .need-door-num {
-  opacity: 0;
-}
-
 .need-door-crest {
-  width: 54px;
+  width: 48px;
   height: auto;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
   transition: transform 0.7s cubic-bezier(0.2, 1.5, 0.4, 1);
@@ -1598,24 +1600,19 @@ body:has(.need-go:not([hidden])) .reach {
   line-height: 1.02;
   letter-spacing: -0.02em;
   color: #fbf8f1;
-  white-space: nowrap;
 }
 
 .need-door-note {
-  max-width: 26ch;
+  max-width: 28ch;
   font-size: 14px;
   line-height: 1.4;
   color: rgba(244, 240, 232, 0.78);
 }
 
-/* What the service covers: unfolds when the door opens. */
 .need-door-covers {
   display: grid;
   gap: 0;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-height 0.7s var(--ease), opacity 0.4s ease, margin 0.6s var(--ease);
+  margin-top: 4px;
 }
 
 .need-door-covers span {
@@ -1630,7 +1627,6 @@ body:has(.need-go:not([hidden])) .reach {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(244, 240, 232, 0.9);
-  white-space: nowrap;
 }
 
 .need-door-covers span::before {
@@ -1692,13 +1688,13 @@ body:has(.need-go:not([hidden])) .reach {
 }
 
 .need-door.is-picked .need-door-media img {
-  filter: grayscale(0.12) contrast(1.05) brightness(0.98);
+  filter: grayscale(0) contrast(1.05) brightness(1);
 }
 
 .need-door:hover .need-door-media img,
 .need-door:focus-visible .need-door-media img {
   filter: grayscale(0) contrast(1.05) brightness(1);
-  transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -14px), 0) scale(1.07);
+  transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -14px), 0) scale(calc(var(--focus-zoom) * 1.05));
 }
 
 .need-door:hover .need-door-frame,
@@ -1727,14 +1723,6 @@ body:has(.need-go:not([hidden])) .reach {
 .need-door:hover .need-door-crest,
 .need-door:focus-visible .need-door-crest {
   transform: scale(1.12) rotate(-6deg);
-}
-
-.need-door:hover .need-door-covers,
-.need-door:focus-visible .need-door-covers {
-  max-height: 150px;
-  opacity: 1;
-  margin: 8px 0 4px;
-  transition-delay: 0.12s;
 }
 
 .need-door:hover .need-door-cta,
@@ -1782,14 +1770,12 @@ body:has(.need-go:not([hidden])) .reach {
   from { transform: scale(1.35); }
 }
 
-.js .need:not(.is-live) .need-door-top,
-.js .need:not(.is-live) .need-door-body {
+.js .need:not(.is-live) .need-door-copy {
   opacity: 0;
   transform: translateY(24px);
 }
 
-.js .need.is-live .need-door-top,
-.js .need.is-live .need-door-body {
+.js .need.is-live .need-door-copy {
   animation: need-door-copy 0.9s var(--ease) both;
   animation-delay: calc(var(--i) * 140ms + 1.05s);
 }
@@ -1852,11 +1838,27 @@ body:has(.need-go:not([hidden])) .reach {
   gap: 3px;
 }
 
+.need-chosen-shot {
+  position: relative;
+  display: none;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.need-chosen-shot:has(img.is-on) {
+  display: block;
+}
+
 .need-chosen img {
+  --focus-x: 50%;
+  --focus-y: 18%;
+  --focus-zoom: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: var(--focus-x) var(--focus-y);
+  transform: scale(var(--focus-zoom));
   display: none;
 }
 
@@ -2217,12 +2219,18 @@ body:has(.need-go:not([hidden])) .reach {
     gap: 24px;
   }
 
-  .need-door {
-    max-height: min(420px, 48vh);
+  .need-door-media {
+    aspect-ratio: 4 / 5;
   }
 
   .need-door-covers span {
     font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .need-door-cta {
+    padding: 12px 14px;
+    letter-spacing: 0.1em;
   }
 }
 
@@ -2243,14 +2251,15 @@ body:has(.need-go:not([hidden])) .reach {
   }
 
   .need-door {
-    aspect-ratio: 16 / 10;
     max-height: none;
-    min-height: 220px;
-    padding: 22px;
   }
 
-  .need-door-covers {
-    display: none;
+  .need-door-media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .need-door-copy {
+    padding: 20px 22px 22px;
   }
 
   .need-door-cta {
@@ -2266,11 +2275,11 @@ body:has(.need-go:not([hidden])) .reach {
   }
 
   .need-door-media img {
-    filter: grayscale(0.15) brightness(0.95);
+    filter: grayscale(0) contrast(1.05) brightness(1);
   }
 
   .need-door.is-picked .need-door-media img {
-    filter: none;
+    filter: grayscale(0) contrast(1.05) brightness(1);
   }
 
   .need-go-bar {
@@ -2324,8 +2333,7 @@ body:has(.need-go:not([hidden])) .reach {
   .js .need-in,
   .js .need-line.need-in > span,
   .js .need:not(.is-live) .need-door,
-  .js .need:not(.is-live) .need-door-top,
-  .js .need:not(.is-live) .need-door-body {
+  .js .need:not(.is-live) .need-door-copy {
     opacity: 1;
     transform: none;
     clip-path: none;
@@ -2336,8 +2344,7 @@ body:has(.need-go:not([hidden])) .reach {
   .need-ticker-track,
   .js .need.is-live .need-door,
   .js .need.is-live .need-door-media,
-  .js .need.is-live .need-door-top,
-  .js .need.is-live .need-door-body,
+  .js .need.is-live .need-door-copy,
   .need-door::after,
   .need-chosen img,
   .need-panel,
