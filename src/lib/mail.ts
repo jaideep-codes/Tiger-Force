@@ -1,30 +1,75 @@
+import nodemailer from 'nodemailer';
 import type { Enquiry } from './enquiry.ts';
 
-export async function sendEnquiryEmail(item: Enquiry, fetchImpl: typeof fetch = fetch) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.ENQUIRY_FROM;
-  if (!apiKey || !from) throw new Error('Email is not configured.');
+export type MailMessage = {
+  from: string;
+  to: string;
+  replyTo?: string;
+  subject: string;
+  text: string;
+};
 
-  const to = process.env.ENQUIRY_TO || 'info@tigerforcegroup.com';
+export type SendMail = (message: MailMessage) => Promise<void>;
+
+function smtpPort() {
+  const port = Number(process.env.SMTP_PORT || 465);
+  return Number.isInteger(port) && port > 0 ? port : 465;
+}
+
+function smtpSecure(port: number) {
+  if (process.env.SMTP_SECURE === 'true') return true;
+  if (process.env.SMTP_SECURE === 'false') return false;
+  return port === 465;
+}
+
+async function sendWithSmtp(message: MailMessage) {
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+  if (!user || !pass) throw new Error('Email is not configured.');
+
+  const port = smtpPort();
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST?.trim() || 'smtpout.secureserver.net',
+    port,
+    secure: smtpSecure(port),
+    auth: { user, pass },
+  });
+
+  await transporter.sendMail({
+    from: message.from,
+    to: message.to,
+    replyTo: message.replyTo,
+    subject: message.subject,
+    text: message.text,
+  });
+}
+
+export async function sendEnquiryEmail(item: Enquiry, sendMail: SendMail = sendWithSmtp) {
+  const from = process.env.ENQUIRY_FROM?.trim();
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+  if (!from || !user || !pass) throw new Error('Email is not configured.');
+
+  const to = process.env.ENQUIRY_TO?.trim() || 'info@tigerforcegroup.com';
   const lines = [
     `Name: ${item.name}`,
     `Phone: ${item.phone}`,
-    item.email ? `Email: ${item.email}` : '',
+    item.email ? `Email: ${item.email}` : null,
     `Service: ${item.service}`,
     '',
     item.message,
-  ].filter((line) => line !== '');
+  ].filter((line) => line !== null);
 
-  const response = await fetchImpl('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  try {
+    await sendMail({
       from,
-      to: [to],
-      reply_to: item.email || undefined,
+      to,
+      replyTo: item.email || undefined,
       subject: `${item.service} enquiry from ${item.name}`,
       text: lines.join('\n'),
-    }),
-  });
-  if (!response.ok) throw new Error('The enquiry email could not be sent.');
+    });
+  } catch (reason) {
+    if (reason instanceof Error && reason.message === 'Email is not configured.') throw reason;
+    throw new Error('The enquiry email could not be sent.');
+  }
 }
