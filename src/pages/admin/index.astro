@@ -7,7 +7,7 @@ import { DOCUMENT_LIMITS } from '../../lib/documents';
 import { GALLERY_LIMITS } from '../../lib/gallery';
 import { PHOTO_LIMIT, PHOTO_SIZE_ERROR } from '../../lib/gallery-files';
 import { LOGO_LIMIT } from '../../lib/logos';
-import { getClients, getCms, getDocuments, getEnquiries, getGallery } from '../../lib/store';
+import { getClients, getCms, getDocuments, getEnquiries, getGallery, OFFICE_LIMIT } from '../../lib/store';
 
 export const prerender = false;
 
@@ -93,17 +93,48 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
             Phone numbers
             <textarea name="phones" rows="3" required>{cms.site.phones.join('\n')}</textarea>
           </label>
-          {cms.site.offices.map((office, index) => (
-            <fieldset>
-              <legend>Office {index + 1}</legend>
-              <label>Label <input name="label" value={office.label} required /></label>
-              <label>Address <input name="line" value={office.line} required /></label>
-            </fieldset>
-          ))}
+          <label class="span-2">
+            WhatsApp number
+            <input name="whatsapp" type="tel" inputmode="tel" maxlength="20" value={cms.site.whatsapp} required />
+          </label>
+          <div class="desk-block">
+            <div class="desk-subhead">
+              <h2>Offices</h2>
+              <button class="desk-add" type="button" data-add-office data-max={OFFICE_LIMIT}>Add office</button>
+            </div>
+            <p class="desk-note">Shown on the contact page. The first office also appears in the footer.</p>
+            <div class="office-list" data-office-list>
+              {cms.site.offices.map((office, index) => (
+                <fieldset class="office-row" data-row="office">
+                  <legend>Office {index + 1}</legend>
+                  <label>Label <input name="label" value={office.label} required maxlength="40" /></label>
+                  <label>Address <input name="line" value={office.line} required maxlength="120" /></label>
+                  <div class="row-actions">
+                    <button type="button" data-move="up">Move up</button>
+                    <button type="button" data-move="down">Move down</button>
+                    <button type="button" data-remove>Remove</button>
+                  </div>
+                </fieldset>
+              ))}
+            </div>
+          </div>
           <p class="desk-error" role="alert" data-error></p>
           <p class="desk-ok" data-ok hidden>Contact details saved.</p>
           <button class="btn btn-yellow" type="submit">Save contact details</button>
         </form>
+
+        <template id="tpl-office">
+          <fieldset class="office-row" data-row="office">
+            <legend>Office</legend>
+            <label>Label <input name="label" required maxlength="40" /></label>
+            <label>Address <input name="line" required maxlength="120" /></label>
+            <div class="row-actions">
+              <button type="button" data-move="up">Move up</button>
+              <button type="button" data-move="down">Move down</button>
+              <button type="button" data-remove>Remove</button>
+            </div>
+          </fieldset>
+        </template>
       </section>
 
       <section id="clients" data-panel hidden>
@@ -550,28 +581,91 @@ const formatter = new Intl.DateTimeFormat('en-IN', {
     if (!response.ok) throw new Error(data.error || 'Save failed.');
   }
 
-  document.querySelector('#contact-form')?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget as HTMLFormElement;
-    const error = form.querySelector<HTMLElement>('[data-error]')!;
-    const ok = form.querySelector<HTMLElement>('[data-ok]')!;
-    error.textContent = '';
-    ok.hidden = true;
-    const data = new FormData(form);
-    const labels = data.getAll('label').map(String);
-    const lines = data.getAll('line').map(String);
-    try {
-      await send('/api/admin/site', {
-        email: data.get('email'),
-        emailAlt: data.get('emailAlt'),
-        phones: String(data.get('phones') || '').split('\n'),
-        offices: labels.map((label, index) => ({ label, line: lines[index] || '' })),
+  const contactForm = document.querySelector<HTMLFormElement>('#contact-form');
+  if (contactForm) {
+    const contactError = contactForm.querySelector<HTMLElement>('[data-error]')!;
+    const contactOk = contactForm.querySelector<HTMLElement>('[data-ok]')!;
+    const officeList = contactForm.querySelector<HTMLElement>('[data-office-list]');
+
+    const resetContactStatus = () => {
+      contactError.textContent = '';
+      contactOk.hidden = true;
+    };
+
+    const numberOffices = () => {
+      officeList?.querySelectorAll<HTMLElement>('[data-row="office"]').forEach((row, index) => {
+        const legend = row.querySelector('legend');
+        if (legend) legend.textContent = `Office ${index + 1}`;
       });
-      ok.hidden = false;
-    } catch (reason) {
-      error.textContent = reason instanceof Error ? reason.message : 'Save failed.';
-    }
-  });
+    };
+
+    contactForm.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !officeList) return;
+      const add = target.closest<HTMLButtonElement>('[data-add-office]');
+      if (add) {
+        resetContactStatus();
+        const template = document.querySelector<HTMLTemplateElement>('#tpl-office');
+        const source = template?.content.querySelector('fieldset');
+        if (!source) return;
+        const max = Number(add.dataset.max || 0);
+        if (max && officeList.children.length >= max) {
+          contactError.textContent = `Keep the offices to ${max}.`;
+          return;
+        }
+        const row = source.cloneNode(true);
+        officeList.append(row);
+        numberOffices();
+        if (row instanceof HTMLElement) {
+          row.querySelector<HTMLInputElement>('[name="label"]')?.focus();
+          row.scrollIntoView({ block: 'nearest' });
+        }
+        return;
+      }
+
+      const button = target.closest<HTMLButtonElement>('button');
+      const row = button?.closest<HTMLElement>('[data-row="office"]');
+      if (!button || !row) return;
+      resetContactStatus();
+      if (button.hasAttribute('data-remove')) {
+        if (officeList.children.length <= 1) {
+          contactError.textContent = 'Keep at least one office.';
+          return;
+        }
+        row.remove();
+        numberOffices();
+        return;
+      }
+      if (button.dataset.move === 'up' && row.previousElementSibling) {
+        officeList.insertBefore(row, row.previousElementSibling);
+        numberOffices();
+      }
+      if (button.dataset.move === 'down' && row.nextElementSibling) {
+        officeList.insertBefore(row.nextElementSibling, row);
+        numberOffices();
+      }
+    });
+
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      resetContactStatus();
+      const data = new FormData(contactForm);
+      const labels = data.getAll('label').map(String);
+      const lines = data.getAll('line').map(String);
+      try {
+        await send('/api/admin/site', {
+          email: data.get('email'),
+          emailAlt: data.get('emailAlt'),
+          phones: String(data.get('phones') || '').split('\n'),
+          whatsapp: data.get('whatsapp'),
+          offices: labels.map((label, index) => ({ label, line: lines[index] || '' })),
+        });
+        contactOk.hidden = false;
+      } catch (reason) {
+        contactError.textContent = reason instanceof Error ? reason.message : 'Save failed.';
+      }
+    });
+  }
 
   const clientsForm = document.querySelector<HTMLFormElement>('#clients-form');
   if (clientsForm) {

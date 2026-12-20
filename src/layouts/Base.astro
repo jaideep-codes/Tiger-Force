@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { ClientRouter } from 'astro:transitions';
-import { whatsappDisplay, whatsappLink } from '../data/site';
+import { whatsappLink } from '../data/site';
 import { getSite } from '../lib/store';
 
 interface Props {
@@ -21,7 +21,8 @@ const canonical = new URL(Astro.url.pathname, origin).href;
 const shareImage = new URL('/media/hero/lobby-inspection.jpg', origin).href;
 const phoneDigits = (site.phones[0] ?? '').replace(/\D/g, '');
 const phoneE164 = phoneDigits.length === 10 ? `+91${phoneDigits}` : `+${phoneDigits}`;
-const whatsapp = whatsappLink('Hello Tiger Force, I would like to share a requirement.');
+const whatsapp = whatsappLink(site.whatsapp, 'Hello Tiger Force, I would like to share a requirement.');
+const whatsappDisplay = site.whatsappDisplay;
 const business = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',

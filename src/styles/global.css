@@ -601,6 +601,16 @@ body:has([data-scene]) .site-header:not(.is-solid) .nav-toggle span {
   box-shadow: inset 3px 0 var(--yellow);
 }
 
+.submenu-services a {
+  color: var(--gold-ink);
+  font-weight: 600;
+}
+
+.submenu-services a:hover,
+.submenu-services a[aria-current="page"] {
+  color: var(--gold-ink);
+}
+
 .nav-parent[aria-expanded="true"] + .submenu {
   opacity: 1;
   visibility: visible;
@@ -2094,6 +2104,10 @@ body:has([data-scene]) .site-header:not(.is-solid) .nav-toggle span {
   text-wrap: pretty;
 }
 
+.prose.is-mission p {
+  font-size: 21px;
+}
+
 .prose h2 {
   margin: 52px 0 18px;
   font-size: clamp(30px, 3vw, 42px);
@@ -2637,6 +2651,145 @@ html:not(.js) .dossier-panel[hidden] {
   font-weight: 400;
 }
 
+.guard-tech {
+  display: grid;
+  gap: 0;
+  margin: 8px 0 0;
+}
+
+.guard-tech article {
+  padding: 28px 0 8px;
+  border-top: 2px solid var(--ink);
+}
+
+.guard-tech .checks {
+  margin-bottom: 12px;
+}
+
+.guard-tech-split {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 8px 28px;
+  align-items: start;
+}
+
+.guard-tech-split.is-vehicle {
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.guard-tech-figure {
+  margin: 4px 0 20px;
+  background: var(--white);
+}
+
+.guard-tech-split .guard-tech-figure {
+  margin: 4px 0 12px;
+}
+
+.guard-tech-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.guard-tech-figure.is-kiosk,
+.guard-tech-figure.is-portrait,
+.guard-tech-figure.is-square {
+  background: transparent;
+}
+
+.guard-tech-lead {
+  margin: 8px 0 12px;
+  font-family: var(--label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.guard-steps,
+.guard-flow {
+  display: grid;
+  gap: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.guard-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.guard-steps.is-four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.guard-flow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.guard-steps li,
+.guard-flow li {
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.guard-steps b,
+.guard-flow b {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-ink);
+}
+
+.guard-steps strong,
+.guard-flow strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.guard-steps span,
+.guard-flow span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.guard-points {
+  margin: 0 0 12px;
+}
+
+.guard-points div {
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.guard-points dt {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.guard-points dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
 .crew-lead {
   align-items: center;
 }
@@ -2680,6 +2833,10 @@ html:not(.js) .dossier-panel[hidden] {
 
 .prose-figure.is-wide {
   aspect-ratio: 1024 / 465;
+}
+
+.prose-figure.is-patient-support {
+  aspect-ratio: 445 / 278;
 }
 
 .aside-phone {
@@ -2743,39 +2900,6 @@ html:not(.js) .dossier-panel[hidden] {
   align-items: start;
 }
 
-.uniform-band {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  padding: 12px 8px;
-  background: #fff;
-  border: 1px solid var(--rule);
-  overflow-x: auto;
-}
-
-.uniform-shot {
-  display: flex;
-  flex: 1 0 148px;
-  flex-direction: column;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: #fff;
-  cursor: zoom-in;
-}
-
-.uniform-shot:last-child {
-  flex-grow: 1.7;
-}
-
-.uniform-shot img {
-  width: 100%;
-  height: min(46vh, 460px);
-  object-fit: contain;
-  object-position: center bottom;
-}
-
 .photo {
   position: relative;
   display: block;
@@ -2789,16 +2913,6 @@ html:not(.js) .dossier-panel[hidden] {
 
 .photo-scene {
   aspect-ratio: 3 / 2;
-}
-
-@media (max-width: 760px) {
-  .uniform-shot {
-    flex-basis: 42vw;
-  }
-
-  .uniform-shot img {
-    height: 280px;
-  }
 }
 
 .photo img {
@@ -3447,6 +3561,13 @@ html:not(.js) .dossier-panel[hidden] {
     box-shadow: none;
   }
 
+  .submenu-services a,
+  .submenu-services a:hover,
+  .submenu-services a[aria-current="page"] {
+    color: var(--gold-ink);
+    font-weight: 600;
+  }
+
   .hero {
     grid-template-columns: 1fr;
     min-height: 0;
@@ -3665,6 +3786,10 @@ html:not(.js) .dossier-panel[hidden] {
     font-size: 16px;
   }
 
+  .prose.is-mission p {
+    font-size: 20px;
+  }
+
   .brand img {
     width: 72px;
   }
@@ -3745,7 +3870,10 @@ html:not(.js) .dossier-panel[hidden] {
   .doc-grid,
   .guard-cols,
   .guard-stats,
-  .guard-rhythm ul {
+  .guard-rhythm ul,
+  .guard-steps,
+  .guard-steps.is-four,
+  .guard-flow {
     grid-template-columns: 1fr;
   }
 
@@ -4047,7 +4175,8 @@ h3 em,
   font-family: var(--label);
   font-weight: 600;
   font-style: normal;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   font-variation-settings: normal;
 }
 
@@ -4056,7 +4185,7 @@ h3 em,
   font-family: inherit;
   font-style: normal;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.02em;
   font-variation-settings: normal;
   background: var(--gold-grad);
   -webkit-background-clip: text;
@@ -4067,6 +4196,10 @@ h3 em,
 .banner-lede {
   font-size: 19px;
   color: var(--text);
+}
+
+.banner.tone-manpower .banner-lede {
+  font-size: 21px;
 }
 
 .prose {
@@ -4368,6 +4501,23 @@ h3 em,
 }
 
 @media (max-width: 800px) {
+  .guard-steps,
+  .guard-steps.is-four,
+  .guard-flow,
+  .guard-tech-split,
+  .guard-tech-split.is-vehicle {
+    grid-template-columns: 1fr;
+  }
+
+  .guard-tech-figure.is-kiosk,
+  .guard-tech-figure.is-portrait {
+    max-width: 220px;
+  }
+
+  .guard-tech-figure.is-square {
+    max-width: 280px;
+  }
+
   .coda-doors {
     grid-template-columns: minmax(0, 1fr);
   }

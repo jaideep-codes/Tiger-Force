@@ -1,9 +1,12 @@
 ---
-import { aboutLinks, serviceLinks, whatsappDisplay, whatsappLink } from '../data/site';
+import { aboutLinks, serviceLinks } from '../data/site';
+import { getSite } from '../lib/store';
 import PhoneIcon from './PhoneIcon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 
-const whatsapp = whatsappLink();
+const site = await getSite();
+const whatsapp = site.whatsappHref;
+const whatsappDisplay = site.whatsappDisplay;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (path === href ? 'page' : undefined);
 const inGroup = (links: { href: string }[]) => links.some((link) => link.href === path);
@@ -28,7 +31,7 @@ const inGroup = (links: { href: string }[]) => links.some((link) => link.href ==
       </li>
       <li class="has-menu" data-active={inGroup(serviceLinks) || undefined}>
         <button type="button" class="nav-parent" aria-expanded="false">Services</button>
-        <ul class="submenu">
+        <ul class="submenu submenu-services">
           {serviceLinks.map((link) => (
             <li><a href={link.href} aria-current={current(link.href)}>{link.label}</a></li>
           ))}

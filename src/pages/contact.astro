@@ -3,12 +3,11 @@ import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
-import { whatsappDisplay, whatsappLink } from '../data/site';
 import { getSite } from '../lib/store';
 
 const site = await getSite();
 const featuredDigits = '9818331636';
-const whatsappHref = whatsappLink();
+const whatsappHref = site.whatsappHref;
 
 function digitsOf(phone: string) {
   const digits = phone.replace(/\D/g, '');
@@ -85,7 +84,7 @@ function digitsOf(phone: string) {
         <h2>WhatsApp</h2>
         <a class="info-big info-wa" href={whatsappHref} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon />
-          <span>{whatsappDisplay}</span>
+          <span>{site.whatsappDisplay}</span>
         </a>
       </div>
       <div class="info-block">

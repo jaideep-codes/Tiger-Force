@@ -13,25 +13,27 @@ const gallery = await getGallery();
 const documents = await getDocuments();
 const pages = applyGalleryShowcase(applyDocumentShowcase(showcasePages, documents), gallery);
 
+const isUniform = (src: string) => {
+  const file = src.toLowerCase();
+  return file.includes('/studio-') || file.includes('/material-');
+};
 const albumOf = (src: string) => {
   const file = src.toLowerCase();
-  if (file.includes('/studio-') || file.includes('/material-')) return 'Uniform';
   if (file.includes('housekeep')) return 'Housekeeping';
   if (file.includes('manpower') || file.endsWith('picture-20.jpg')) return 'Manpower';
   if (file.includes('training') || file.endsWith('picture-12.jpg')) return 'Training';
   return 'Security';
 };
 const albums = ['Housekeeping', 'Security', 'Training', 'Manpower'].flatMap((title) => {
-  const photos = gallery.photos.filter((shot) => albumOf(shot.src) === title);
+  const photos = gallery.photos.filter((shot) => !isUniform(shot.src) && albumOf(shot.src) === title);
   return photos.length ? [{ title, photos }] : [];
 });
-const uniforms = gallery.photos.filter((shot) => albumOf(shot.src) === 'Uniform');
 ---
 
 <Base title={gallery.title} description={gallery.lede}>
   <PageBanner title={gallery.title} lede={gallery.lede} current="Gallery" />
   <div class="page-wide">
-    {albums.length === 0 && uniforms.length === 0 ? (
+    {albums.length === 0 ? (
       <p class="photo-empty">No photographs yet.</p>
     ) : (
       albums.map((album) => (
@@ -50,18 +52,6 @@ const uniforms = gallery.photos.filter((shot) => albumOf(shot.src) === 'Uniform'
           </div>
         </section>
       ))
-    )}
-    {uniforms.length > 0 && (
-      <section class="gallery-set" aria-labelledby="gallery-uniform">
-        <h2 id="gallery-uniform">Uniform</h2>
-        <div class="uniform-band">
-          {uniforms.map((shot) => (
-            <button type="button" class="uniform-shot" data-full={fullSize(shot.src)} data-alt={shot.alt}>
-              <img {...responsive(shot.src, '(max-width: 760px) 46vw, 16vw')} alt={shot.alt} loading="lazy" />
-            </button>
-          ))}
-        </div>
-      </section>
     )}
   </div>
   <Lightbox />

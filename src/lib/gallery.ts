@@ -27,18 +27,16 @@ const DEFAULT_PHOTOS: GalleryPhoto[] = [
   { src: '/media/gallery/lobby-inspection.jpg', alt: 'A supervisor briefing a line of Tiger Force guards.', label: 'Briefing' },
   { src: '/media/gallery/training-parade.jpg', alt: 'Guards drilling outdoors under instruction.', label: 'Drill' },
   { src: '/media/gallery/training-session.jpg', alt: 'Guards taking notes in a classroom session.', label: 'Classroom' },
-  { src: '/media/gallery/picture-20.jpg', alt: 'Tiger Force staff at an exhibition desk.', label: 'Exhibition' },
+  { src: '/media/gallery/manpower-team.jpg', alt: 'Tiger Force manpower staff in reception, food and beverage, accounts, back office, IT desk and call centre roles.', label: 'Manpower team' },
+  { src: '/media/manpower-patient-support.jpg', alt: 'A Tiger Force attendant pushing an elderly patient in a wheelchair through a hospital corridor.', label: 'Patient support' },
+  { src: '/media/gallery/manpower-stretcher.jpg', alt: 'Two Tiger Force attendants moving a patient on a hospital stretcher.', label: 'Stretcher transfer' },
+  { src: '/media/gallery/manpower-wheelchair.jpg', alt: 'A Tiger Force attendant pushing a patient in a wheelchair past hospital department signs.', label: 'Wheelchair escort' },
   { src: '/media/gallery/team-salute.jpg', alt: 'A Tiger Force team saluting outdoors.', label: 'Team salute' },
-  { src: '/media/gallery/material-salute.jpg', alt: 'A Tiger Force guard in full uniform, saluting.', label: 'Salute' },
-  { src: '/media/gallery/material-pair-salute.jpg', alt: 'Two Tiger Force guards saluting side by side.', label: 'Two saluting' },
-  { src: '/media/gallery/material-radio.jpg', alt: 'A Tiger Force guard speaking on a handheld radio.', label: 'Radio' },
-  { src: '/media/gallery/material-detector.jpg', alt: 'A Tiger Force guard holding a handheld metal detector.', label: 'Metal detector' },
-  { src: '/media/gallery/material-ceremonial.jpg', alt: 'A Tiger Force guard in ceremonial sash and gaiters.', label: 'Ceremonial' },
-  { src: '/media/gallery/material-squad.jpg', alt: 'Six Tiger Force guards posed together.', label: 'The squad' },
 ];
 
 const shippedSrcs = new Set([
   ...DEFAULT_PHOTOS.map((photo) => photo.src),
+  '/media/manpower-front.jpg',
   '/media/manpower-front.webp',
   '/media/housekeeping-2.jpg',
   '/media/housekeeping-hospital.jpg',
@@ -53,6 +51,12 @@ const shippedSrcs = new Set([
   '/media/gallery/housekeeping-industrial-services.jpg',
   '/media/gallery/picture-1.jpg',
   '/media/gallery/picture-20.jpg',
+  '/media/gallery/material-salute.jpg',
+  '/media/gallery/material-pair-salute.jpg',
+  '/media/gallery/material-radio.jpg',
+  '/media/gallery/material-detector.jpg',
+  '/media/gallery/material-ceremonial.jpg',
+  '/media/gallery/material-squad.jpg',
 ]);
 
 function text(value: unknown) {

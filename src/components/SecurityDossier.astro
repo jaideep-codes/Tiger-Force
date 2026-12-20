@@ -65,6 +65,100 @@ const events = [
   'Motor Car Rally',
   'Amway Show 2011',
 ];
+
+const technologies = [
+  'Face attendance kiosk',
+  'Mobile attendance',
+  'Guard patrol',
+  'Anti-sleep alarm',
+  'Visitor management',
+  'Material movement',
+  'QR vehicle entry',
+];
+
+const kioskPoints = [
+  'Speedy recognition with dynamic capacity, even with a mask.',
+  'Better hygiene with touchless biometric authentication.',
+  'Capture range of 2 metres, with a customisable option.',
+  'Geofencing technology.',
+  'Real-time cloud reporting at your fingertips.',
+  'Easy Android-based setup.',
+  'Wider pose-angle capture, compatible with leading hardware providers.',
+  'Low mobile storage memory required.',
+];
+
+const mobilePoints = [
+  'A guard can use their own mobile to mark attendance, or a single site device is enough to mark attendance of all guards.',
+  'AI-powered face recognition and geo-fenced check-ins ensure guards mark duty only from the site.',
+  'Significant cost savings by reducing hardware and device requirements.',
+  'Real-time reporting to the correct stakeholders for immediate visibility.',
+  'Automated daily reports shared with clients for transparency and accountability.',
+];
+
+const patrolSteps = [
+  { n: '01', title: 'Identity verification' },
+  { n: '02', title: 'Geo-fencing check' },
+  { n: '03', title: 'Proof collection' },
+];
+
+const sleepPoints = [
+  {
+    title: 'Automated wake-up alerts',
+    text: 'The system triggers scheduled alarms, for example every 40 minutes, on the guard’s mobile device to prevent drowsiness and keep the guard alert during long or night shifts.',
+  },
+  {
+    title: 'Guard verification through face recognition',
+    text: 'When the alarm rings, the guard must verify identity by face recognition or selfie capture, confirming that the guard is physically present and awake.',
+  },
+  {
+    title: 'Location confirmation via QR code scanning',
+    text: 'After verification, the guard scans QR codes placed at checkpoints, confirming that the guard is at the correct location and actively patrolling.',
+  },
+  {
+    title: 'Activity proof submission',
+    text: 'The system prompts checkpoint-specific tasks or checklists and requires real-time photo or activity proof, so duties are recorded as they are carried out.',
+  },
+  {
+    title: 'Instant reporting to the command centre',
+    text: 'Verification data, photos, checklist responses and timestamps sync at once to the command centre, giving real-time visibility, accountability and incident prevention.',
+  },
+];
+
+const visitorSteps = [
+  'The visitor arrives at reception. The guard asks the visitor to fill in personal details, along with the person to meet.',
+  'The visitor enters the details on the kiosk and submits them, which sends an approval notification to the host.',
+  'The host receives an instant notification, with the option to accept or decline.',
+  'The visitor is allowed in on host approval. If the request is rejected, entry is denied.',
+];
+
+const visitorScreens = [
+  { app: 'Tmark', role: 'Gatekeeper App', text: 'Visitor details, including a photograph, are captured at the gate.' },
+  { app: 'Tuser', role: 'Host – Approver App', text: 'The host receives the approval request and accepts or declines it.' },
+  { app: 'Tmark', role: 'Gatekeeper App', text: 'The gatekeeper sees the host’s response, and entry is allowed or refused.' },
+];
+
+const materialBenefits = [
+  'End-to-end visibility of material inflow and outflow.',
+  'Prevents unauthorised material movement.',
+  'Digital documentation for each movement, ensuring full traceability.',
+  'Reduces manual errors.',
+  'Improves operational accountability across all site activities.',
+];
+
+const materialScreens = [
+  { app: 'Tmark', role: 'Gatekeeper App', text: 'When a vehicle is at the gate, the gatekeeper captures challan, driver, vehicle and material details, with photographs.' },
+  { app: 'Tuser', role: 'Approver App', text: 'The supervisor receives the request and allows or disallows the movement.' },
+  { app: 'Tmark', role: 'Gatekeeper App', text: 'The gatekeeper receives the supervisor’s response, and the vehicle is allowed in or out.' },
+];
+
+const vehicleAdvantages = [
+  'No setup cost',
+  'No maintenance cost',
+  'Enhanced security',
+  'Efficiency',
+  'User-friendly',
+  'Scalable',
+];
 ---
 
 <div class="guard">
@@ -273,6 +367,215 @@ const events = [
         Tiger Force specialises in security consultancy: an in-depth analysis of the security environment of the
         client’s premises, and recommendations that are cost-effective and cost-reducing.
       </p>
+    </li>
+
+    <li data-reveal>
+      <p class="guard-index">04</p>
+      <h2>Technologies at work</h2>
+      <p>
+        Tiger Force Group develops, designs and manages intelligent, site-specific solutions tailored to meet the unique
+        operational needs of every infrastructure.
+      </p>
+      <ul class="guard-segments" aria-label="Technologies at work">
+        {technologies.map((name) => <li>{name}</li>)}
+      </ul>
+
+      <div class="guard-tech">
+        <article>
+          <h3>Face attendance kiosk</h3>
+          <div class="guard-tech-split">
+            <figure class="guard-tech-figure is-kiosk">
+              <img
+                {...responsive('/media/tech/face-kiosk.jpg', '(max-width: 800px) 220px, 240px')}
+                alt="Touchless face attendance kiosk recognising a person wearing a mask."
+                loading="lazy"
+              />
+            </figure>
+            <div>
+              <p>
+                A smart attendance kiosk with touchless face recognition and cloud attendance. It works on fast-paced
+                construction sites and in stable corporate environments, for employees, workers and daily house-help.
+              </p>
+              <ul class="checks">
+                {kioskPoints.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <h3>Mobile attendance system</h3>
+          <div class="guard-tech-split">
+            <figure class="guard-tech-figure is-portrait">
+              <img
+                {...responsive('/media/tech/mobile-attendance.jpg', '(max-width: 800px) 220px, 240px')}
+                alt="Guards marking attendance on their mobile phones."
+                loading="lazy"
+              />
+            </figure>
+            <div>
+              <p>Self mobile attendance, or single shift cell attendance, with real time and geo-fencing.</p>
+              <ul class="checks">
+                {mobilePoints.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <h3>Guard patrol system</h3>
+          <p>
+            QR checkpoints are placed across the site, including storage, the perimeter, the office, the truck apron,
+            parking and security posts. Each patrol is verified in three steps, and the patrol report is sent on mail.
+          </p>
+          <figure class="guard-tech-figure">
+            <img
+              {...responsive('/media/tech/guard-patrol.jpg', '(max-width: 800px) 100vw, 760px')}
+              alt="Warehouse site map with QR checkpoints at storage, the perimeter, the office, the truck apron, parking and security."
+              loading="lazy"
+            />
+          </figure>
+          <ol class="guard-steps">
+            {patrolSteps.map((step) => (
+              <li>
+                <b>{step.n}</b>
+                <strong>{step.title}</strong>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <article>
+          <h3>Anti-sleep alarm system</h3>
+          <div class="guard-tech-split">
+            <figure class="guard-tech-figure is-portrait">
+              <img
+                {...responsive('/media/tech/anti-sleep.jpg', '(max-width: 800px) 220px, 240px')}
+                alt="A guard asleep at a night post, the situation the anti-sleep alarm is meant to prevent."
+                loading="lazy"
+              />
+            </figure>
+            <dl class="guard-points">
+              {sleepPoints.map((item) => (
+                <div>
+                  <dt>{item.title}</dt>
+                  <dd>{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </article>
+
+        <article>
+          <h3>Visitor management system</h3>
+          <p>
+            The visitor management system digitises and automates visitor entry at site gates and receptions. It
+            replaces manual registers with a smart application that records visitor details, captures photographs, and
+            maintains secure entry logs.
+          </p>
+          <figure class="guard-tech-figure">
+            <img
+              {...responsive('/media/tech/visitor-workflow.jpg', '(max-width: 800px) 100vw, 760px')}
+              alt="Visitor management workflow from arrival and the Tmark guard app through host approval on Tuser."
+              loading="lazy"
+            />
+          </figure>
+          <p class="guard-tech-lead">Working</p>
+          <figure class="guard-tech-figure">
+            <img
+              {...responsive('/media/security-tech/visitor-working.jpg', '(max-width: 800px) 100vw, 760px')}
+              alt="Four steps of visitor entry: arrival at reception, details on the kiosk, host approval, and entry."
+              loading="lazy"
+            />
+          </figure>
+          <ol class="guard-steps is-four">
+            {visitorSteps.map((text, index) => (
+              <li>
+                <b>{String(index + 1).padStart(2, '0')}</b>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="guard-tech-lead">Screens</p>
+          <figure class="guard-tech-figure">
+            <img
+              {...responsive('/media/security-tech/visitor-screens.jpg', '(max-width: 800px) 100vw, 760px')}
+              alt="Tmark gatekeeper screens and the Tuser host approver screen for visitor entry."
+              loading="lazy"
+            />
+          </figure>
+          <ol class="guard-flow">
+            {visitorScreens.map((screen) => (
+              <li>
+                <b>{screen.app}</b>
+                <strong>{screen.role}</strong>
+                <span>{screen.text}</span>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <article>
+          <h3>Material movement system</h3>
+          <p>
+            At the gate, incoming and outgoing movements are recorded against the challan number, the material, the
+            truck and the driver. The gatekeeper captures the details, the supervisor approves or denies the request,
+            and the gatekeeper acts on that response.
+          </p>
+          <figure class="guard-tech-figure">
+            <img
+              {...responsive('/media/tech/material-movement.jpg', '(max-width: 800px) 100vw, 760px')}
+              alt="Material movement at the gate, with incoming and outgoing vehicles checked by guards."
+              loading="lazy"
+            />
+          </figure>
+          <p class="guard-tech-lead">Benefits</p>
+          <ul class="checks">
+            {materialBenefits.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="guard-tech-lead">Screens</p>
+          <figure class="guard-tech-figure">
+            <img
+              {...responsive('/media/security-tech/material-screens.jpg', '(max-width: 800px) 100vw, 760px')}
+              alt="Tmark gatekeeper screens and the Tuser supervisor screen for material in and out."
+              loading="lazy"
+            />
+          </figure>
+          <ol class="guard-flow">
+            {materialScreens.map((screen) => (
+              <li>
+                <b>{screen.app}</b>
+                <strong>{screen.role}</strong>
+                <span>{screen.text}</span>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <article>
+          <h3>QR-based vehicle entry and exit</h3>
+          <div class="guard-tech-split is-vehicle">
+            <figure class="guard-tech-figure is-square">
+              <img
+                {...responsive('/media/tech/qr-vehicle.jpg', '(max-width: 800px) 100vw, 280px')}
+                alt="A guard scanning a QR code for vehicle entry at a barrier."
+                loading="lazy"
+              />
+            </figure>
+            <div>
+              <p>
+                A QR-based entry and exit system for facility security and vehicle management. It is a cost-effective
+                solution that does not need complex hardware installations or ongoing maintenance, and it is straightforward
+                for both administrators and vehicle owners.
+              </p>
+              <p class="guard-tech-lead">Key advantages</p>
+              <ul class="guard-segments" aria-label="QR vehicle entry advantages">
+                {vehicleAdvantages.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
     </li>
   </ol>
 </div>

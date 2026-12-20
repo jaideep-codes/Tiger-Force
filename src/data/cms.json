@@ -7,6 +7,7 @@
       "9818331636",
       "01146091507"
     ],
+    "whatsapp": "9266972224",
     "offices": [
       {
         "label": "Registered and Delhi office",
@@ -62,6 +63,92 @@
         "href": "/media/docs/sa-8000-2014.pdf",
         "cover": "/media/docs/sa-8000-2014-cover.jpg",
         "alt": "SA 8000:2014 social accountability certificate for Tiger Force Security Services."
+      }
+    ]
+  },
+  "gallery": {
+    "title": "Gallery",
+    "lede": "Guards in uniform, teams on post, and training in the field.",
+    "photos": [
+      {
+        "src": "/media/gallery/housekeeping-lobby-team.jpg",
+        "alt": "Tiger Force housekeeping staff posed in a hotel lobby, with colleagues mopping and wiping a wall behind them.",
+        "label": "Housekeeping team"
+      },
+      {
+        "src": "/media/gallery/housekeeping-pressure-wash.jpg",
+        "alt": "A Tiger Force worker pressure-washing a factory floor beside a yellow industrial cleaner.",
+        "label": "Floor cleaning"
+      },
+      {
+        "src": "/media/gallery/housekeeping-industrial-work.jpg",
+        "alt": "Tiger Force staff pressure-washing, scrubbing floors, wiping equipment and cleaning overhead beams in a factory.",
+        "label": "Industrial cleaning"
+      },
+      {
+        "src": "/media/gallery/housekeeping-industrial-services.jpg",
+        "alt": "A Tiger Force industrial cleaning poster showing floor, structure, plant and warehouse cleaning.",
+        "label": "Industrial services"
+      },
+      {
+        "src": "/media/gallery/lobby-formation.jpg",
+        "alt": "Tiger Force guards formed up in a glass lobby.",
+        "label": "On post"
+      },
+      {
+        "src": "/media/gallery/team-outdoor.jpg",
+        "alt": "Tiger Force guards lined up outside a site.",
+        "label": "The team"
+      },
+      {
+        "src": "/media/gallery/picture-12.jpg",
+        "alt": "A fire-extinguisher drill in an open yard.",
+        "label": "Fire drill"
+      },
+      {
+        "src": "/media/gallery/picture-1.jpg",
+        "alt": "A large Tiger Force parade on an open ground.",
+        "label": "Parade"
+      },
+      {
+        "src": "/media/gallery/picture-19.jpg",
+        "alt": "Tiger Force guards at an exhibition stand.",
+        "label": "Event duty"
+      },
+      {
+        "src": "/media/gallery/lobby-inspection.jpg",
+        "alt": "A supervisor briefing a line of Tiger Force guards.",
+        "label": "Briefing"
+      },
+      {
+        "src": "/media/gallery/training-parade.jpg",
+        "alt": "Guards drilling outdoors under instruction.",
+        "label": "Drill"
+      },
+      {
+        "src": "/media/gallery/training-session.jpg",
+        "alt": "Guards taking notes in a classroom session.",
+        "label": "Classroom"
+      },
+      {
+        "src": "/media/gallery/manpower-team.jpg",
+        "alt": "Tiger Force manpower staff in reception, food and beverage, accounts, back office, IT desk and call centre roles.",
+        "label": "Manpower team"
+      },
+      {
+        "src": "/media/gallery/manpower-stretcher.jpg",
+        "alt": "Two Tiger Force attendants moving a patient on a hospital stretcher.",
+        "label": "Stretcher transfer"
+      },
+      {
+        "src": "/media/gallery/manpower-wheelchair.jpg",
+        "alt": "A Tiger Force attendant pushing a patient in a wheelchair past hospital department signs.",
+        "label": "Wheelchair escort"
+      },
+      {
+        "src": "/media/gallery/team-salute.jpg",
+        "alt": "A Tiger Force team saluting outdoors.",
+        "label": "Team salute"
       }
     ]
   }

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { deny } from '../../../lib/auth';
-import { getCms, parseSite, saveCms } from '../../../lib/store';
+import { parseSite } from '../../../lib/contact';
+import { getCms, saveCms } from '../../../lib/store';
 
 export const prerender = false;
 

@@ -1,9 +1,21 @@
-/** Every WhatsApp link opens this chat. Call buttons stay on the office lines. */
-export const whatsappDigits = '919266972224';
-export const whatsappDisplay = '+91 9266972224';
+/** Default WhatsApp chat. Call buttons stay on the office lines. Admin can change the number. */
+export const defaultWhatsapp = '9266972224';
 
-export function whatsappLink(text?: string) {
-  const href = `https://wa.me/${whatsappDigits}`;
+export function whatsappDigits(phone = defaultWhatsapp) {
+  const digits = String(phone).replace(/\D/g, '');
+  if (digits.length === 10) return `91${digits}`;
+  if (digits.startsWith('0') && digits.length === 11) return `91${digits.slice(1)}`;
+  return digits;
+}
+
+export function whatsappDisplay(phone = defaultWhatsapp) {
+  const digits = whatsappDigits(phone);
+  if (digits.startsWith('91') && digits.length === 12) return `+91 ${digits.slice(2)}`;
+  return String(phone).trim() || whatsappDisplay(defaultWhatsapp);
+}
+
+export function whatsappLink(phone = defaultWhatsapp, text?: string) {
+  const href = `https://wa.me/${whatsappDigits(phone)}`;
   return text ? `${href}?text=${encodeURIComponent(text)}` : href;
 }
 
@@ -74,6 +86,10 @@ const clientLogoSectors: [string, Sector[]][] = [
   ['Government of Karnataka', ['Government institutes']],
   ['Aditi Mahavidyalaya', ['Government institutes']],
   ['NSIC', ['Government institutes']],
+  ['Krishna Medi Healthcare', ['Hospitals']],
+  ['Pushpanjali Medical Centre', ['Hospitals']],
+  ['Fortis C-DOC Hospital', ['Hospitals']],
+  ['Fortis La Femme Hospital', ['Hospitals']],
 ];
 
 export const clientLogos = clientLogoSectors
@@ -630,7 +646,7 @@ export const articles: Article[] = [
               },
               {
                 title: 'Post-Deployment',
-                text: 'A team stays for the first 24 days to settle the system: briefings, on-the-job training, day supervision, night checks, and a written update to the client.',
+                text: 'A team stays for the first 14 days to settle the system: briefings, on-the-job training, day supervision, night checks, and a written update to the client.',
               },
             ],
           },
@@ -642,9 +658,9 @@ export const articles: Article[] = [
     slug: 'security',
     title: 'Security Services',
     kicker: 'Security Services',
-    lede: 'Highly motivated, alert, responsible and efficient guarding personnel, with event security and security audit and consultancy.',
+    lede: 'Highly motivated, alert, responsible and efficient guarding personnel, with event security, security audit and consultancy, and site technology for attendance, patrol, visitors, material and vehicles.',
     description:
-      'Tiger Force Security Services: uniformed guarding, event security, and security audit and consultancy. Registered with the Directorate General Resettlement, Ministry of Defence.',
+      'Tiger Force Security Services: uniformed guarding, event security, security audit and consultancy, and technology for attendance, patrol, visitors, material movement and vehicle entry. Registered with the Directorate General Resettlement, Ministry of Defence.',
     image: '/media/gallery/lobby-inspection.jpg',
     imageAlt: 'Tiger Force guards on inspection in a corporate lobby.',
     sections: [
@@ -736,8 +752,18 @@ export const articles: Article[] = [
     lede: 'Talent-driven outsourcing of sales and operation, to enhance productivity while reducing the cost.',
     description:
       'Tiger Force Manpower Solutions, headed by Mr. Aditya Nanda under the guidance of Col. K. K. Nanda (Retd.). Food and beverage, reception, IT desk, back office, accounts and call centre.',
-    image: '/media/manpower-front.webp',
-    imageAlt: 'Tiger Force staff in housekeeping, construction, office and technical roles.',
+    image: '/media/manpower-front.jpg',
+    imageAlt: 'Tiger Force Manpower Solutions staff in food and beverage, reception, accounts, back-office, IT desk and call centre roles.',
+    images: [
+      {
+        src: '/media/manpower-front.jpg',
+        alt: 'Tiger Force Manpower Solutions staff in food and beverage, reception, accounts, back-office, IT desk and call centre roles.',
+      },
+      {
+        src: '/media/manpower-patient-support.jpg',
+        alt: 'A Tiger Force attendant pushing an elderly patient in a wheelchair through a hospital corridor.',
+      },
+    ],
     sections: [
       {
         blocks: [
@@ -763,6 +789,7 @@ export const articles: Article[] = [
               'Accounts Executives',
               'Receptionists',
               'Call Centre Solutions',
+              'General Duty Attendants in Hospitals',
             ],
           },
         ],

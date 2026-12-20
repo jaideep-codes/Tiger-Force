@@ -252,6 +252,15 @@
   background: var(--white);
 }
 
+.office-list {
+  display: grid;
+  gap: 12px;
+}
+
+.office-row .row-actions {
+  grid-column: 1 / -1;
+}
+
 .desk-form legend {
   padding: 0 6px;
   font-weight: 700;

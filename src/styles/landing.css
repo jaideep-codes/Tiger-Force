@@ -60,7 +60,7 @@
   width: calc(var(--film-h) * 0.8);
   margin: 0;
   overflow: hidden;
-  border: 1px solid rgba(227, 201, 143, 0.55);
+  border: 3px solid rgba(227, 201, 143, 0.55);
   background: #10151c;
 }
 
@@ -72,14 +72,14 @@
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(var(--yellow-hi), var(--yellow-hi)) left top / 16px 1px no-repeat,
-    linear-gradient(var(--yellow-hi), var(--yellow-hi)) left top / 1px 16px no-repeat,
-    linear-gradient(var(--yellow-hi), var(--yellow-hi)) right top / 16px 1px no-repeat,
-    linear-gradient(var(--yellow-hi), var(--yellow-hi)) right top / 1px 16px no-repeat,
-    linear-gradient(var(--yellow-hi), var(--yellow-hi)) left bottom / 16px 1px no-repeat,
-    linear-gradient(var(--yellow-hi), var(--yellow-hi)) left bottom / 1px 16px no-repeat,
-    linear-gradient(var(--yellow-hi), var(--yellow-hi)) right bottom / 16px 1px no-repeat,
-    linear-gradient(var(--yellow-hi), var(--yellow-hi)) right bottom / 1px 16px no-repeat;
+    linear-gradient(var(--yellow-hi), var(--yellow-hi)) left top / 18px 3px no-repeat,
+    linear-gradient(var(--yellow-hi), var(--yellow-hi)) left top / 3px 18px no-repeat,
+    linear-gradient(var(--yellow-hi), var(--yellow-hi)) right top / 18px 3px no-repeat,
+    linear-gradient(var(--yellow-hi), var(--yellow-hi)) right top / 3px 18px no-repeat,
+    linear-gradient(var(--yellow-hi), var(--yellow-hi)) left bottom / 18px 3px no-repeat,
+    linear-gradient(var(--yellow-hi), var(--yellow-hi)) left bottom / 3px 18px no-repeat,
+    linear-gradient(var(--yellow-hi), var(--yellow-hi)) right bottom / 18px 3px no-repeat,
+    linear-gradient(var(--yellow-hi), var(--yellow-hi)) right bottom / 3px 18px no-repeat;
 }
 
 .film-screen {
@@ -1434,6 +1434,16 @@ body:has(.need-go:not([hidden])) .reach {
     box-shadow 0.6s var(--ease);
 }
 
+.need-door-pick {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .need-door-media {
   position: relative;
   display: block;
@@ -1441,6 +1451,7 @@ body:has(.need-go:not([hidden])) .reach {
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background: #1a212b;
+  pointer-events: none;
 }
 
 .need-door-media img {
@@ -1459,8 +1470,8 @@ body:has(.need-go:not([hidden])) .reach {
   transition: filter 0.7s ease, transform 1.2s var(--ease);
 }
 
-.need-door[data-need-service-pick="Housekeeping"] .need-door-media img,
-.need-door[data-need-service-pick="Manpower"] .need-door-media img {
+.need-door[data-service="Housekeeping"] .need-door-media img,
+.need-door[data-service="Manpower"] .need-door-media img {
   --focus-x: 50%;
   --focus-y: 18%;
 }
@@ -1521,11 +1532,13 @@ body:has(.need-go:not([hidden])) .reach {
 
 .need-door-copy {
   position: relative;
-  z-index: 1;
+  z-index: 4;
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: 16px;
   padding: clamp(18px, 1.8vw, 26px);
+  pointer-events: none;
   background:
     radial-gradient(90% 70% at 100% 0%, rgba(201, 164, 92, 0.16), transparent 58%),
     var(--ink);
@@ -1594,12 +1607,23 @@ body:has(.need-go:not([hidden])) .reach {
 }
 
 .need-door-name {
+  position: relative;
+  z-index: 4;
+  width: fit-content;
   font-family: var(--display);
   font-size: clamp(26px, 2.5vw, 38px);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.02em;
   color: #fbf8f1;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.need-door-name:hover,
+.need-door-name:focus-visible {
+  color: var(--yellow-hi);
 }
 
 .need-door-note {
@@ -1663,7 +1687,7 @@ body:has(.need-go:not([hidden])) .reach {
 
 /* Hover lifts the door; a pick only marks it, so several can stay selected. */
 .need-door:hover,
-.need-door:focus-visible {
+.need-door:focus-within {
   transform: translateY(-4px);
   box-shadow: 0 40px 80px -36px rgba(15, 20, 26, 0.7);
   outline: 0;
@@ -1677,14 +1701,20 @@ body:has(.need-go:not([hidden])) .reach {
 }
 
 .need-door.is-picked:hover,
-.need-door.is-picked:focus-visible {
+.need-door.is-picked:focus-within {
   box-shadow:
     inset 0 0 0 2px var(--yellow),
     0 40px 80px -36px rgba(15, 20, 26, 0.7);
 }
 
-.need-door:focus-visible .need-door-frame {
+.need-door:focus-within .need-door-frame {
   border-color: var(--yellow-hi);
+}
+
+.need-door-pick:focus-visible,
+.need-door-name:focus-visible {
+  outline: 2px solid var(--yellow-hi);
+  outline-offset: 3px;
 }
 
 .need-door.is-picked .need-door-media img {
@@ -1692,7 +1722,7 @@ body:has(.need-go:not([hidden])) .reach {
 }
 
 .need-door:hover .need-door-media img,
-.need-door:focus-visible .need-door-media img {
+.need-door:focus-within .need-door-media img {
   filter: grayscale(0) contrast(1.05) brightness(1);
   transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -14px), 0) scale(calc(var(--focus-zoom) * 1.05));
 }
@@ -1708,25 +1738,25 @@ body:has(.need-go:not([hidden])) .reach {
 
 .need-door:hover .need-door-frame::before,
 .need-door:hover .need-door-frame::after,
-.need-door:focus-visible .need-door-frame::before,
-.need-door:focus-visible .need-door-frame::after {
+.need-door:focus-within .need-door-frame::before,
+.need-door:focus-within .need-door-frame::after {
   width: 44px;
   height: 44px;
   opacity: 1;
 }
 
 .need-door:hover .need-door-num::after,
-.need-door:focus-visible .need-door-num::after {
+.need-door:focus-within .need-door-num::after {
   width: 56px;
 }
 
 .need-door:hover .need-door-crest,
-.need-door:focus-visible .need-door-crest {
+.need-door:focus-within .need-door-crest {
   transform: scale(1.12) rotate(-6deg);
 }
 
 .need-door:hover .need-door-cta,
-.need-door:focus-visible .need-door-cta,
+.need-door:focus-within .need-door-cta,
 .need-door.is-picked .need-door-cta {
   border-color: var(--yellow);
   background: var(--yellow);
@@ -1738,7 +1768,7 @@ body:has(.need-go:not([hidden])) .reach {
 }
 
 .need-door:hover .need-door-cta i,
-.need-door:focus-visible .need-door-cta i {
+.need-door:focus-within .need-door-cta i {
   transform: translateX(5px);
 }
 
@@ -2270,7 +2300,7 @@ body:has(.need-go:not([hidden])) .reach {
   }
 
   .need-door:hover,
-  .need-door:focus-visible {
+  .need-door:focus-within {
     transform: none;
   }
 

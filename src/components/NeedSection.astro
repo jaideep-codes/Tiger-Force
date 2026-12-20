@@ -1,18 +1,20 @@
 ---
 /* "Raise your requirement" — inline, animated enquiry section on the landing page.
    Step 1 is three service cards: a clear photograph, then the details underneath.
-   The client can add more than one, then continue.
+   The title opens that service page. The rest of the card adds the service to the enquiry; more than one can be chosen, then continue.
    Step 2 pairs the chosen photos with the form. Sends to /api/enquiry; behaviour lives in src/scripts/landing.ts. */
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { whatsappDisplay, whatsappLink } from '../data/site';
+import { getSite } from '../lib/store';
 import { responsive } from '../lib/images';
 
-const whatsapp = whatsappLink();
+const site = await getSite();
+const whatsapp = site.whatsappHref;
+const whatsappDisplay = site.whatsappDisplay;
 
 const services = [
   {
     value: 'Security',
-    crest: '/media/crest/security.webp',
+    href: '/security',
     photo: '/media/security-home.jpg',
     alt: 'A Tiger Force guard in uniform speaking on a handheld radio',
     note: 'Guards for gates, events and night posts',
@@ -20,7 +22,7 @@ const services = [
   },
   {
     value: 'Housekeeping',
-    crest: '/media/crest/housekeeping.webp',
+    href: '/housekeeping',
     photo: '/media/housekeeping-home.jpg',
     alt: 'Tiger Force housekeeping staff in hotel, office and facility cleaning roles',
     note: 'Hotels, hospitals, offices, industrial units and warehouses',
@@ -28,7 +30,7 @@ const services = [
   },
   {
     value: 'Manpower',
-    crest: '/media/crest/manpower.webp',
+    href: '/manpower',
     photo: '/media/manpower-home.jpg',
     alt: 'Tiger Force manpower staff in reception, food and beverage, accounts, back office, IT desk and call centre roles',
     note: 'Front office, hospitality and back office',
@@ -81,7 +83,8 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
         <input type="hidden" name="service" value="" />
         <div class="need-doors" role="group" aria-label="Services, choose one or more">
           {services.map((service, index) => (
-            <button class="need-door" type="button" style={`--i:${index}`} data-need-service-pick={service.value} aria-pressed="false">
+            <article class="need-door" style={`--i:${index}`} data-service={service.value}>
+              <button class="need-door-pick" type="button" data-need-service-pick={service.value} aria-pressed="false" aria-label={`Add ${service.value} to your requirement`}></button>
               <span class="need-door-media" aria-hidden="true">
                 <img {...responsive(service.photo, '(max-width: 700px) 92vw, 40vw')} alt="" loading="lazy" />
                 <span class="need-door-check">
@@ -92,10 +95,10 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
               <span class="need-door-copy">
                 <span class="need-door-top">
                   <span class="need-door-num">{String(index + 1).padStart(2, '0')}</span>
-                  <img class="need-door-crest" src={service.crest} alt="" width="72" height="64" loading="lazy" />
+                  <img class="need-door-crest" src="/media/crest/group.webp" alt="" width="72" height="59" loading="lazy" />
                 </span>
                 <span class="need-door-body">
-                  <span class="need-door-name">{service.value}</span>
+                  <a class="need-door-name" href={service.href}>{service.value}</a>
                   <span class="need-door-note">{service.note}</span>
                   <span class="need-door-covers" aria-hidden="true">
                     {service.covers.map((item) => <span>{item}</span>)}
@@ -105,7 +108,7 @@ const ticker = ['Security', 'Housekeeping', 'Manpower', 'Hospitals', 'Ministries
                   </span>
                 </span>
               </span>
-            </button>
+            </article>
           ))}
         </div>
         <div class="need-go" data-need-go hidden>

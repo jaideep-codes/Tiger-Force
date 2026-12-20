@@ -75,6 +75,8 @@ function bindNeed(signal: AbortSignal) {
   const thanks = section.querySelector<HTMLElement>('[data-need-thanks]')!;
   const serviceInput = form.querySelector<HTMLInputElement>('input[name="service"]')!;
   const tiles = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-need-service-pick]'));
+  const doors = Array.from(form.querySelectorAll<HTMLElement>('.need-door'));
+  const doorOf = (tile: HTMLButtonElement) => tile.closest<HTMLElement>('.need-door');
   // The section clips overflow, which would crop a fixed bar. Park it on the body.
   const go = section.querySelector<HTMLElement>('[data-need-go]');
   if (go) {
@@ -103,7 +105,7 @@ function bindNeed(signal: AbortSignal) {
 
   const pickedServices = () =>
     SERVICE_ORDER.filter((value) =>
-      tiles.some((tile) => tile.dataset.needServicePick === value && tile.classList.contains('is-picked')),
+      tiles.some((tile) => tile.dataset.needServicePick === value && doorOf(tile)?.classList.contains('is-picked')),
     );
 
   const servicePhrase = (values: string[]) => {
@@ -115,10 +117,11 @@ function bindNeed(signal: AbortSignal) {
   const paintSelection = (advance: boolean) => {
     const values = pickedServices();
     for (const tile of tiles) {
-      const on = tile.classList.contains('is-picked');
+      const on = doorOf(tile)?.classList.contains('is-picked') ?? false;
       tile.setAttribute('aria-pressed', on ? 'true' : 'false');
-      const label = tile.querySelector<HTMLElement>('[data-need-cta]');
-      const mark = tile.querySelector<HTMLElement>('[data-need-cta-mark]');
+      const door = doorOf(tile);
+      const label = door?.querySelector<HTMLElement>('[data-need-cta]');
+      const mark = door?.querySelector<HTMLElement>('[data-need-cta-mark]');
       const name = tile.dataset.needServicePick ?? '';
       if (label) label.textContent = on ? 'Added' : `Add ${name.toLowerCase()}`;
       if (mark) mark.textContent = on ? '✓' : '→';
@@ -147,7 +150,7 @@ function bindNeed(signal: AbortSignal) {
   const chooseServices = (values: string[]) => {
     const wanted = new Set(SERVICE_ORDER.filter((value) => values.includes(value)));
     if (!wanted.size) return;
-    for (const tile of tiles) tile.classList.toggle('is-picked', wanted.has(tile.dataset.needServicePick ?? ''));
+    for (const tile of tiles) doorOf(tile)?.classList.toggle('is-picked', wanted.has(tile.dataset.needServicePick ?? ''));
     paintSelection(true);
   };
   const chooseService = (value: string) => chooseServices([value]);
@@ -155,7 +158,7 @@ function bindNeed(signal: AbortSignal) {
   const reset = () => {
     form.reset();
     error.textContent = '';
-    tiles.forEach((item) => item.classList.remove('is-picked'));
+    doors.forEach((door) => door.classList.remove('is-picked'));
     paintSelection(false);
     step(1, false);
   };
@@ -166,17 +169,17 @@ function bindNeed(signal: AbortSignal) {
 
   // Photo drifts a little with the pointer inside each door.
   if (!reduce() && window.matchMedia('(hover: hover)').matches) {
-    tiles.forEach((tile) => {
-      tile.addEventListener(
+    doors.forEach((door) => {
+      door.addEventListener(
         'pointermove',
         (event) => {
-          const box = tile.getBoundingClientRect();
-          tile.style.setProperty('--mx', ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
-          tile.style.setProperty('--my', ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
+          const box = door.getBoundingClientRect();
+          door.style.setProperty('--mx', ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
+          door.style.setProperty('--my', ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
         },
         { signal },
       );
-      tile.addEventListener('pointerleave', () => { tile.style.setProperty('--mx', '0'); tile.style.setProperty('--my', '0'); }, { signal });
+      door.addEventListener('pointerleave', () => { door.style.setProperty('--mx', '0'); door.style.setProperty('--my', '0'); }, { signal });
     });
   }
 
@@ -184,7 +187,7 @@ function bindNeed(signal: AbortSignal) {
     tile.addEventListener(
       'click',
       () => {
-        tile.classList.toggle('is-picked');
+        doorOf(tile)?.classList.toggle('is-picked');
         paintSelection(false);
       },
       { signal },

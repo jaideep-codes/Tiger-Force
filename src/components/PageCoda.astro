@@ -3,7 +3,7 @@
    call-to-action strip. It stops short pages (Vision, Gallery…) from ending on a blank gap. */
 import PhoneIcon from './PhoneIcon.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { whatsappDisplay, whatsappLink } from '../data/site';
+import { getSite } from '../lib/store';
 import { responsive } from '../lib/images';
 
 export type CodaPage = { href: string; title: string; lede: string; image?: string; portrait?: boolean };
@@ -17,7 +17,9 @@ interface Props {
 }
 
 const { current, pages, group } = Astro.props;
-const whatsapp = whatsappLink();
+const site = await getSite();
+const whatsapp = site.whatsappHref;
+const whatsappDisplay = site.whatsappDisplay;
 
 const index = pages.findIndex((page) => page.href === current);
 const at = (offset: number) => pages[(index + offset + pages.length) % pages.length];

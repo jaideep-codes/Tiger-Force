@@ -1,7 +1,9 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import shipped from '../data/cms.json';
+import { defaultWhatsapp, whatsappDisplay, whatsappLink } from '../data/site.ts';
 import { defaultClients, parseClients, type ClientsContent } from './clients';
+import { type SiteContact } from './contact';
 import { defaultDocuments, parseDocuments, type DocumentsContent } from './documents';
 import { defaultGallery, parseGallery, type GalleryContent } from './gallery';
 import { remoteKv, type KeyValue } from './kv';
@@ -9,17 +11,11 @@ import type { Enquiry } from './enquiry';
 
 export type { Enquiry, EnquiryStatus } from './enquiry';
 export { parseEnquiry } from './enquiry';
+export { OFFICE_LIMIT, parseSite, type Office, type SiteContact } from './contact';
 
-export type Office = { label: string; line: string };
 export type Post = { count: number; name: string; role: string; place: string };
 export type Cms = {
-  site: {
-    name: string;
-    email: string;
-    emailAlt: string;
-    phones: string[];
-    offices: Office[];
-  };
+  site: SiteContact;
   posts: Post[];
   clients?: ClientsContent;
   documents?: DocumentsContent;
@@ -28,10 +24,24 @@ export type Cms = {
 
 const fallback = shipped as Cms;
 
+function siteOf(site: SiteContact | undefined): SiteContact | null {
+  if (!site || typeof site !== 'object') return null;
+  const whatsapp = String(site.whatsapp || fallback.site.whatsapp || defaultWhatsapp).trim();
+  return {
+    name: site.name || 'Tiger Force Group',
+    email: site.email,
+    emailAlt: site.emailAlt,
+    phones: Array.isArray(site.phones) ? site.phones : [],
+    whatsapp: whatsapp || defaultWhatsapp,
+    offices: Array.isArray(site.offices) ? site.offices : [],
+  };
+}
+
 function complete(data: Partial<Cms> | null): Cms | null {
-  if (!data?.site || !Array.isArray(data.posts)) return null;
+  const site = siteOf(data?.site);
+  if (!site || !Array.isArray(data?.posts)) return null;
   const cms: Cms = {
-    site: data.site,
+    site,
     posts: data.posts,
   };
   if (data.clients && typeof data.clients === 'object') cms.clients = data.clients;
@@ -163,8 +173,12 @@ export async function getGallery(cms?: Cms): Promise<GalleryContent> {
 
 export async function getSite() {
   const { site } = await getCms();
+  const whatsapp = site.whatsapp || defaultWhatsapp;
   return {
     ...site,
+    whatsapp,
+    whatsappDisplay: whatsappDisplay(whatsapp),
+    whatsappHref: whatsappLink(whatsapp),
     phoneDisplay: site.phones.slice(0, 2).join(' · '),
     websites: ['www.tigerforcegroup.com', 'www.tigerforcesecurity.co'],
   };
@@ -183,37 +197,6 @@ export async function getEnquiries(): Promise<Enquiry[]> {
 
 export async function saveEnquiries(items: Enquiry[]) {
   await enquiryStore().set(ENQUIRY_KEY, JSON.stringify(items));
-}
-
-const emailOk = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-
-export function parseSite(input: unknown): Cms['site'] | string {
-  if (!input || typeof input !== 'object') return 'Contact details are missing.';
-  const body = input as Record<string, unknown>;
-  const email = String(body.email || '').trim();
-  const emailAlt = String(body.emailAlt || '').trim();
-  if (!emailOk(email) || !emailOk(emailAlt)) return 'Enter two valid email addresses.';
-
-  const phones = Array.isArray(body.phones) ? body.phones : [];
-  const cleanPhones = phones.map((phone) => String(phone).trim()).filter(Boolean);
-  if (cleanPhones.length < 1 || cleanPhones.length > 4) return 'Keep between 1 and 4 phone numbers.';
-  if (cleanPhones.some((phone) => phone.replace(/\D/g, '').length < 8 || phone.length > 20)) {
-    return 'Check each phone number.';
-  }
-
-  const offices = Array.isArray(body.offices) ? body.offices : [];
-  const cleanOffices = offices
-    .map((office) => {
-      const row = office as Record<string, unknown>;
-      return { label: String(row?.label || '').trim(), line: String(row?.line || '').trim() };
-    })
-    .filter((office) => office.label || office.line);
-  if (cleanOffices.length < 1 || cleanOffices.length > 6) return 'Keep between 1 and 6 offices.';
-  if (cleanOffices.some((office) => !office.label || !office.line || office.label.length > 40 || office.line.length > 120)) {
-    return 'Each office needs a short label and an address.';
-  }
-
-  return { name: 'Tiger Force Group', email, emailAlt, phones: cleanPhones, offices: cleanOffices };
 }
 
 export function parsePosts(input: unknown): Post[] | string {

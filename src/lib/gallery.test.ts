@@ -14,7 +14,7 @@ test('defaults match the shipped gallery page and stay valid', () => {
   const gallery = defaultGallery();
   assert.equal(gallery.title, 'Gallery');
   assert.equal(gallery.lede, 'Guards in uniform, teams on post, and training in the field.');
-  assert.equal(gallery.photos.length, 20);
+  assert.equal(gallery.photos.length, 17);
   assert.deepEqual(gallery.photos[0], {
     src: '/media/gallery/housekeeping-lobby-team.jpg',
     alt: 'Tiger Force housekeeping staff posed in a hotel lobby, with colleagues mopping and wiping a wall behind them.',
@@ -29,7 +29,16 @@ test('defaults match the shipped gallery page and stay valid', () => {
       '/media/gallery/housekeeping-industrial-services.jpg',
     ],
   );
-  assert.equal(gallery.photos.at(-1)?.src, '/media/gallery/material-squad.jpg');
+  assert.deepEqual(
+    gallery.photos.slice(-5).map((photo) => photo.src),
+    [
+      '/media/gallery/manpower-team.jpg',
+      '/media/manpower-patient-support.jpg',
+      '/media/gallery/manpower-stretcher.jpg',
+      '/media/gallery/manpower-wheelchair.jpg',
+      '/media/gallery/team-salute.jpg',
+    ],
+  );
   assert.equal(new Set(gallery.photos.map((photo) => photo.label)).size, gallery.photos.length);
   assert.equal(typeof parseGallery(gallery), 'object');
 });
@@ -64,9 +73,14 @@ test('accepts the shipped photographs that live outside the gallery folder', () 
     '/media/gallery/housekeeping-pressure-wash.jpg',
     '/media/gallery/housekeeping-industrial-work.jpg',
     '/media/gallery/housekeeping-industrial-services.jpg',
+    '/media/gallery/manpower-team.jpg',
     '/media/manpower-patient-support.jpg',
+    '/media/gallery/manpower-stretcher.jpg',
+    '/media/gallery/manpower-wheelchair.jpg',
     '/media/gallery/lobby-formation.jpg',
     '/media/gallery/training-parade.jpg',
+    '/media/gallery/material-salute.jpg',
+    '/media/gallery/material-squad.jpg',
   ]) {
     const parsed = parseGallery({ ...sample(), photos: [{ src, alt: 'A team at work.', label: 'On duty' }] });
     assert.equal(typeof parsed, 'object');
