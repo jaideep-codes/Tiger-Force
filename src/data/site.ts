@@ -90,6 +90,7 @@ const clientLogoSectors: [string, Sector[]][] = [
   ['Pushpanjali Medical Centre', ['Hospitals']],
   ['Fortis C-DOC Hospital', ['Hospitals']],
   ['Fortis La Femme Hospital', ['Hospitals']],
+  ['Military Engineer Services', ['Government institutes']],
 ];
 
 export const clientLogos = clientLogoSectors

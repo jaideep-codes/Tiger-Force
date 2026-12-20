@@ -803,9 +803,9 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: min(456px, 100%);
+  width: min(512px, 100%);
   margin-block: 28px;
-  padding: 52px 20px 16px;
+  padding: 56px 22px 18px;
   border: 1px solid rgba(227, 201, 143, 0.32);
   border-radius: 20px;
   background: rgba(10, 13, 18, 0.82);
@@ -816,15 +816,47 @@
 .voice-invite-card {
   width: 100%;
   margin-bottom: 14px;
+  gap: 16px;
+  padding: 28px 26px 24px;
+}
+
+.voice-invite-card .voice-pop-mark {
+  top: -20px;
+  right: 20px;
+  width: 46px;
+  height: 46px;
+  font-size: 38px;
+  padding-top: 13px;
+}
+
+.voice-invite-card .voice-pop-by {
+  gap: 14px;
+  padding-top: 14px;
+}
+
+.voice-invite-card .voice-pop-by b {
+  font-size: 18px;
+  letter-spacing: 0.14em;
+}
+
+.voice-invite-card .voice-pop-by span:last-child {
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+
+.voice-invite-card .voice-badge {
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
 }
 
 .voice-invite-lines {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 1.45em;
-  min-height: 3.1em;
-  margin: 0.2em 0 0.15em;
+  gap: 1.55em;
+  min-height: 3.55em;
+  margin: 0.25em 0 0.2em;
 }
 
 .voice-invite-lines span {
