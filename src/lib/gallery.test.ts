@@ -14,7 +14,7 @@ test('defaults match the shipped gallery page and stay valid', () => {
   const gallery = defaultGallery();
   assert.equal(gallery.title, 'Gallery');
   assert.equal(gallery.lede, 'Guards in uniform, teams on post, and training in the field.');
-  assert.equal(gallery.photos.length, 17);
+  assert.equal(gallery.photos.length, 18);
   assert.deepEqual(gallery.photos[0], {
     src: '/media/gallery/housekeeping-lobby-team.jpg',
     alt: 'Tiger Force housekeeping staff posed in a hotel lobby, with colleagues mopping and wiping a wall behind them.',
@@ -30,9 +30,10 @@ test('defaults match the shipped gallery page and stay valid', () => {
     ],
   );
   assert.deepEqual(
-    gallery.photos.slice(-5).map((photo) => photo.src),
+    gallery.photos.slice(-6).map((photo) => photo.src),
     [
       '/media/gallery/manpower-team.jpg',
+      '/media/gallery/manpower-staff.jpg',
       '/media/manpower-patient-support.jpg',
       '/media/gallery/manpower-stretcher.jpg',
       '/media/gallery/manpower-wheelchair.jpg',
@@ -74,6 +75,7 @@ test('accepts the shipped photographs that live outside the gallery folder', () 
     '/media/gallery/housekeeping-industrial-work.jpg',
     '/media/gallery/housekeeping-industrial-services.jpg',
     '/media/gallery/manpower-team.jpg',
+    '/media/gallery/manpower-staff.jpg',
     '/media/manpower-patient-support.jpg',
     '/media/gallery/manpower-stretcher.jpg',
     '/media/gallery/manpower-wheelchair.jpg',

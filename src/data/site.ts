@@ -301,8 +301,8 @@ export const articles: Article[] = [
     slug: 'vision',
     title: 'Our Vision',
     kicker: 'Vision',
-    lede: 'Touching lives across the globe by providing them quality manpower solutions.',
-    description: 'Tiger Force Group’s vision: touching lives across the globe by providing them quality manpower solutions.',
+    lede: 'Touching lives across the globe by providing them with quality manpower solutions.',
+    description: 'Tiger Force Group’s vision: touching lives across the globe by providing them with quality manpower solutions.',
     image: '/media/gallery/wa.jpg',
     imageAlt: 'A briefing beside trucks at a logistics yard.',
     sections: [
@@ -311,7 +311,7 @@ export const articles: Article[] = [
           {
             kind: 'prose',
             paragraphs: [
-              'Touching lives across the globe by providing them quality manpower solutions.',
+              'Touching lives across the globe by providing them with quality manpower solutions.',
             ],
           },
         ],
@@ -662,8 +662,8 @@ export const articles: Article[] = [
     lede: 'Highly motivated, alert, responsible and efficient guarding personnel, with event security, security audit and consultancy, and site technology for attendance, patrol, visitors, material and vehicles.',
     description:
       'Tiger Force Security Services: uniformed guarding, event security, security audit and consultancy, and technology for attendance, patrol, visitors, material movement and vehicle entry. Registered with the Directorate General Resettlement, Ministry of Defence.',
-    image: '/media/gallery/lobby-inspection.jpg',
-    imageAlt: 'Tiger Force guards on inspection in a corporate lobby.',
+    image: '/media/security-services.jpg',
+    imageAlt: 'Six Tiger Force guards in uniform, including a supervisor wearing a ceremonial sash.',
     sections: [
       {
         blocks: [
@@ -762,7 +762,7 @@ export const articles: Article[] = [
       },
       {
         src: '/media/manpower-patient-support.jpg',
-        alt: 'A Tiger Force attendant pushing an elderly patient in a wheelchair through a hospital corridor.',
+        alt: 'A Tiger Force attendant pushing an elderly patient in a wheelchair through a hospital corridor, with the caption Compassionate Patient Support for Better Healthcare.',
       },
     ],
     sections: [
